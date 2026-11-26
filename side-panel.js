@@ -1,9 +1,9 @@
 // --------------------------------------------------------------------------
 // CookieCutter
-// Copyright (c) 2025 Max Vilimpoc, all rights reserved
+// Copyright (c) 2025 - 2027 Max Vilimpoc, all rights reserved
 // --------------------------------------------------------------------------
 
-'use strict';
+import { getAllCookies, removeCookie, exceedsMaxAge } from './cookie-utils.js';
 
 console.log('Run side-panel.js');
 
@@ -238,14 +238,8 @@ function rootDomain(domain) {
 
 async function removeCookies(cookies) {
     for (const cookie of cookies) {
-        const protocol = cookie.secure ? 'https:' : 'http:';
-        const host = cookie.domain.startsWith('.') ? cookie.domain.slice(1) : cookie.domain;
         try {
-            await chrome.cookies.remove({
-                url:     `${protocol}//${host}${cookie.path}`,
-                name:    cookie.name,
-                storeId: cookie.storeId,
-            });
+            await removeCookie(cookie);
         } catch (e) {
             console.warn('removeCookies failed for', cookie.name, e);
         }
@@ -479,22 +473,21 @@ function renderCookies(cookies) {
 
     for (const btn of cookieListEl.querySelectorAll('.domain-delete-btn')) {
         btn.addEventListener('click', () => {
-            const subgroup = btn.closest('.domain-subgroup');
-            subgroup.classList.add('deleting');
-            subgroup.addEventListener('transitionend', (e) => {
-                if (e.propertyName !== 'opacity') return;
-                if (btn.dataset.rootDomain !== undefined) {
-                    deleteRootDomainCookies(btn.dataset.rootDomain);
-                } else {
-                    deleteDomainCookies(btn.dataset.domain);
-                }
-            });
+            // Delete immediately; the fade is purely cosmetic. A storage update
+            // may re-render the list (replacing this element) before any
+            // transition finishes, so never gate the delete on transitionend.
+            btn.closest('.domain-subgroup').classList.add('deleting');
+            if (btn.dataset.rootDomain !== undefined) {
+                deleteRootDomainCookies(btn.dataset.rootDomain);
+            } else {
+                deleteDomainCookies(btn.dataset.domain);
+            }
         });
     }
 }
 
 async function loadCookies() {
-    lastCookies = await chrome.cookies.getAll({});
+    lastCookies = await getAllCookies();
     renderCookies(lastCookies);
 }
 
@@ -514,45 +507,83 @@ document.getElementById('collapse-all').addEventListener('click', () => {
 // Max age control
 // --------------------------------------------------------------------------
 
-const maxAgeInput = document.getElementById('max-age');
+const maxAgeInput  = document.getElementById('max-age');
+const applyBtn     = document.getElementById('apply-max-age');
+const deleteBtn    = document.getElementById('delete-over-max-age');
+const statusEl     = document.getElementById('max-age-status');
+let   statusTimer  = null;
 
 chrome.storage.local.get(['maxAgeDays'], (result) => {
     if (result.maxAgeDays !== undefined) maxAgeInput.value = result.maxAgeDays;
 });
 
-maxAgeInput.addEventListener('change', () => {
+function currentMaxAgeDays() {
     const val = Math.max(1, parseInt(maxAgeInput.value, 10) || 14);
     maxAgeInput.value = val;
-    chrome.storage.local.set({ maxAgeDays: val });
+    return val;
+}
+
+maxAgeInput.addEventListener('change', () => {
+    chrome.storage.local.set({ maxAgeDays: currentMaxAgeDays() });
 });
 
-document.getElementById('apply-max-age').addEventListener('click', async () => {
-    const maxDays    = Math.max(1, parseInt(maxAgeInput.value, 10) || 14);
-    const maxExpiry  = Date.now() / 1000 + maxDays * 86400;
-    const cookies    = await chrome.cookies.getAll({});
+function showStatus(text, isError = false) {
+    statusEl.textContent = text;
+    statusEl.classList.toggle('error', isError);
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { statusEl.textContent = ''; }, 4000);
+}
 
-    for (const cookie of cookies) {
-        if (cookie.expirationDate && cookie.expirationDate <= maxExpiry) continue;
-
-        const protocol = cookie.secure ? 'https:' : 'http:';
-        const host     = cookie.domain.startsWith('.') ? cookie.domain.slice(1) : cookie.domain;
-        try {
-            await chrome.cookies.set({
-                url:            `${protocol}//${host}${cookie.path}`,
-                name:           cookie.name,
-                value:          cookie.value,
-                domain:         cookie.hostOnly ? undefined : cookie.domain,
-                path:           cookie.path,
-                secure:         cookie.secure,
-                httpOnly:       cookie.httpOnly,
-                sameSite:       cookie.sameSite === 'unspecified' ? undefined : cookie.sameSite,
-                expirationDate: maxExpiry,
-                storeId:        cookie.storeId,
-            });
-        } catch (e) {
-            console.warn('apply-max-age failed for', cookie.name, e);
-        }
+// The service worker owns all cookie rewriting so the logic lives in one
+// place and its own writes can be excluded from the activity counters.
+async function requestMaxAgeAction(type, verb) {
+    const maxAgeDays = currentMaxAgeDays();
+    applyBtn.disabled = deleteBtn.disabled = true;
+    showStatus('Working…');
+    try {
+        const res = await chrome.runtime.sendMessage({ type, maxAgeDays });
+        if (res?.error) throw new Error(res.error);
+        showStatus(`${verb} ${res.count.toLocaleString()}`);
+        loadCookies();
+    } catch (e) {
+        console.warn(type, 'failed:', e);
+        showStatus('Failed', true);
+    } finally {
+        applyBtn.disabled = deleteBtn.disabled = false;
     }
+}
+
+applyBtn.addEventListener('click', () => requestMaxAgeAction('capAll', 'Capped'));
+
+// Two-step confirm: the first click arms the button and shows the count,
+// a second click within a few seconds deletes. (Modal dialogs are not
+// reliable inside the side panel, so the confirmation lives in the button.)
+const DELETE_LABEL = deleteBtn.textContent;
+let   deleteArmTimer = null;
+
+function disarmDelete() {
+    if (deleteArmTimer) clearTimeout(deleteArmTimer);
+    deleteArmTimer = null;
+    deleteBtn.textContent = DELETE_LABEL;
+    deleteBtn.classList.remove('confirming');
+}
+
+deleteBtn.addEventListener('click', () => {
+    if (deleteBtn.classList.contains('confirming')) {
+        disarmDelete();
+        requestMaxAgeAction('deleteOverMaxAge', 'Deleted');
+        return;
+    }
+    const days  = currentMaxAgeDays();
+    const count = lastCookies.filter(c => exceedsMaxAge(c, days)).length;
+    if (count === 0) {
+        showStatus('Nothing to delete');
+        return;
+    }
+    deleteBtn.textContent = `Delete ${count.toLocaleString()}?`;
+    deleteBtn.classList.add('confirming');
+    showStatus('Click again to confirm');
+    deleteArmTimer = setTimeout(disarmDelete, 4000);
 });
 
 // --------------------------------------------------------------------------
@@ -592,9 +623,10 @@ chrome.storage.onChanged.addListener((changes, area) => {
 // Canvas resize
 // --------------------------------------------------------------------------
 
-const dpr = window.devicePixelRatio || 1;
+let dpr = window.devicePixelRatio || 1;
 
 function resizeCanvas() {
+    dpr = window.devicePixelRatio || 1;
     const cssW = canvas.offsetWidth;
     const cssH = canvas.offsetHeight;
     canvasW = Math.round(cssW * dpr);
@@ -622,6 +654,8 @@ function tickTimeElements() {
 }
 
 function rafLoop() {
+    // Re-rasterize if the window moved to a display with a different pixel ratio.
+    if ((window.devicePixelRatio || 1) !== dpr) resizeCanvas();
     if (stepCounters()) updateDOM();
     tickTimeElements();
     drawChart();

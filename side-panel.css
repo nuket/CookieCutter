@@ -1,36 +1,41 @@
 /* --------------------------------------------------------------------------
    CookieCutter — side panel styles
+
+   Neutral palette: text runs from near-black to mid-gray, surfaces are
+   plain grays, and the only tinted colours are the semantic ones (green /
+   blue / red / amber for cookie events) plus a warm cookie-brown accent
+   used only for links and the input focus ring.
    -------------------------------------------------------------------------- */
 
 :root {
-    --bg:           #0f0f1a;
-    --surface:      #1a1a2e;
-    --border:       #2a2a45;
-    --text:         #e0e0ff;
-    --dim:          #6060a0;
+    --bg:           #121212;
+    --surface:      #1c1c1c;
+    --border:       #2c2c2c;
+    --text:         #e6e6e6;
+    --dim:          #8a8a8a;
     --green:        #22c55e;
     --blue:         #3b82f6;
     --red:          #ef4444;
     --amber:        #f59e0b;
-    --accent:       #a78bfa;
-    --chart-grid:   #1e1e3a;
-    --chart-marker: #3a3a60;
+    --accent:       #d4a35a;
+    --chart-grid:   #222222;
+    --chart-marker: #3c3c3c;
 }
 
 @media (prefers-color-scheme: light) {
     :root {
-        --bg:           #f5f5fd;
-        --surface:      #eaeaf5;
-        --border:       #d0d0e4;
-        --text:         #1a1a30;
-        --dim:          #7878a8;
+        --bg:           #fafafa;
+        --surface:      #f0f0f0;
+        --border:       #dadada;
+        --text:         #1a1a1a;
+        --dim:          #6b6b6b;
         --green:        #15803d;
         --blue:         #1d4ed8;
         --red:          #b91c1c;
         --amber:        #b45309;
-        --accent:       #6d28d9;
-        --chart-grid:   #d8d8ec;
-        --chart-marker: #b8b8d4;
+        --accent:       #8a5a2b;
+        --chart-grid:   #e4e4e4;
+        --chart-marker: #bcbcbc;
     }
 }
 
@@ -69,7 +74,7 @@ header {
 h1 {
     font-size: 28px;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--text);
     letter-spacing: 0.04em;
 }
 
@@ -133,11 +138,17 @@ canvas {
 
 .max-age-control {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 16px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 16px;
     border-top: 1px solid var(--border);
     flex-shrink: 0;
+}
+
+.max-age-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .max-age-control label {
@@ -170,20 +181,47 @@ canvas {
     color: var(--dim);
 }
 
-#apply-max-age {
+.max-age-btn {
     padding: 3px 10px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 4px;
-    color: var(--accent);
+    color: var(--text);
     font-family: inherit;
     font-size: 11px;
     cursor: pointer;
     white-space: nowrap;
 }
 
-#apply-max-age:hover {
-    border-color: var(--accent);
+.max-age-btn:hover {
+    border-color: var(--dim);
+}
+
+.max-age-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.max-age-btn.danger:hover:not(:disabled),
+.max-age-btn.danger.confirming {
+    color: var(--red);
+    border-color: var(--red);
+    background: color-mix(in srgb, var(--red) 10%, var(--surface));
+}
+
+.max-age-status {
+    flex: 1;
+    font-size: 11px;
+    color: var(--dim);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.max-age-status.error {
+    color: var(--red);
 }
 
 /* Legend */
@@ -315,7 +353,7 @@ canvas {
     list-style: none;
 }
 
-/* Nested domain sub-groups inside Unmodified Domains */
+/* Nested domain sub-groups inside Recently Modified, Unmodified Domains, By Domain */
 .domain-subgroup {
     transition: background-color 0.08s ease, opacity 0.4s ease 0.08s;
 }

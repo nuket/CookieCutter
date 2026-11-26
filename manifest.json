@@ -6,20 +6,17 @@
     "permissions": [
         "cookies",
         "sidePanel",
-        "storage",
-        "webNavigation",
-        "webRequest"
+        "storage"
     ],
     "host_permissions": [
-        "<all_urls>",
-        "https://*/*",
-        "http://*/*"
+        "<all_urls>"
     ],
     "background": {
-        "service_worker": "service-worker.js"
+        "service_worker": "service-worker.js",
+        "type": "module"
     },
     "action": {
-        "default_title": "Click to open / close Cookie Monitor"
+        "default_title": "Click to open / close CookieCutter"
     },
     "side_panel": {
         "default_path": "side-panel.html"
