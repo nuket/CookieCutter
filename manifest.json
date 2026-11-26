@@ -1,7 +1,7 @@
 {
-    "name" : "Cookie Monitor",
+    "name" : "CookieCutter",
     "version" : "1.0.0",
-    "description" : "Reduce the amount of time that cookies are valid.",
+    "description" : "Drop cookies faster and reduce your tracking footprint.",
     "manifest_version": 3,
     "permissions": [
         "cookies",

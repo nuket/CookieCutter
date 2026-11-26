@@ -1,34 +1,37 @@
-# Cookie Cutter
+# CookieCutter
 
-A Chrome extension that lets you visualize Cookie accesses while you're browsing.
+As you browse the web, cookies attach to you from a million different
+places, like barnacles on a passing whale.
 
-As you browse the web, cookies track you from a million different places.
+This is a Chrome extension to accelerate cookie aging and expiration,
+removing them sooner.
 
-The extension also lets you accelerate the cookie aging rate which
-causes them to drop off sooner.
+It's harder to track you when your cookies are dropped faster.
 
-Instead of letting cookies dictate how long they survive on your system,
-you can set a maximum age limit, and all incoming cookies will be forced
-to abide by this limit.
+It also visualizes cookie add / update / remove events while you're
+browsing, though this is secondary to the main function.
 
-So instead of cookies expiring in 3 months or longer, you can force them
-to expire after 2 weeks, for example.
+Instead of letting cookies control how long they survive on your system,
+_you set a maximum age limit_, and all incoming cookies will be _forced to abide by this limit_.
+
+Instead of allowing cookies to expire after 3 months, you can
+_force them_ to expire after 2 weeks or less.
 
 ![Extension UI](ui.png)
 
-You can see the max-age enforcement in the service worker console log.
+You can see the `max-age` enforcement in the service worker console log.
 
 ![Service Worker Console Log](ui-console.png)
 
 ## Installation
 
-Cookie Cutter is not published to the Chrome Web Store, so it must be loaded as an unpacked extension:
+CookieCutter is not published to the Chrome Web Store, so it must be loaded as an unpacked extension:
 
 1. Clone or download this repository.
 2. Open Chrome or Edge and navigate to `chrome://extensions`.
 3. Enable **Developer mode** (toggle in the top-right corner).
 4. Click **Load unpacked** and select the repository folder.
-5. Click the Cookie Cutter icon in the toolbar to open the side panel.
+5. Click the CookieCutter icon in the toolbar to open the side panel.
 
 To update after pulling new changes, click the **Reload** button on the extension card in `chrome://extensions`.
 
