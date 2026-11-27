@@ -60,7 +60,7 @@ let chartData = {};
 const CHART_BARS = 60;
 const BAR_GAP    = 1;
 
-const COLORS = { added: '', updated: '', removed: '', grid: '', marker: '', label: '', bg: '' };
+const COLORS = { added: '', updated: '', removed: '', grid: '', marker: '', label: '' };
 
 function syncColors() {
     const s = getComputedStyle(document.documentElement);
@@ -70,7 +70,6 @@ function syncColors() {
     COLORS.grid    = s.getPropertyValue('--chart-grid').trim();
     COLORS.marker  = s.getPropertyValue('--chart-marker').trim();
     COLORS.label   = s.getPropertyValue('--dim').trim();
-    COLORS.bg      = s.getPropertyValue('--bg').trim();
 }
 
 // Y-axis scale held at round steps so the axis doesn't rescale on every bar
@@ -114,8 +113,6 @@ function drawChart() {
     const nowSec   = Math.floor(nowMs / 1000);
     const fraction = (nowMs % 1000) / 1000;
 
-    // Bar width distributes evenly across the canvas.
-    const bw = (W - BAR_GAP * (CHART_BARS - 1)) / CHART_BARS;
 
     // Build visible bucket array: index 0 = newest, index 59 = oldest.
     const buckets = [];
@@ -132,23 +129,45 @@ function drawChart() {
     }
     const { scale, tick } = niceScale(maxTotal);
 
-    // Draw grid lines at each tick below the top edge.
+    // Plot area: a gutter on the left wide enough for the largest tick label,
+    // and a band at the top that holds the caption and the upper half of the
+    // topmost tick label. Bars and grid lines stay inside the plot area, so
+    // no line ever crosses text.
+    const fontPx = Math.round(12 * dpr);
+    const pad    = Math.round(4 * dpr);
+    ctx.font     = `${fontPx}px system-ui, -apple-system, sans-serif`;
+    const left   = Math.round(pad + ctx.measureText(String(scale)).width + pad);
+    const top    = fontPx + pad;
+    const plotW  = W - left;
+    const plotH  = H - top;
+    const yFor   = (v) => Math.round(top + plotH * (1 - v / scale));
+
+    // Bar width distributes evenly across the plot area.
+    const bw = (plotW - BAR_GAP * (CHART_BARS - 1)) / CHART_BARS;
+
+    // Grid lines at every tick, including the top of the scale.
     ctx.strokeStyle = COLORS.grid;
     ctx.lineWidth = 1;
-    for (let v = tick; v < scale; v += tick) {
-        const y = Math.round(H * (1 - v / scale)) + 0.5;
+    for (let v = tick; v <= scale; v += tick) {
+        const y = yFor(v) + 0.5;
         ctx.beginPath();
-        ctx.moveTo(0, y);
+        ctx.moveTo(left, y);
         ctx.lineTo(W, y);
         ctx.stroke();
     }
+
+    // Bars never draw into the label gutter.
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left, 0, plotW, H);
+    ctx.clip();
 
     // Draw bars: i=0 is newest (rightmost), i=59 is oldest (leftmost).
     // Smooth-scroll formula: as `fraction` goes 0→1, bars shift one
     // full bar-slot to the left, then a new bar snaps in at the right.
     for (let i = 0; i < CHART_BARS; i++) {
         const x = W - (fraction + i + 1) * (bw + BAR_GAP);
-        if (x + bw < 0) break;   // remaining bars are off the left edge
+        if (x + bw < left) break; // remaining bars are off the left edge
         if (x > W)      continue; // bar is off the right edge
 
         const b = buckets[i];
@@ -162,7 +181,7 @@ function drawChart() {
             ['updated', COLORS.updated],
             ['added',   COLORS.added],
         ]) {
-            const segH = (b[field] / scale) * H;
+            const segH = (b[field] / scale) * plotH;
             if (segH < 0.5) continue;
             ctx.fillStyle = color;
             ctx.fillRect(
@@ -175,6 +194,8 @@ function drawChart() {
         }
     }
 
+    ctx.restore();
+
     // "Now" marker — subtle vertical line at the right edge.
     ctx.strokeStyle = COLORS.marker;
     ctx.lineWidth = 1;
@@ -183,33 +204,18 @@ function drawChart() {
     ctx.lineTo(W - 1, H);
     ctx.stroke();
 
-    // Axis labels, drawn last with a halo in the background colour so they
-    // stay legible over bars. Tick values down the left edge, caption top right.
-    const fontPx = Math.round(12 * dpr);
-    const pad    = Math.round(4 * dpr);
-    ctx.font         = `${fontPx}px system-ui, -apple-system, sans-serif`;
-    ctx.lineJoin     = 'round';
-    ctx.lineWidth    = Math.max(2, Math.round(2 * dpr));
-    ctx.strokeStyle  = COLORS.bg;
+    // Axis labels: tick values in the left gutter, caption in the top band.
     ctx.fillStyle    = COLORS.label;
 
-    const drawLabel = (text, x, y) => {
-        ctx.strokeText(text, x, y);
-        ctx.fillText(text, x, y);
-    };
-
     ctx.textAlign    = 'left';
-    ctx.textBaseline = 'alphabetic';
+    ctx.textBaseline = 'middle';
     for (let v = tick; v <= scale; v += tick) {
-        const y = Math.round(H * (1 - v / scale));
-        // Sit just above the line, or just below it when the line is at the top.
-        const baseline = y < fontPx + pad ? y + fontPx + 1 : y - 2;
-        drawLabel(String(v), pad, baseline);
+        ctx.fillText(String(v), pad, yFor(v));
     }
 
     ctx.textAlign    = 'right';
-    ctx.textBaseline = 'top';
-    drawLabel('events / sec', W - pad - 2, pad);
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('events / sec', W - pad - 2, top - 2);
 }
 
 // --------------------------------------------------------------------------
