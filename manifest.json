@@ -16,14 +16,21 @@
         "type": "module"
     },
     "action": {
-        "default_title": "Click to open / close CookieCutter"
+        "default_title": "Click to open / close CookieCutter",
+        "default_icon": {
+            "16": "icons/icon-16.png",
+            "32": "icons/icon-32.png",
+            "48": "icons/icon-48.png",
+            "128": "icons/icon-128.png"
+        }
     },
     "side_panel": {
         "default_path": "side-panel.html"
     },
     "icons": {
-        "16": "cookie.png",
-        "48": "cookie.png",
-        "128": "cookie.png"
+        "16": "icons/icon-16.png",
+        "32": "icons/icon-32.png",
+        "48": "icons/icon-48.png",
+        "128": "icons/icon-128.png"
     }
 }
