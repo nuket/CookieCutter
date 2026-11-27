@@ -39,26 +39,53 @@
         <canvas id="chart"></canvas>
     </section>
 
-    <section class="max-age-control">
-        <div class="max-age-row">
-            <label for="max-age">Max cookie age</label>
-            <input type="number" id="max-age" min="1" step="1" value="14">
-            <span class="max-age-unit">days</span>
-        </div>
-        <div class="max-age-row max-age-actions">
-            <button id="apply-max-age" class="max-age-btn"
-                    title="Shorten the expiry of every cookie that outlives the max age">Apply Now</button>
-            <button id="delete-over-max-age" class="max-age-btn danger"
-                    title="Delete every cookie that outlives the max age">Delete Now</button>
-            <span id="max-age-status" class="max-age-status" aria-live="polite"></span>
-        </div>
-    </section>
-
     <section class="legend">
         <span class="legend-item added">Added</span>
         <span class="legend-item updated">Updated</span>
         <span class="legend-item removed">Removed</span>
     </section>
+
+    <details class="settings" id="settings" open>
+        <summary>Settings</summary>
+
+        <div class="setting-row">
+            <label for="max-age">Persistent cookie max age</label>
+            <input type="number" id="max-age" min="1" step="1" value="14">
+            <span class="unit">days</span>
+        </div>
+        <div class="setting-row actions">
+            <button id="apply-max-age" class="btn"
+                    title="Shorten the expiry of every cookie that outlives the max age">Apply Now</button>
+            <button id="delete-over-max-age" class="btn danger"
+                    title="Delete every cookie that outlives the max age">Delete Now</button>
+            <span id="max-age-status" class="status" aria-live="polite"></span>
+        </div>
+
+        <div class="setting-row">
+            <label class="switch" title="Delete session cookies this long after the site last set them">
+                <input type="checkbox" id="session-max-age-enabled" checked>
+                <span class="slider"></span>
+            </label>
+            <label for="session-max-age">Session cookie max age</label>
+            <input type="number" id="session-max-age" min="1" step="1" value="24">
+            <span class="unit">hours</span>
+        </div>
+
+        <div class="setting-row">
+            <label class="switch" title="Delete all session cookies when the screen locks, the machine wakes from sleep, or the browser starts">
+                <input type="checkbox" id="clear-on-sleep">
+                <span class="slider"></span>
+            </label>
+            <label for="clear-on-sleep">Clear session cookies on sleep, lock or browser start</label>
+        </div>
+
+        <div class="setting-row">
+            <label for="exempt-input" title="Cookies on these domains are never aged or cleared automatically">Leave alone</label>
+            <input type="text" id="exempt-input" placeholder="example.com" spellcheck="false" autocomplete="off">
+            <button id="exempt-add" class="btn">Add</button>
+        </div>
+        <ul id="exempt-list" class="exempt-list"></ul>
+    </details>
 
     <div class="list-controls">
         <button id="expand-all">Expand all</button>

@@ -3,7 +3,10 @@
 // Copyright (c) 2025 - 2027 Max Vilimpoc, all rights reserved
 // --------------------------------------------------------------------------
 
-import { getAllCookies, removeCookie, exceedsMaxAge } from './cookie-utils.js';
+import {
+    getAllCookies, removeCookie, exceedsMaxAge, cookieKey,
+    isExempt, domainMatches, normalizeDomain, DEFAULT_SETTINGS, loadSettings,
+} from './cookie-utils.js';
 
 console.log('Run side-panel.js');
 
@@ -57,7 +60,7 @@ let chartData = {};
 const CHART_BARS = 60;
 const BAR_GAP    = 1;
 
-const COLORS = { added: '', updated: '', removed: '', grid: '', marker: '' };
+const COLORS = { added: '', updated: '', removed: '', grid: '', marker: '', label: '', bg: '' };
 
 function syncColors() {
     const s = getComputedStyle(document.documentElement);
@@ -66,6 +69,28 @@ function syncColors() {
     COLORS.removed = s.getPropertyValue('--red').trim();
     COLORS.grid    = s.getPropertyValue('--chart-grid').trim();
     COLORS.marker  = s.getPropertyValue('--chart-marker').trim();
+    COLORS.label   = s.getPropertyValue('--dim').trim();
+    COLORS.bg      = s.getPropertyValue('--bg').trim();
+}
+
+// Y-axis scale held at round steps so the axis doesn't rescale on every bar
+// that enters or leaves the window. Returns { scale, tick }: the value at the
+// top of the chart and the spacing of the labelled grid lines (both integers,
+// at most four lines).
+const NICE_STEPS = [1, 2, 5];
+
+function niceScale(maxValue) {
+    const target = Math.max(maxValue, 1) / 4;
+    let tick = 1;
+    outer:
+    for (let mag = 1; mag < 1e9; mag *= 10) {
+        for (const step of NICE_STEPS) {
+            tick = step * mag;
+            if (tick >= target) break outer;
+        }
+    }
+    const scale = tick * Math.ceil(Math.max(maxValue, 1) / tick);
+    return { scale, tick };
 }
 
 syncColors();
@@ -100,17 +125,18 @@ function drawChart() {
     }
 
     // Find the maximum combined value for y-scaling.
-    let maxTotal = 1;
+    let maxTotal = 0;
     for (const b of buckets) {
         const t = b.added + b.updated + b.removed;
         if (t > maxTotal) maxTotal = t;
     }
+    const { scale, tick } = niceScale(maxTotal);
 
-    // Draw grid lines (horizontal, at 25% / 50% / 75% of chart height).
+    // Draw grid lines at each tick below the top edge.
     ctx.strokeStyle = COLORS.grid;
     ctx.lineWidth = 1;
-    for (const pct of [0.25, 0.5, 0.75]) {
-        const y = Math.round(H * (1 - pct));
+    for (let v = tick; v < scale; v += tick) {
+        const y = Math.round(H * (1 - v / scale)) + 0.5;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(W, y);
@@ -136,7 +162,7 @@ function drawChart() {
             ['updated', COLORS.updated],
             ['added',   COLORS.added],
         ]) {
-            const segH = (b[field] / maxTotal) * H;
+            const segH = (b[field] / scale) * H;
             if (segH < 0.5) continue;
             ctx.fillStyle = color;
             ctx.fillRect(
@@ -157,7 +183,33 @@ function drawChart() {
     ctx.lineTo(W - 1, H);
     ctx.stroke();
 
+    // Axis labels, drawn last with a halo in the background colour so they
+    // stay legible over bars. Tick values down the left edge, caption top right.
+    const fontPx = Math.round(9 * dpr);
+    const pad    = Math.round(4 * dpr);
+    ctx.font         = `${fontPx}px system-ui, -apple-system, sans-serif`;
+    ctx.lineJoin     = 'round';
+    ctx.lineWidth    = Math.max(2, Math.round(2 * dpr));
+    ctx.strokeStyle  = COLORS.bg;
+    ctx.fillStyle    = COLORS.label;
 
+    const drawLabel = (text, x, y) => {
+        ctx.strokeText(text, x, y);
+        ctx.fillText(text, x, y);
+    };
+
+    ctx.textAlign    = 'left';
+    ctx.textBaseline = 'alphabetic';
+    for (let v = tick; v <= scale; v += tick) {
+        const y = Math.round(H * (1 - v / scale));
+        // Sit just above the line, or just below it when the line is at the top.
+        const baseline = y < fontPx + pad ? y + fontPx + 1 : y - 2;
+        drawLabel(String(v), pad, baseline);
+    }
+
+    ctx.textAlign    = 'right';
+    ctx.textBaseline = 'top';
+    drawLabel('events / sec', W - pad - 2, pad);
 }
 
 // --------------------------------------------------------------------------
@@ -167,16 +219,24 @@ function drawChart() {
 const cookieListEl = document.getElementById('cookie-list');
 
 const GROUPS = [
-    { id: 'week',    label: 'Less than 1 week',   minDays: 0,  maxDays: 7        },
-    { id: 'month',   label: '1 week – 1 month',   minDays: 7,  maxDays: 30       },
-    { id: '2mo',     label: '1 – 2 months',        minDays: 30, maxDays: 60       },
-    { id: '3mo',     label: '2 – 3 months',        minDays: 60, maxDays: 90       },
-    { id: 'rest',    label: 'More than 3 months',  minDays: 90, maxDays: Infinity },
-    { id: 'session', label: 'Session',             session: true                  },
+    { id: 'week',    label: 'Expires in less than 1 week',      minDays: 0,  maxDays: 7        },
+    { id: 'month',   label: 'Expires in 1 week – 1 month',      minDays: 7,  maxDays: 30       },
+    { id: '2mo',     label: 'Expires in 1 – 2 months',          minDays: 30, maxDays: 60       },
+    { id: '3mo',     label: 'Expires in 2 – 3 months',          minDays: 60, maxDays: 90       },
+    { id: 'rest',    label: 'Expires in more than 3 months',    minDays: 90, maxDays: Infinity },
+    { id: 'session', label: 'Session – expires on browser exit', session: true                  },
 ];
 
 // domainLastModified: { [domain]: timestampMs }
 let domainLastModified = {};
+
+// lastSet: { [cookieKey]: timestampMs } — per-cookie last-set time kept by
+// the service worker. Falls back to the domain time for cookies it hasn't
+// stamped yet.
+let lastSet = {};
+
+// "Leave alone" domains: never aged or cleared automatically.
+let exemptDomains = [];
 
 function timeAgo(ms) {
     const diff = Date.now() - ms;
@@ -185,6 +245,33 @@ function timeAgo(ms) {
     if (diff < 3600000)  return `${Math.floor(diff / 60000)}m ago`;
     if (diff < 86400000) return `${Math.floor(diff / 3600000)}h ago`;
     return `${Math.floor(diff / 86400000)}d ago`;
+}
+
+// Time until a cookie's expiry. Session cookies have none.
+function timeUntil(expirationSec) {
+    if (!expirationSec) return 'session';
+    const diff = expirationSec * 1000 - Date.now();
+    if (diff <= 0)          return 'expired';
+    if (diff < 60000)       return '<1m';
+    if (diff < 3600000)     return `${Math.floor(diff / 60000)}m`;
+    if (diff < 172800000)   return `${Math.floor(diff / 3600000)}h`;     // < 2 days
+    if (diff < 5184000000)  return `${Math.floor(diff / 86400000)}d`;    // < 60 days
+    if (diff < 63072000000) return `${Math.floor(diff / 2592000000)}mo`; // < 2 years
+    return `${Math.floor(diff / 31536000000)}y`;
+}
+
+function lastSetOf(c) {
+    return lastSet[cookieKey(c)] ?? domainLastModified[c.domain];
+}
+
+function timeCell(c) {
+    const ts = lastSetOf(c);
+    return `<span class="cookie-time" data-key="${escapeHTML(cookieKey(c))}">${ts ? timeAgo(ts) : ''}</span>`;
+}
+
+function expiryCell(c) {
+    const exp = c.expirationDate ?? 0;
+    return `<span class="cookie-expiry" data-exp="${exp}" title="${exp ? 'Expires ' + new Date(exp * 1000).toLocaleString() : 'Session cookie: no expiry'}">${timeUntil(exp)}</span>`;
 }
 
 // Tracks which groups the user has collapsed.
@@ -317,6 +404,7 @@ function renderCookies(cookies) {
                 const rows = items.map(c =>
                     `<li class="cookie-item subitem">` +
                     `<span class="cookie-name">${escapeHTML(c.name || '(no name)')}</span>` +
+                    timeCell(c) + expiryCell(c) +
                     `</li>`
                 ).join('');
                 return `<div class="group domain-subgroup" data-id="${escapeHTML(domId)}">` +
@@ -349,17 +437,13 @@ function renderCookies(cookies) {
         if (items.length === 0) return '';
 
         const open = !collapsedGroups.has(g.id);
-        const rows = items.map(c => {
-            const name   = escapeHTML(c.name   || '(no name)');
-            const domain = escapeHTML(c.domain || '');
-            const ts     = domainLastModified[c.domain];
-            const time   = ts ? timeAgo(ts) : '';
-            return `<li class="cookie-item">` +
-                   `<span class="cookie-name">${name}</span>` +
-                   `<span class="cookie-domain">${domain}</span>` +
-                   `<span class="cookie-time" data-domain="${domain}">${time}</span>` +
-                   `</li>`;
-        }).join('');
+        const rows = items.map(c =>
+            `<li class="cookie-item">` +
+            `<span class="cookie-name">${escapeHTML(c.name || '(no name)')}</span>` +
+            `<span class="cookie-domain">${escapeHTML(c.domain || '')}</span>` +
+            timeCell(c) + expiryCell(c) +
+            `</li>`
+        ).join('');
 
         return `<div class="group" data-id="${g.id}">` +
             `<button class="group-header" aria-expanded="${open}">` +
@@ -390,6 +474,7 @@ function renderCookies(cookies) {
             const rows = items.map(c =>
                 `<li class="cookie-item subitem">` +
                 `<span class="cookie-name">${escapeHTML(c.name || '(no name)')}</span>` +
+                timeCell(c) + expiryCell(c) +
                 `</li>`
             ).join('');
             return `<div class="group domain-subgroup" data-id="${escapeHTML(domId)}">` +
@@ -428,19 +513,23 @@ function renderCookies(cookies) {
                 a.domain.localeCompare(b.domain) || a.name.localeCompare(b.name));
             const domId   = 'bydomain-' + root;
             const domOpen = !collapsedGroups.has(domId);
+            const kept    = isExempt(root, exemptDomains);
             const rows = items.map(c =>
                 `<li class="cookie-item subitem">` +
                 `<span class="cookie-name">${escapeHTML(c.name || '(no name)')}</span>` +
                 `<span class="cookie-domain">${escapeHTML(c.domain)}</span>` +
+                timeCell(c) + expiryCell(c) +
                 `</li>`
             ).join('');
-            return `<div class="group domain-subgroup" data-id="${escapeHTML(domId)}">` +
+            return `<div class="group domain-subgroup${kept ? ' kept' : ''}" data-id="${escapeHTML(domId)}">` +
                 `<div class="domain-header-row">` +
                     `<button class="group-header" aria-expanded="${domOpen}">` +
                         `<span class="group-toggle">${domOpen ? '▾' : '▸'}</span>` +
                         `<span class="group-label">${escapeHTML(root)}</span>` +
                         `<span class="group-count">${items.length}</span>` +
                     `</button>` +
+                    `<button class="domain-keep-btn" data-root-domain="${escapeHTML(root)}" aria-pressed="${kept}" ` +
+                        `title="${kept ? 'Leaving alone: click to age these cookies again' : 'Leave alone: never age or clear cookies for ' + escapeHTML(root)}">∞</button>` +
                     `<button class="domain-delete-btn" data-root-domain="${escapeHTML(root)}" title="Delete all cookies for ${escapeHTML(root)}">✕</button>` +
                 `</div>` +
                 (domOpen ? `<ul class="group-items">${rows}</ul>` : '') +
@@ -469,6 +558,10 @@ function renderCookies(cookies) {
             }
             renderCookies(lastCookies);
         });
+    }
+
+    for (const btn of cookieListEl.querySelectorAll('.domain-keep-btn')) {
+        btn.addEventListener('click', () => toggleExempt(btn.dataset.rootDomain));
     }
 
     for (const btn of cookieListEl.querySelectorAll('.domain-delete-btn')) {
@@ -504,28 +597,128 @@ document.getElementById('collapse-all').addEventListener('click', () => {
 });
 
 // --------------------------------------------------------------------------
-// Max age control
+// Settings
 // --------------------------------------------------------------------------
 
+const settingsEl   = document.getElementById('settings');
 const maxAgeInput  = document.getElementById('max-age');
 const applyBtn     = document.getElementById('apply-max-age');
 const deleteBtn    = document.getElementById('delete-over-max-age');
 const statusEl     = document.getElementById('max-age-status');
+const exemptInput  = document.getElementById('exempt-input');
+const exemptAddBtn = document.getElementById('exempt-add');
+const exemptListEl = document.getElementById('exempt-list');
 let   statusTimer  = null;
 
-chrome.storage.local.get(['maxAgeDays'], (result) => {
-    if (result.maxAgeDays !== undefined) maxAgeInput.value = result.maxAgeDays;
-});
+// Number and switch inputs bound 1:1 to a settings key in storage.local.
+const numberFields = {
+    maxAgeDays:         maxAgeInput,
+    sessionMaxAgeHours: document.getElementById('session-max-age'),
+};
+const switchFields = {
+    sessionMaxAgeEnabled: document.getElementById('session-max-age-enabled'),
+    clearOnSleep:         document.getElementById('clear-on-sleep'),
+};
 
-function currentMaxAgeDays() {
-    const val = Math.max(1, parseInt(maxAgeInput.value, 10) || 14);
-    maxAgeInput.value = val;
+function readNumber(input, fallback) {
+    const val = Math.max(1, parseInt(input.value, 10) || fallback);
+    input.value = val;
     return val;
 }
 
-maxAgeInput.addEventListener('change', () => {
-    chrome.storage.local.set({ maxAgeDays: currentMaxAgeDays() });
+function currentMaxAgeDays() {
+    return readNumber(maxAgeInput, DEFAULT_SETTINGS.maxAgeDays);
+}
+
+for (const [key, input] of Object.entries(numberFields)) {
+    input.addEventListener('change', () => {
+        chrome.storage.local.set({ [key]: readNumber(input, DEFAULT_SETTINGS[key]) });
+    });
+}
+for (const [key, input] of Object.entries(switchFields)) {
+    input.addEventListener('change', () => {
+        chrome.storage.local.set({ [key]: input.checked });
+    });
+}
+
+function applySettingsToForm(s) {
+    for (const [key, input] of Object.entries(numberFields)) {
+        if (s[key] !== undefined) input.value = s[key];
+    }
+    for (const [key, input] of Object.entries(switchFields)) {
+        if (s[key] !== undefined) input.checked = Boolean(s[key]);
+    }
+    if (s.exemptDomains !== undefined) {
+        exemptDomains = s.exemptDomains;
+        renderExemptList();
+    }
+}
+
+loadSettings().then((s) => {
+    applySettingsToForm(s);
+    renderCookies(lastCookies);
 });
+
+// Remember whether the settings block is open (per-viewer convenience only).
+try {
+    const saved = localStorage.getItem('settingsOpen');
+    if (saved !== null) settingsEl.open = saved === '1';
+} catch { /* storage unavailable */ }
+settingsEl.addEventListener('toggle', () => {
+    try { localStorage.setItem('settingsOpen', settingsEl.open ? '1' : '0'); } catch { /* ignore */ }
+});
+
+// ---- Leave-alone domains ----
+
+function renderExemptList() {
+    exemptListEl.innerHTML = exemptDomains.map(d =>
+        `<li class="exempt-chip">` +
+        `<span>${escapeHTML(d)}</span>` +
+        `<button class="exempt-remove" data-domain="${escapeHTML(d)}" title="Stop leaving ${escapeHTML(d)} alone">✕</button>` +
+        `</li>`
+    ).join('');
+    for (const btn of exemptListEl.querySelectorAll('.exempt-remove')) {
+        btn.addEventListener('click', () => removeExempt(btn.dataset.domain));
+    }
+}
+
+function saveExempt(list) {
+    exemptDomains = [...new Set(list)].sort();
+    chrome.storage.local.set({ exemptDomains });
+    renderExemptList();
+    renderCookies(lastCookies);
+}
+
+function addExempt(raw) {
+    const d = normalizeDomain(raw);
+    if (!d) return;
+    saveExempt([...exemptDomains, d]);
+}
+
+function removeExempt(d) {
+    saveExempt(exemptDomains.filter(e => e !== d));
+}
+
+// Toggle from the By Domain list: add the root, or drop every entry that
+// currently makes it exempt.
+function toggleExempt(root) {
+    if (isExempt(root, exemptDomains)) {
+        saveExempt(exemptDomains.filter(e => !domainMatches(root, e)));
+    } else {
+        addExempt(root);
+    }
+}
+
+exemptAddBtn.addEventListener('click', () => {
+    addExempt(exemptInput.value);
+    exemptInput.value = '';
+    exemptInput.focus();
+});
+exemptInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); exemptAddBtn.click(); }
+});
+
+// ---- Max age actions ----
 
 function showStatus(text, isError = false) {
     statusEl.textContent = text;
@@ -575,7 +768,8 @@ deleteBtn.addEventListener('click', () => {
         return;
     }
     const days  = currentMaxAgeDays();
-    const count = lastCookies.filter(c => exceedsMaxAge(c, days)).length;
+    const count = lastCookies.filter(c =>
+        exceedsMaxAge(c, days) && !isExempt(c.domain, exemptDomains)).length;
     if (count === 0) {
         showStatus('Nothing to delete');
         return;
@@ -599,7 +793,7 @@ function applyStats(newStats) {
 }
 
 // Initial load: set displayed and target to the same values (no animation).
-chrome.storage.local.get(['stats', 'chartData', 'domainLastModified'], (result) => {
+chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet'], (result) => {
     if (result.stats) {
         applyStats(result.stats);
         Object.assign(displayed, target);
@@ -607,6 +801,7 @@ chrome.storage.local.get(['stats', 'chartData', 'domainLastModified'], (result) 
     }
     if (result.chartData)          chartData = result.chartData;
     if (result.domainLastModified) domainLastModified = result.domainLastModified;
+    if (result.lastSet)            lastSet = result.lastSet;
     loadCookies();
 });
 
@@ -616,7 +811,16 @@ chrome.storage.onChanged.addListener((changes, area) => {
     if (changes.stats)               applyStats(changes.stats.newValue ?? {});
     if (changes.chartData)           chartData = changes.chartData.newValue ?? {};
     if (changes.domainLastModified)  domainLastModified = changes.domainLastModified.newValue ?? {};
+    if (changes.lastSet)             lastSet = changes.lastSet.newValue ?? {};   // picked up by the ticker
     if (changes.stats || changes.chartData) loadCookies();
+
+    // Settings changed (possibly from another side panel window).
+    const changedSettings = {};
+    for (const key of Object.keys(DEFAULT_SETTINGS)) {
+        if (changes[key]) changedSettings[key] = changes[key].newValue ?? DEFAULT_SETTINGS[key];
+    }
+    if (Object.keys(changedSettings).length) applySettingsToForm(changedSettings);
+    if (changedSettings.exemptDomains) renderCookies(lastCookies);
 });
 
 // --------------------------------------------------------------------------
@@ -643,13 +847,24 @@ new ResizeObserver(resizeCanvas).observe(canvas);
 
 let lastTimeTick = 0;
 
+function setText(el, text) {
+    if (el.textContent !== text) el.textContent = text;
+}
+
 function tickTimeElements() {
     const nowSec = Math.floor(Date.now() / 1000);
     if (nowSec === lastTimeTick) return;
     lastTimeTick = nowSec;
     for (const el of cookieListEl.querySelectorAll('.group-time[data-domain]')) {
         const ts = domainLastModified[el.dataset.domain];
-        el.textContent = ts ? timeAgo(ts) : '';
+        setText(el, ts ? timeAgo(ts) : '');
+    }
+    for (const el of cookieListEl.querySelectorAll('.cookie-time[data-key]')) {
+        const ts = lastSet[el.dataset.key];
+        if (ts) setText(el, timeAgo(ts));
+    }
+    for (const el of cookieListEl.querySelectorAll('.cookie-expiry[data-exp]')) {
+        setText(el, timeUntil(Number(el.dataset.exp)));
     }
 }
 

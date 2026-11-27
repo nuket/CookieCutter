@@ -134,54 +134,106 @@ canvas {
     background: var(--bg);
 }
 
-/* Max age control */
+/* Settings */
 
-.max-age-control {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 8px 16px;
+.settings {
     border-top: 1px solid var(--border);
     flex-shrink: 0;
 }
 
-.max-age-row {
+.settings summary {
     display: flex;
     align-items: center;
     gap: 8px;
+    padding: 8px 16px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--dim);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
 }
 
-.max-age-control label {
+.settings summary::-webkit-details-marker { display: none; }
+
+/* Disclosure chevron: drawn with borders so it stays crisp and legible */
+.settings summary::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-left: 2px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+}
+
+.settings[open] summary::before {
+    transform: rotate(45deg);
+    margin-top: -3px;
+}
+
+.settings summary:hover { color: var(--text); }
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 16px;
+}
+
+.settings[open] > .setting-row:last-of-type,
+.settings[open] > .exempt-list {
+    padding-bottom: 8px;
+}
+
+.setting-row label {
     flex: 1;
     font-size: 11px;
     color: var(--dim);
     cursor: default;
 }
 
-.max-age-control input[type="number"] {
-    width: 58px;
+.setting-row .switch {
+    flex: 0 0 auto;
+}
+
+.setting-row input[type="number"],
+.setting-row input[type="text"] {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 4px;
     color: var(--text);
     font-family: inherit;
     font-size: 13px;
-    font-variant-numeric: tabular-nums;
     padding: 2px 6px;
+}
+
+.setting-row input[type="number"] {
+    width: 58px;
+    font-variant-numeric: tabular-nums;
     text-align: right;
 }
 
-.max-age-control input[type="number"]:focus {
+.setting-row input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+}
+
+.setting-row input:focus {
     outline: none;
     border-color: var(--accent);
 }
 
-.max-age-unit {
+.unit {
     font-size: 11px;
     color: var(--dim);
 }
 
-.max-age-btn {
+.btn {
     padding: 3px 10px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -193,23 +245,23 @@ canvas {
     white-space: nowrap;
 }
 
-.max-age-btn:hover {
+.btn:hover {
     border-color: var(--dim);
 }
 
-.max-age-btn:disabled {
+.btn:disabled {
     opacity: 0.5;
     cursor: default;
 }
 
-.max-age-btn.danger:hover:not(:disabled),
-.max-age-btn.danger.confirming {
+.btn.danger:hover:not(:disabled),
+.btn.danger.confirming {
     color: var(--red);
     border-color: var(--red);
     background: color-mix(in srgb, var(--red) 10%, var(--surface));
 }
 
-.max-age-status {
+.status {
     flex: 1;
     font-size: 11px;
     color: var(--dim);
@@ -220,16 +272,93 @@ canvas {
     white-space: nowrap;
 }
 
-.max-age-status.error {
+.status.error {
     color: var(--red);
 }
+
+/* Toggle switch */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 30px;
+    height: 16px;
+}
+
+.switch input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch .slider {
+    position: absolute;
+    inset: 0;
+    background: var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.switch .slider::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    left: 2px;
+    top: 2px;
+    background: var(--dim);
+    border-radius: 50%;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.switch input:checked + .slider { background: var(--accent); }
+.switch input:checked + .slider::before { transform: translateX(14px); background: #fff; }
+.switch input:focus-visible + .slider { outline: 1px solid var(--accent); outline-offset: 1px; }
+
+/* Leave-alone list */
+
+.exempt-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0 16px;
+}
+
+.exempt-list:empty { display: none; }
+
+.exempt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 4px 1px 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 11px;
+    color: var(--text);
+}
+
+.exempt-remove {
+    background: none;
+    border: none;
+    color: var(--dim);
+    font-size: 10px;
+    cursor: pointer;
+    padding: 0 3px;
+    line-height: 1;
+}
+
+.exempt-remove:hover { color: var(--red); }
 
 /* Legend */
 
 .legend {
     display: flex;
     gap: 14px;
-    padding: 6px 16px 2px;
+    padding: 6px 16px 8px;
     justify-content: center;
 }
 
@@ -380,7 +509,8 @@ canvas {
     flex: 1;
 }
 
-.domain-delete-btn {
+.domain-delete-btn,
+.domain-keep-btn {
     flex-shrink: 0;
     padding: 0 10px;
     background: var(--bg);
@@ -398,12 +528,31 @@ canvas {
     background: color-mix(in srgb, var(--red) 10%, var(--bg));
 }
 
+.domain-keep-btn {
+    font-size: 13px;
+}
+
+.domain-keep-btn:hover,
+.domain-keep-btn[aria-pressed="true"] {
+    color: var(--accent);
+}
+
+.domain-keep-btn[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+
+/* Domains being left alone get a soft accent tint on their header */
+.domain-subgroup.kept .group-header {
+    background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+
 .cookie-item.subitem {
     padding-left: 32px;
 }
 
 .cookie-item {
     display: flex;
+    align-items: baseline;
     gap: 8px;
     padding: 4px 12px 4px 22px;
     border-bottom: 1px solid var(--border);
@@ -425,7 +574,8 @@ canvas {
 }
 
 .cookie-domain {
-    flex-shrink: 0;
+    flex: 0 1 auto;
+    min-width: 0;
     max-width: 38%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -434,14 +584,24 @@ canvas {
     font-size: 11px;
 }
 
-.cookie-time {
+/* Fixed-width trailing columns: last set, then time until expiry */
+.cookie-time,
+.cookie-expiry {
     flex-shrink: 0;
-    width: 52px;
     text-align: right;
     color: var(--dim);
     font-size: 10px;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cookie-time {
+    width: 52px;
     opacity: 0.7;
+}
+
+.cookie-expiry {
+    width: 44px;
 }
 
 /* Footer */

@@ -17,12 +17,14 @@ _you set a maximum age limit_, and all incoming cookies will be _forced to abide
 Instead of allowing cookies to expire after 3 months, you can
 _force them_ to expire after 2 weeks or less.
 
-Session cookies (those with no expiry) are left alone: they already die
-when the browser closes, and giving them a fixed expiry would make them
-live longer, not shorter.
+![Extension UI](ui.png)
 
-Below the chart, the **Max cookie age** control sets the limit. Two buttons
-act on the cookies you already have:
+## Settings
+
+**Persistent cookie max age** (default 14 days) caps the expiry of every
+cookie that carries one. New cookies are capped as they arrive.
+
+Two buttons act on the cookies you already have:
 
 - **Apply Now** shortens the expiry of every existing cookie that outlives
   the limit, so nothing in your jar survives longer than the max age.
@@ -31,12 +33,29 @@ act on the cookies you already have:
   than Chrome's _Clear browsing data_ dialog, which can only wipe
   everything.
 
-New cookies set while browsing are capped automatically as they arrive.
+**Session cookie max age** (default on, 24 hours). Session cookies have no
+expiry and are supposed to die when the browser exits, but most people
+never close their browser, suspend and resume leaves them untouched, and
+Chrome's "Continue where you left off" restores them even across a real
+restart. So in practice they live forever. CookieCutter records when each
+cookie was last set and deletes session cookies that have gone unset for
+longer than this limit. The cookie itself is never
+rewritten: it stays a true session cookie and still dies on browser exit.
+The clock slides, so a site that keeps refreshing its cookie keeps you
+logged in.
 
-Each domain group in the cookie list also has a ✕ button to delete that
-domain's cookies on the spot.
+**Clear session cookies on sleep, lock or browser start** (default off).
+Mimics what closing the browser was supposed to do. Session cookies are
+deleted when the screen locks, when the machine wakes from sleep (detected
+as a gap in the extension's minute timer), and when the browser starts.
+Off by default because it logs you out of everything several times a day
+on a laptop.
 
-![Extension UI](ui.png)
+**Leave alone.** Domains listed here are never aged or cleared by any of
+the automatic rules above, and Apply Now and Delete Now skip them too.
+Add a domain by typing it, or click the **∞** button on a domain in the
+_By Domain_ list. A listed domain covers all its subdomains. The ✕ button
+on a domain group still deletes its cookies when you ask.
 
 You can see the `max-age` enforcement in the service worker console log.
 

@@ -50,9 +50,59 @@ export function setCookieExpiry(cookie, expirationDate) {
     return chrome.cookies.set(details);
 }
 
+// Identity of a cookie across set/remove events and the last-set record.
+export function cookieKey(c) {
+    return `${c.name}||${c.domain}||${c.path}||${c.storeId}||${c.partitionKey?.topLevelSite ?? ''}`;
+}
+
 // True when a cookie's expiry lies further out than maxAgeDays from now.
 // Session cookies (no expirationDate) already die with the browser and are
 // never treated as exceeding the limit.
 export function exceedsMaxAge(cookie, maxAgeDays, nowSec = Date.now() / 1000) {
     return Boolean(cookie.expirationDate) && cookie.expirationDate > nowSec + maxAgeDays * 86400;
+}
+
+// --------------------------------------------------------------------------
+// Settings
+// --------------------------------------------------------------------------
+
+export const DEFAULT_SETTINGS = {
+    maxAgeDays:           14,     // persistent cookies: cap expiry to this many days from when set
+    sessionMaxAgeHours:   24,     // session cookies: delete this many hours after last set
+    sessionMaxAgeEnabled: true,
+    clearOnSleep:         false,  // delete session cookies on sleep / lock / browser start
+    exemptDomains:        [],     // "leave alone" domains: never aged or cleared automatically
+};
+
+export async function loadSettings() {
+    const stored = await chrome.storage.local.get(Object.keys(DEFAULT_SETTINGS));
+    const out = { ...DEFAULT_SETTINGS };
+    for (const [k, v] of Object.entries(stored)) {
+        if (v !== undefined && v !== null) out[k] = v;
+    }
+    return out;
+}
+
+// --------------------------------------------------------------------------
+// Exempt ("leave alone") domains
+// --------------------------------------------------------------------------
+
+// Reduce user input or a cookie domain to a bare lowercase host:
+// strips scheme, path, port, surrounding whitespace and leading dots.
+export function normalizeDomain(input) {
+    let d = String(input ?? '').trim().toLowerCase();
+    d = d.replace(/^[a-z][a-z0-9+.-]*:\/\//, '');   // scheme
+    d = d.split('/')[0].split('?')[0].split('#')[0]; // path / query / fragment
+    d = d.split(':')[0];                             // port
+    return d.replace(/^\.+/, '').replace(/\.+$/, '');
+}
+
+// True when cookieDomain is the entry itself or a subdomain of it.
+export function domainMatches(cookieDomain, entry) {
+    const d = normalizeDomain(cookieDomain);
+    return d === entry || d.endsWith('.' + entry);
+}
+
+export function isExempt(cookieDomain, exemptDomains) {
+    return exemptDomains.some(e => domainMatches(cookieDomain, e));
 }

@@ -1,10 +1,12 @@
 {
-    "name" : "CookieCutter",
-    "version" : "1.0.0",
-    "description" : "Drop cookies faster and reduce your tracking footprint.",
+    "name": "CookieCutter",
+    "version": "1.2.0",
+    "description": "Drop cookies faster and reduce your tracking footprint.",
     "manifest_version": 3,
     "permissions": [
+        "alarms",
         "cookies",
+        "idle",
         "sidePanel",
         "storage"
     ],
