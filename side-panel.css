@@ -442,9 +442,27 @@ canvas {
     letter-spacing: 0.07em;
     cursor: pointer;
     text-align: left;
+}
+
+/* Sticky headers: the section header pins to the top of the scroll area,
+   and domain sub-headers stack directly beneath it while their domain is
+   in view. The section header has a fixed height so the sub-header offset
+   can be exact. */
+:root { --section-header-h: 32px; }
+
+.group > .group-header {
     position: sticky;
     top: 0;
+    z-index: 2;
+    height: var(--section-header-h);
+}
+
+.domain-subgroup > .group-header,
+.domain-subgroup > .domain-header-row {
+    position: sticky;
+    top: var(--section-header-h);
     z-index: 1;
+    background: var(--bg);
 }
 
 .group-header:hover {
@@ -503,6 +521,11 @@ canvas {
 .domain-header-row {
     display: flex;
     align-items: stretch;
+}
+
+/* The row is the sticky element, not the button inside it. */
+.domain-header-row .group-header {
+    position: static;
 }
 
 .domain-header-row .group-header {
