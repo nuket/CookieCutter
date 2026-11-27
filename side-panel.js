@@ -630,6 +630,15 @@ function currentMaxAgeDays() {
     return readNumber(maxAgeInput, DEFAULT_SETTINGS.maxAgeDays);
 }
 
+// Tooltips on the two action buttons quote the current max age.
+function updateActionTitles() {
+    const days = parseInt(maxAgeInput.value, 10) || DEFAULT_SETTINGS.maxAgeDays;
+    const unit = days === 1 ? 'day' : 'days';
+    applyBtn.title  = `Shorten all cookies' max-age to ${days} ${unit}, right now.`;
+    deleteBtn.title = `Delete all cookies that are set to expire after more than ${days} ${unit}, right now.`;
+}
+maxAgeInput.addEventListener('input', updateActionTitles);
+
 for (const [key, input] of Object.entries(numberFields)) {
     input.addEventListener('change', () => {
         chrome.storage.local.set({ [key]: readNumber(input, DEFAULT_SETTINGS[key]) });
@@ -645,6 +654,7 @@ function applySettingsToForm(s) {
     for (const [key, input] of Object.entries(numberFields)) {
         if (s[key] !== undefined) input.value = s[key];
     }
+    updateActionTitles();
     for (const [key, input] of Object.entries(switchFields)) {
         if (s[key] !== undefined) input.checked = Boolean(s[key]);
     }
