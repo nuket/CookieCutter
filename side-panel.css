@@ -561,20 +561,33 @@ canvas {
     line-height: 0.9;
 }
 
-.domain-keep-btn[aria-pressed="true"] {
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 12%, var(--bg));
-}
-
 .domain-keep-btn:hover {
     color: var(--green);
     background: color-mix(in srgb, var(--green) 14%, var(--bg));
 }
 
-/* Domains being left alone get a soft accent tint on their header */
-.domain-subgroup.kept .group-header {
-    background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+/* Domain being left alone: the whole header row, including the ∞ and ✕
+   cells, is tinted green and the domain name and ∞ turn green. */
+.domain-subgroup.kept .domain-header-row .group-header,
+.domain-subgroup.kept .domain-keep-btn,
+.domain-subgroup.kept .domain-delete-btn {
+    background: color-mix(in srgb, var(--green) 12%, var(--bg));
 }
+
+.domain-subgroup.kept .group-label,
+.domain-subgroup.kept .domain-keep-btn {
+    color: var(--green);
+}
+
+.domain-subgroup.kept .domain-keep-btn:hover,
+.domain-subgroup.kept .domain-delete-btn:hover {
+    background: color-mix(in srgb, var(--green) 22%, var(--bg));
+}
+
+.domain-subgroup.kept .domain-delete-btn:hover {
+    color: var(--red);
+}
+
 
 .cookie-item.subitem {
     padding-left: 32px;
