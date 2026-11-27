@@ -500,7 +500,7 @@ canvas {
     list-style: none;
 }
 
-/* Nested domain sub-groups inside Recently Modified, Unmodified Domains, By Domain */
+/* Nested domain sub-groups inside Recently Modified, No Activity Seen, By Domain */
 .domain-subgroup {
     transition: background-color 0.08s ease, opacity 0.4s ease 0.08s;
 }

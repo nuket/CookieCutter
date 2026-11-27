@@ -455,7 +455,9 @@ function renderCookies(cookies) {
             `</div>`;
     }).join('');
 
-    // Unmodified domains: cookies from domains with no recorded activity.
+    // No activity seen: cookies from domains the extension has never seen
+    // set, change or remove anything. Their only "last set" time would be
+    // when the extension first saw them, so no time is shown.
     const unmodifiedCookies = cookies.filter(c => !domainLastModified[c.domain]);
     if (unmodifiedCookies.length > 0) {
         // Group by domain, sort domains alphabetically.
@@ -474,7 +476,7 @@ function renderCookies(cookies) {
             const rows = items.map(c =>
                 `<li class="cookie-item subitem">` +
                 `<span class="cookie-name">${escapeHTML(c.name || '(no name)')}</span>` +
-                timeCell(c) + expiryCell(c) +
+                expiryCell(c) +
                 `</li>`
             ).join('');
             return `<div class="group domain-subgroup" data-id="${escapeHTML(domId)}">` +
@@ -490,7 +492,7 @@ function renderCookies(cookies) {
         html += `<div class="group" data-id="unmodified">` +
             `<button class="group-header" aria-expanded="${outerOpen}">` +
                 `<span class="group-toggle"></span>` +
-                `<span class="group-label">Unmodified Domains</span>` +
+                `<span class="group-label">No Activity Seen</span>` +
                 `<span class="group-count">${domains.length}</span>` +
             `</button>` +
             (outerOpen ? `<div class="domain-subgroups">${subgroupsHtml}</div>` : '') +
