@@ -53,7 +53,7 @@ body {
     background: var(--bg);
     color: var(--text);
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: 13px;
+    font-size: 15px;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -102,14 +102,14 @@ h1 {
 }
 
 .stat-value {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     line-height: 1;
 }
 
 .stat-label {
-    font-size: 9px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.07em;
     color: var(--dim);
@@ -145,8 +145,8 @@ canvas {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 16px;
-    font-size: 11px;
+    padding: 8px 10px;
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 0.07em;
     color: var(--dim);
@@ -157,22 +157,26 @@ canvas {
 
 .settings summary::-webkit-details-marker { display: none; }
 
-/* Disclosure chevron: drawn with borders so it stays crisp and legible */
-.settings summary::before {
+/* Disclosure chevron, shared by the Settings summary and every group
+   header: drawn with borders so it stays crisp and legible. Sized box so
+   the rotation doesn't shift the layout. */
+.settings summary::before,
+.group-toggle {
     content: '';
-    width: 7px;
-    height: 7px;
-    margin-left: 2px;
+    display: inline-block;
+    box-sizing: border-box;
+    width: 8px;
+    height: 8px;
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
-    transform: rotate(-45deg);
+    transform: translateY(-1px) rotate(-45deg);
     transition: transform 0.15s ease;
     flex-shrink: 0;
 }
 
-.settings[open] summary::before {
-    transform: rotate(45deg);
-    margin-top: -3px;
+.settings[open] summary::before,
+.group-header[aria-expanded="true"] .group-toggle {
+    transform: translateY(-3px) rotate(45deg);
 }
 
 .settings summary:hover { color: var(--text); }
@@ -191,7 +195,7 @@ canvas {
 
 .setting-row label {
     flex: 1;
-    font-size: 11px;
+    font-size: 14px;
     color: var(--dim);
     cursor: default;
 }
@@ -207,12 +211,12 @@ canvas {
     border-radius: 4px;
     color: var(--text);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 15px;
     padding: 2px 6px;
 }
 
 .setting-row input[type="number"] {
-    width: 58px;
+    width: 68px;
     font-variant-numeric: tabular-nums;
     text-align: right;
 }
@@ -220,7 +224,7 @@ canvas {
 .setting-row input[type="text"] {
     flex: 1;
     min-width: 0;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .setting-row input:focus {
@@ -229,7 +233,7 @@ canvas {
 }
 
 .unit {
-    font-size: 11px;
+    font-size: 14px;
     color: var(--dim);
 }
 
@@ -240,7 +244,7 @@ canvas {
     border-radius: 4px;
     color: var(--text);
     font-family: inherit;
-    font-size: 11px;
+    font-size: 14px;
     cursor: pointer;
     white-space: nowrap;
 }
@@ -263,7 +267,7 @@ canvas {
 
 .status {
     flex: 1;
-    font-size: 11px;
+    font-size: 14px;
     color: var(--dim);
     text-align: right;
     font-variant-numeric: tabular-nums;
@@ -337,7 +341,7 @@ canvas {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
-    font-size: 11px;
+    font-size: 14px;
     color: var(--text);
 }
 
@@ -345,7 +349,7 @@ canvas {
     background: none;
     border: none;
     color: var(--dim);
-    font-size: 10px;
+    font-size: 13px;
     cursor: pointer;
     padding: 0 3px;
     line-height: 1;
@@ -366,7 +370,7 @@ canvas {
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 10px;
+    font-size: 13px;
     color: var(--dim);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -402,7 +406,7 @@ canvas {
     border-radius: 4px;
     color: var(--dim);
     font-family: inherit;
-    font-size: 10px;
+    font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     cursor: pointer;
@@ -425,14 +429,14 @@ canvas {
 .group-header {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     width: 100%;
-    padding: 6px 12px;
+    padding: 6px 10px;
     background: var(--surface);
     border: none;
     border-bottom: 1px solid var(--border);
     color: var(--dim);
-    font-size: 10px;
+    font-size: 13px;
     font-family: inherit;
     text-transform: uppercase;
     letter-spacing: 0.07em;
@@ -447,11 +451,7 @@ canvas {
     color: var(--text);
 }
 
-.group-toggle {
-    font-size: 9px;
-    width: 10px;
-    flex-shrink: 0;
-}
+/* .group-toggle is styled with the shared chevron rule above. */
 
 .group-label {
     flex: 1;
@@ -462,11 +462,11 @@ canvas {
     background: var(--border);
     border-radius: 8px;
     padding: 1px 6px;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .group-time {
-    font-size: 9px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
     color: var(--dim);
     margin-right: 4px;
@@ -496,7 +496,7 @@ canvas {
 .domain-subgroup .group-header {
     padding-left: 22px;
     background: var(--bg);
-    font-size: 9.5px;
+    font-size: 12.5px;
 }
 
 /* Domain header row: toggle button + delete button as siblings */
@@ -518,7 +518,7 @@ canvas {
     border-bottom: 1px solid var(--border);
     border-left: 1px solid var(--border);
     color: var(--dim);
-    font-size: 11px;
+    font-size: 14px;
     cursor: pointer;
     line-height: 1;
 }
@@ -529,16 +529,23 @@ canvas {
 }
 
 .domain-keep-btn {
-    font-size: 13px;
+    font-size: 26px;
+    line-height: 0.6;
 }
 
-.domain-keep-btn:hover,
+.domain-delete-btn {
+    font-size: 17px;
+    line-height: 0.9;
+}
+
 .domain-keep-btn[aria-pressed="true"] {
     color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg));
 }
 
-.domain-keep-btn[aria-pressed="true"] {
-    background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+.domain-keep-btn:hover {
+    color: var(--green);
+    background: color-mix(in srgb, var(--green) 14%, var(--bg));
 }
 
 /* Domains being left alone get a soft accent tint on their header */
@@ -570,7 +577,7 @@ canvas {
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--text);
-    font-size: 12px;
+    font-size: 15px;
 }
 
 .cookie-domain {
@@ -581,7 +588,7 @@ canvas {
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--dim);
-    font-size: 11px;
+    font-size: 13.5px;
 }
 
 /* Fixed-width trailing columns: last set, then time until expiry */
@@ -590,25 +597,25 @@ canvas {
     flex-shrink: 0;
     text-align: right;
     color: var(--dim);
-    font-size: 10px;
+    font-size: 13px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
 .cookie-time {
-    width: 52px;
+    width: 64px;
     opacity: 0.7;
 }
 
 .cookie-expiry {
-    width: 44px;
+    width: 56px;
 }
 
 /* Footer */
 
 .author {
     padding: 6px 16px;
-    font-size: 10px;
+    font-size: 13px;
     color: var(--dim);
     text-align: center;
     border-top: 1px solid var(--border);

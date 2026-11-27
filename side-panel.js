@@ -185,7 +185,7 @@ function drawChart() {
 
     // Axis labels, drawn last with a halo in the background colour so they
     // stay legible over bars. Tick values down the left edge, caption top right.
-    const fontPx = Math.round(9 * dpr);
+    const fontPx = Math.round(12 * dpr);
     const pad    = Math.round(4 * dpr);
     ctx.font         = `${fontPx}px system-ui, -apple-system, sans-serif`;
     ctx.lineJoin     = 'round';
@@ -410,7 +410,7 @@ function renderCookies(cookies) {
                 return `<div class="group domain-subgroup" data-id="${escapeHTML(domId)}">` +
                     `<div class="domain-header-row">` +
                         `<button class="group-header" aria-expanded="${domOpen}">` +
-                            `<span class="group-toggle">${domOpen ? '▾' : '▸'}</span>` +
+                            `<span class="group-toggle"></span>` +
                             `<span class="group-label">${escapeHTML(domain)}</span>` +
                             `<span class="group-time" data-domain="${escapeHTML(domain)}">${timeAgo(ts)}</span>` +
                             `<span class="group-count">${items.length}</span>` +
@@ -423,7 +423,7 @@ function renderCookies(cookies) {
 
             recentHtml = `<div class="group" data-id="recent">` +
                 `<button class="group-header" aria-expanded="${outerOpen}">` +
-                    `<span class="group-toggle">${outerOpen ? '▾' : '▸'}</span>` +
+                    `<span class="group-toggle"></span>` +
                     `<span class="group-label">Recently Modified</span>` +
                     `<span class="group-count">${recentTotal}</span>` +
                 `</button>` +
@@ -447,7 +447,7 @@ function renderCookies(cookies) {
 
         return `<div class="group" data-id="${g.id}">` +
             `<button class="group-header" aria-expanded="${open}">` +
-                `<span class="group-toggle">${open ? '▾' : '▸'}</span>` +
+                `<span class="group-toggle"></span>` +
                 `<span class="group-label">${escapeHTML(g.label)}</span>` +
                 `<span class="group-count">${items.length}</span>` +
             `</button>` +
@@ -479,7 +479,7 @@ function renderCookies(cookies) {
             ).join('');
             return `<div class="group domain-subgroup" data-id="${escapeHTML(domId)}">` +
                 `<button class="group-header" aria-expanded="${domOpen}">` +
-                    `<span class="group-toggle">${domOpen ? '▾' : '▸'}</span>` +
+                    `<span class="group-toggle"></span>` +
                     `<span class="group-label">${escapeHTML(domain)}</span>` +
                     `<span class="group-count">${items.length}</span>` +
                 `</button>` +
@@ -489,7 +489,7 @@ function renderCookies(cookies) {
 
         html += `<div class="group" data-id="unmodified">` +
             `<button class="group-header" aria-expanded="${outerOpen}">` +
-                `<span class="group-toggle">${outerOpen ? '▾' : '▸'}</span>` +
+                `<span class="group-toggle"></span>` +
                 `<span class="group-label">Unmodified Domains</span>` +
                 `<span class="group-count">${domains.length}</span>` +
             `</button>` +
@@ -524,7 +524,7 @@ function renderCookies(cookies) {
             return `<div class="group domain-subgroup${kept ? ' kept' : ''}" data-id="${escapeHTML(domId)}">` +
                 `<div class="domain-header-row">` +
                     `<button class="group-header" aria-expanded="${domOpen}">` +
-                        `<span class="group-toggle">${domOpen ? '▾' : '▸'}</span>` +
+                        `<span class="group-toggle"></span>` +
                         `<span class="group-label">${escapeHTML(root)}</span>` +
                         `<span class="group-count">${items.length}</span>` +
                     `</button>` +
@@ -538,7 +538,7 @@ function renderCookies(cookies) {
 
         html += `<div class="group" data-id="byDomain">` +
             `<button class="group-header" aria-expanded="${outerOpen}">` +
-                `<span class="group-toggle">${outerOpen ? '▾' : '▸'}</span>` +
+                `<span class="group-toggle"></span>` +
                 `<span class="group-label">By Domain</span>` +
                 `<span class="group-count">${rootDomains.length}</span>` +
             `</button>` +
