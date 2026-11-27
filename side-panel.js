@@ -591,11 +591,29 @@ document.getElementById('expand-all').addEventListener('click', () => {
     renderCookies(lastCookies);
 });
 
-document.getElementById('collapse-all').addEventListener('click', () => {
-    for (const el of cookieListEl.querySelectorAll('.group[data-id]')) {
-        collapsedGroups.add(el.dataset.id);
+// Collapse every group and sub-group, including ones not currently
+// rendered because their parent is collapsed.
+function collapseEverything() {
+    for (const g of GROUPS) collapsedGroups.add(g.id);
+    for (const id of ['recent', 'unmodified', 'byDomain']) collapsedGroups.add(id);
+    for (const c of lastCookies) {
+        collapsedGroups.add('recent-' + c.domain);
+        collapsedGroups.add('unmod-' + c.domain);
+        collapsedGroups.add('bydomain-' + rootDomain(c.domain));
     }
+}
+
+document.getElementById('collapse-all').addEventListener('click', () => {
+    collapseEverything();
     renderCookies(lastCookies);
+});
+
+// Hint link in Settings: collapse everything, open By Domain, scroll to it.
+document.getElementById('goto-by-domain').addEventListener('click', () => {
+    collapseEverything();
+    collapsedGroups.delete('byDomain');
+    renderCookies(lastCookies);
+    cookieListEl.querySelector('.group[data-id="byDomain"]')?.scrollIntoView({ block: 'start' });
 });
 
 // --------------------------------------------------------------------------

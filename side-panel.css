@@ -188,9 +188,37 @@ canvas {
     padding: 4px 16px;
 }
 
-.settings[open] > .setting-row:last-of-type,
-.settings[open] > .exempt-list {
+.settings[open] > .hint {
     padding-bottom: 8px;
+}
+
+.hint {
+    padding: 4px 16px 0;
+    font-size: 12px;
+    color: var(--dim);
+    opacity: 0.85;
+    line-height: 1.4;
+}
+
+.link {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.link:hover {
+    color: var(--text);
+}
+
+.hint-infinity {
+    color: var(--green);
+    font-size: 15px;
+    line-height: 0;
 }
 
 .setting-row label {
