@@ -1,0 +1,7 @@
+Toto rozšíření vám umožní nastavit kratší maximální stáří pro každý soubor cookie v prohlížeči.
+
+Mnoho webů nastavuje datum vypršení cookies daleko do budoucna, až 400 dní v Chromu / Edgi a ve Firefoxu možná ještě déle. To znamená, že vás tentýž soubor cookie může sledovat například až 400 dní.
+
+S tímto rozšířením můžete výslovně nastavit výchozí maximální stáří 14 dní nebo jakékoli jiné a soubor cookie bude k tomuto dřívějšímu datu zahozen.
+
+A protože mnoho uživatelů už karty prohlížeče pravidelně nezavírá, mohou mít i cookies relace téměř neomezenou životnost pro sledování aktivity uživatele. Rozšíření umožňuje nastavit maximální stáří cookies relace; ve výchozím nastavení je soubor cookie zahozen 24 hodin po poslední aktualizaci webem.

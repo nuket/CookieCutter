@@ -1,0 +1,7 @@
+Aquesta extensió et permet establir una edat màxima més curta per a cada galeta del navegador.
+
+Molts llocs web fixen dates de caducitat de galetes molt llunyanes, de fins a 400 dies a Chrome / Edge i possiblement més a Firefox. Això vol dir que la mateixa galeta et pot fer seguiment durant fins a 400 dies, per exemple.
+
+Amb aquesta extensió pots establir explícitament una edat màxima predeterminada de 14 dies, o la que vulguis, i la galeta s'eliminarà en aquesta data anterior.
+
+A més, com que molts usuaris ja no tanquen les pestanyes del navegador regularment, les galetes de sessió també poden tenir una vida gairebé il·limitada per fer seguiment de l'activitat. L'extensió et permet fixar una edat màxima per a les galetes de sessió; per defecte, una galeta s'elimina 24 hores després de l'última vegada que un lloc web l'ha actualitzada.

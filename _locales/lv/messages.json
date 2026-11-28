@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Atbrīvojieties no sīkdatnēm ātrāk un samaziniet savu izsekošanas pēdu."
+  },
+  "actionTitle": {
+    "message": "Noklikšķiniet, lai atvērtu / aizvērtu CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Cepums"
+  },
+  "permBanner": {
+    "message": "Lai kaut ko darītu, CookieCutter ir nepieciešama piekļuve visu vietņu sīkdatnēm."
+  },
+  "permGrant": {
+    "message": "Piešķirt piekļuvi"
+  },
+  "statActive": {
+    "message": "Aktīvās"
+  },
+  "statAdded": {
+    "message": "Pievienotās"
+  },
+  "statUpdated": {
+    "message": "Atjauninātās"
+  },
+  "statRemoved": {
+    "message": "Noņemtās"
+  },
+  "statExpired": {
+    "message": "Beigušās"
+  },
+  "chartCaption": {
+    "message": "notikumi / s"
+  },
+  "settings": {
+    "message": "Iestatījumi"
+  },
+  "maxAgeLabel": {
+    "message": "Pastāvīgo sīkdatņu maks. vecums"
+  },
+  "maxAgeTip": {
+    "message": "Sīkdatnes ar derīguma termiņu tiek saīsinātas tā, lai to termiņš beigtos pēc tik dienām no iestatīšanas."
+  },
+  "unitDays": {
+    "message": "dienas"
+  },
+  "unitHours": {
+    "message": "stundas"
+  },
+  "applyNow": {
+    "message": "Lietot tūlīt"
+  },
+  "applyTip": {
+    "message": "Tūlīt saīsināt visu sīkdatņu maksimālo vecumu līdz $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Dzēst ilglaicīgās sīkdatnes"
+  },
+  "deleteTip": {
+    "message": "Tūlīt dzēst visas sīkdatnes, kuru termiņš beidzas pēc vairāk nekā $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 diena"
+  },
+  "dayOther": {
+    "message": "$N$ dienas",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Sesijas sīkdatņu maks. vecums"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Dzēst sesijas sīkdatnes tik ilgi pēc tam, kad vietne tās pēdējo reizi iestatīja"
+  },
+  "clearOnSleepLabel": {
+    "message": "Notīrīt sesijas sīkdatnes miega, bloķēšanas vai pārlūka palaišanas laikā"
+  },
+  "clearOnSleepTip": {
+    "message": "Dzēst visas sesijas sīkdatnes, kad ekrāns tiek bloķēts, dators pamostas no miega vai pārlūks tiek palaists"
+  },
+  "leaveAloneLabel": {
+    "message": "Neaiztikt"
+  },
+  "leaveAloneTip": {
+    "message": "Šo domēnu sīkdatnes nekad netiek automātiski saīsinātas vai notīrītas"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "piemers.lv"
+  },
+  "add": {
+    "message": "Pievienot"
+  },
+  "hint": {
+    "message": "Domēnu var atzīmēt kā neaiztiekamu arī ar tā pogu {inf} {link} zemāk."
+  },
+  "hintLink": {
+    "message": "sarakstā “Pēc domēna”"
+  },
+  "expandAll": {
+    "message": "Izvērst visu"
+  },
+  "collapseAll": {
+    "message": "Sakļaut visu"
+  },
+  "footer": {
+    "message": "autori: {author} un {tool}"
+  },
+  "groupWeek": {
+    "message": "Beidzas ātrāk nekā pēc 1 nedēļas"
+  },
+  "groupMonth": {
+    "message": "Beidzas pēc 1 nedēļas – 1 mēneša"
+  },
+  "group2mo": {
+    "message": "Beidzas pēc 1 – 2 mēnešiem"
+  },
+  "group3mo": {
+    "message": "Beidzas pēc 2 – 3 mēnešiem"
+  },
+  "groupRest": {
+    "message": "Beidzas pēc vairāk nekā 3 mēnešiem"
+  },
+  "groupSession": {
+    "message": "Sesija – beidzas, aizverot pārlūku"
+  },
+  "recentlyModified": {
+    "message": "Nesen mainītās"
+  },
+  "noActivitySeen": {
+    "message": "Nav aktivitātes"
+  },
+  "byDomain": {
+    "message": "Pēc domēna"
+  },
+  "noName": {
+    "message": "(bez nosaukuma)"
+  },
+  "justNow": {
+    "message": "tikko"
+  },
+  "agoSeconds": {
+    "message": "pirms $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "pirms $N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "pirms $N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "pirms $N$ d.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "sesija"
+  },
+  "untilExpired": {
+    "message": "beigusies"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ d.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ mēn.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ g.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Beidzas: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Sesijas sīkdatne: bez termiņa"
+  },
+  "deleteDomainTip": {
+    "message": "Dzēst visas $DOMAIN$ sīkdatnes",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Neaiztikta: noklikšķiniet, lai šīs sīkdatnes atkal saīsinātu"
+  },
+  "keepOffTip": {
+    "message": "Neaiztikt: nekad nesaīsināt un nenotīrīt $DOMAIN$ sīkdatnes",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Pārtraukt aizsargāt $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Notiek…"
+  },
+  "capped": {
+    "message": "Saīsinātas: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Dzēstas: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Neizdevās"
+  },
+  "nothingToDelete": {
+    "message": "Nav ko dzēst"
+  },
+  "clickToConfirm": {
+    "message": "Noklikšķiniet vēlreiz, lai apstiprinātu"
+  },
+  "deleteConfirm": {
+    "message": "Dzēst $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

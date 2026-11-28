@@ -1,0 +1,7 @@
+See laiendus võimaldab määrata iga brauseri küpsise jaoks lühema maksimaalse vanuse.
+
+Paljud veebisaidid seavad küpsiste aegumiskuupäeva kaugele tulevikku: Chrome'is / Edge'is kuni 400 päeva ja Firefoxis võib-olla kauemgi. See tähendab, et sama küpsis võib sind jälgida näiteks kuni 400 päeva.
+
+Selle laiendusega saad selgesõnaliselt määrata vaikimisi maksimaalseks vanuseks 14 päeva või mis tahes muu väärtuse ning küpsis kustutatakse sel varasemal kuupäeval.
+
+Kuna paljud kasutajad ei sulge enam brauseri vahekaarte regulaarselt, võivad ka seansiküpsised elada peaaegu piiramatult ja jälgida kasutaja tegevust. Laiendus võimaldab määrata seansiküpsistele maksimaalse vanuse; vaikimisi kustutatakse küpsis 24 tundi pärast seda, kui veebisait seda viimati uuendas.

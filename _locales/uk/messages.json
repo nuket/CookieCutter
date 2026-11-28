@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Позбувайтеся cookie швидше та зменшуйте свій слід для трекерів."
+  },
+  "actionTitle": {
+    "message": "Натисніть, щоб відкрити / закрити CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Печиво"
+  },
+  "permBanner": {
+    "message": "CookieCutter потребує доступу до cookie всіх сайтів, інакше нічого не зможе зробити."
+  },
+  "permGrant": {
+    "message": "Надати доступ"
+  },
+  "statActive": {
+    "message": "Активні"
+  },
+  "statAdded": {
+    "message": "Додано"
+  },
+  "statUpdated": {
+    "message": "Оновлено"
+  },
+  "statRemoved": {
+    "message": "Видалено"
+  },
+  "statExpired": {
+    "message": "Минули"
+  },
+  "chartCaption": {
+    "message": "подій / с"
+  },
+  "settings": {
+    "message": "Налаштування"
+  },
+  "maxAgeLabel": {
+    "message": "Макс. вік постійних cookie"
+  },
+  "maxAgeTip": {
+    "message": "Cookie з датою закінчення скорочуються так, щоб минути через стільки днів після встановлення."
+  },
+  "unitDays": {
+    "message": "дн."
+  },
+  "unitHours": {
+    "message": "год"
+  },
+  "applyNow": {
+    "message": "Застосувати зараз"
+  },
+  "applyTip": {
+    "message": "Негайно скоротити максимальний вік усіх cookie до $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Видалити довготривалі cookie"
+  },
+  "deleteTip": {
+    "message": "Негайно видалити всі cookie, які минають більш ніж через $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 день"
+  },
+  "dayOther": {
+    "message": "$N$ дн.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Макс. вік сесійних cookie"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Видаляти сесійні cookie через цей час після останнього встановлення сайтом"
+  },
+  "clearOnSleepLabel": {
+    "message": "Очищати сесійні cookie під час сну, блокування або запуску браузера"
+  },
+  "clearOnSleepTip": {
+    "message": "Видаляти всі сесійні cookie, коли екран блокується, комп’ютер прокидається зі сну або браузер запускається"
+  },
+  "leaveAloneLabel": {
+    "message": "Не чіпати"
+  },
+  "leaveAloneTip": {
+    "message": "Cookie цих доменів ніколи не старіють і не очищаються автоматично"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "example.ua"
+  },
+  "add": {
+    "message": "Додати"
+  },
+  "hint": {
+    "message": "Домен також можна позначити як недоторканий кнопкою {inf} у {link} нижче."
+  },
+  "hintLink": {
+    "message": "списку «За доменом»"
+  },
+  "expandAll": {
+    "message": "Розгорнути все"
+  },
+  "collapseAll": {
+    "message": "Згорнути все"
+  },
+  "footer": {
+    "message": "автори: {author} і {tool}"
+  },
+  "groupWeek": {
+    "message": "Минає менш ніж за 1 тиждень"
+  },
+  "groupMonth": {
+    "message": "Минає за 1 тиждень – 1 місяць"
+  },
+  "group2mo": {
+    "message": "Минає за 1 – 2 місяці"
+  },
+  "group3mo": {
+    "message": "Минає за 2 – 3 місяці"
+  },
+  "groupRest": {
+    "message": "Минає більш ніж за 3 місяці"
+  },
+  "groupSession": {
+    "message": "Сесія – минає при закритті браузера"
+  },
+  "recentlyModified": {
+    "message": "Нещодавно змінені"
+  },
+  "noActivitySeen": {
+    "message": "Активності не було"
+  },
+  "byDomain": {
+    "message": "За доменом"
+  },
+  "noName": {
+    "message": "(без імені)"
+  },
+  "justNow": {
+    "message": "щойно"
+  },
+  "agoSeconds": {
+    "message": "$N$ с тому",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ хв тому",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ год тому",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ дн. тому",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "сесія"
+  },
+  "untilExpired": {
+    "message": "минув"
+  },
+  "untilUnderMinute": {
+    "message": "<1 хв"
+  },
+  "untilMinutes": {
+    "message": "$N$ хв",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ год",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ дн.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ міс.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ р.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Минає: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Сесійний cookie: без терміну"
+  },
+  "deleteDomainTip": {
+    "message": "Видалити всі cookie домену $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Не чіпається: натисніть, щоб знову старити ці cookie"
+  },
+  "keepOffTip": {
+    "message": "Не чіпати: ніколи не старити й не очищати cookie домену $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Припинити захищати $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Виконується…"
+  },
+  "capped": {
+    "message": "Скорочено: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Видалено: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Помилка"
+  },
+  "nothingToDelete": {
+    "message": "Нічого видаляти"
+  },
+  "clickToConfirm": {
+    "message": "Натисніть ще раз для підтвердження"
+  },
+  "deleteConfirm": {
+    "message": "Видалити $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

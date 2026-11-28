@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Kvitt deg med informasjonskapsler raskere og reduser sporingsavtrykket ditt."
+  },
+  "actionTitle": {
+    "message": "Klikk for å åpne / lukke CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Kjeks"
+  },
+  "permBanner": {
+    "message": "CookieCutter trenger tilgang til informasjonskapsler på alle nettsteder for å kunne gjøre noe."
+  },
+  "permGrant": {
+    "message": "Gi tilgang"
+  },
+  "statActive": {
+    "message": "Aktive"
+  },
+  "statAdded": {
+    "message": "Lagt til"
+  },
+  "statUpdated": {
+    "message": "Oppdatert"
+  },
+  "statRemoved": {
+    "message": "Fjernet"
+  },
+  "statExpired": {
+    "message": "Utløpt"
+  },
+  "chartCaption": {
+    "message": "hendelser / s"
+  },
+  "settings": {
+    "message": "Innstillinger"
+  },
+  "maxAgeLabel": {
+    "message": "Maks. alder for varige informasjonskapsler"
+  },
+  "maxAgeTip": {
+    "message": "Informasjonskapsler med utløpsdato kortes ned slik at de utløper så mange dager etter at de ble satt."
+  },
+  "unitDays": {
+    "message": "dager"
+  },
+  "unitHours": {
+    "message": "timer"
+  },
+  "applyNow": {
+    "message": "Bruk nå"
+  },
+  "applyTip": {
+    "message": "Kort ned maks. alder for alle informasjonskapsler til $DAYS$ med én gang.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Slett langlivede informasjonskapsler"
+  },
+  "deleteTip": {
+    "message": "Slett alle informasjonskapsler som først utløper om mer enn $DAYS$, med én gang.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 dag"
+  },
+  "dayOther": {
+    "message": "$N$ dager",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Maks. alder for øktkapsler"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Slett øktkapsler så lenge etter at nettstedet sist satte dem"
+  },
+  "clearOnSleepLabel": {
+    "message": "Tøm øktkapsler ved hvilemodus, låsing eller nettleserstart"
+  },
+  "clearOnSleepTip": {
+    "message": "Slett alle øktkapsler når skjermen låses, maskinen våkner fra hvilemodus eller nettleseren starter"
+  },
+  "leaveAloneLabel": {
+    "message": "La være"
+  },
+  "leaveAloneTip": {
+    "message": "Informasjonskapsler fra disse domenene eldes eller tømmes aldri automatisk"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "eksempel.no"
+  },
+  "add": {
+    "message": "Legg til"
+  },
+  "hint": {
+    "message": "Du kan også merke et domene som skal la være, med {inf}-knappen i {link} nedenfor."
+  },
+  "hintLink": {
+    "message": "listen Etter domene"
+  },
+  "expandAll": {
+    "message": "Utvid alle"
+  },
+  "collapseAll": {
+    "message": "Skjul alle"
+  },
+  "footer": {
+    "message": "av {author} og {tool}"
+  },
+  "groupWeek": {
+    "message": "Utløper om mindre enn 1 uke"
+  },
+  "groupMonth": {
+    "message": "Utløper om 1 uke – 1 måned"
+  },
+  "group2mo": {
+    "message": "Utløper om 1 – 2 måneder"
+  },
+  "group3mo": {
+    "message": "Utløper om 2 – 3 måneder"
+  },
+  "groupRest": {
+    "message": "Utløper om mer enn 3 måneder"
+  },
+  "groupSession": {
+    "message": "Økt – utløper når nettleseren lukkes"
+  },
+  "recentlyModified": {
+    "message": "Nylig endret"
+  },
+  "noActivitySeen": {
+    "message": "Ingen aktivitet sett"
+  },
+  "byDomain": {
+    "message": "Etter domene"
+  },
+  "noName": {
+    "message": "(uten navn)"
+  },
+  "justNow": {
+    "message": "nå nettopp"
+  },
+  "agoSeconds": {
+    "message": "for $N$ s siden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "for $N$ min siden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "for $N$ t siden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "for $N$ d siden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "økt"
+  },
+  "untilExpired": {
+    "message": "utløpt"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ t",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ mnd.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ år",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Utløper $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Øktkapsel: ingen utløpsdato"
+  },
+  "deleteDomainTip": {
+    "message": "Slett alle informasjonskapsler for $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Lates være: klikk for å elde disse informasjonskapslene igjen"
+  },
+  "keepOffTip": {
+    "message": "La være: eld eller tøm aldri informasjonskapsler for $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Slutt å beskytte $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Arbeider…"
+  },
+  "capped": {
+    "message": "$N$ kortet ned",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ slettet",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Mislyktes"
+  },
+  "nothingToDelete": {
+    "message": "Ingenting å slette"
+  },
+  "clickToConfirm": {
+    "message": "Klikk igjen for å bekrefte"
+  },
+  "deleteConfirm": {
+    "message": "Slette $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Släpp kakor snabbare och minska ditt spårningsavtryck."
+  },
+  "actionTitle": {
+    "message": "Klicka för att öppna / stänga CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Kaka"
+  },
+  "permBanner": {
+    "message": "CookieCutter behöver åtkomst till kakor på alla webbplatser för att kunna göra något."
+  },
+  "permGrant": {
+    "message": "Ge åtkomst"
+  },
+  "statActive": {
+    "message": "Aktiva"
+  },
+  "statAdded": {
+    "message": "Tillagda"
+  },
+  "statUpdated": {
+    "message": "Uppdaterade"
+  },
+  "statRemoved": {
+    "message": "Borttagna"
+  },
+  "statExpired": {
+    "message": "Utgångna"
+  },
+  "chartCaption": {
+    "message": "händelser / s"
+  },
+  "settings": {
+    "message": "Inställningar"
+  },
+  "maxAgeLabel": {
+    "message": "Maxålder för beständiga kakor"
+  },
+  "maxAgeTip": {
+    "message": "Kakor med utgångsdatum kortas ned så att de går ut så här många dagar efter att de sattes."
+  },
+  "unitDays": {
+    "message": "dagar"
+  },
+  "unitHours": {
+    "message": "timmar"
+  },
+  "applyNow": {
+    "message": "Tillämpa nu"
+  },
+  "applyTip": {
+    "message": "Korta ned maxåldern för alla kakor till $DAYS$ direkt.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Ta bort långlivade kakor"
+  },
+  "deleteTip": {
+    "message": "Ta bort alla kakor som går ut om mer än $DAYS$ direkt.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 dag"
+  },
+  "dayOther": {
+    "message": "$N$ dagar",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Maxålder för sessionskakor"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Ta bort sessionskakor så här lång tid efter att webbplatsen senast satte dem"
+  },
+  "clearOnSleepLabel": {
+    "message": "Rensa sessionskakor vid viloläge, låsning eller webbläsarstart"
+  },
+  "clearOnSleepTip": {
+    "message": "Ta bort alla sessionskakor när skärmen låses, datorn vaknar ur viloläge eller webbläsaren startar"
+  },
+  "leaveAloneLabel": {
+    "message": "Lämna i fred"
+  },
+  "leaveAloneTip": {
+    "message": "Kakor från dessa domäner åldras eller rensas aldrig automatiskt"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "exempel.se"
+  },
+  "add": {
+    "message": "Lägg till"
+  },
+  "hint": {
+    "message": "Du kan också markera en domän att lämna i fred med dess {inf}-knapp i {link} nedan."
+  },
+  "hintLink": {
+    "message": "listan Per domän"
+  },
+  "expandAll": {
+    "message": "Expandera alla"
+  },
+  "collapseAll": {
+    "message": "Fäll ihop alla"
+  },
+  "footer": {
+    "message": "av {author} och {tool}"
+  },
+  "groupWeek": {
+    "message": "Går ut inom 1 vecka"
+  },
+  "groupMonth": {
+    "message": "Går ut om 1 vecka – 1 månad"
+  },
+  "group2mo": {
+    "message": "Går ut om 1 – 2 månader"
+  },
+  "group3mo": {
+    "message": "Går ut om 2 – 3 månader"
+  },
+  "groupRest": {
+    "message": "Går ut om mer än 3 månader"
+  },
+  "groupSession": {
+    "message": "Session – går ut när webbläsaren stängs"
+  },
+  "recentlyModified": {
+    "message": "Nyligen ändrade"
+  },
+  "noActivitySeen": {
+    "message": "Ingen aktivitet sedd"
+  },
+  "byDomain": {
+    "message": "Per domän"
+  },
+  "noName": {
+    "message": "(namnlös)"
+  },
+  "justNow": {
+    "message": "nyss"
+  },
+  "agoSeconds": {
+    "message": "för $N$ s sedan",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "för $N$ min sedan",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "för $N$ h sedan",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "för $N$ d sedan",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "session"
+  },
+  "untilExpired": {
+    "message": "utgången"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ mån",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ år",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Går ut $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Sessionskaka: inget utgångsdatum"
+  },
+  "deleteDomainTip": {
+    "message": "Ta bort alla kakor för $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Lämnas i fred: klicka för att åldra dessa kakor igen"
+  },
+  "keepOffTip": {
+    "message": "Lämna i fred: åldra eller rensa aldrig kakor för $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Sluta skydda $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Arbetar…"
+  },
+  "capped": {
+    "message": "$N$ nedkortade",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ borttagna",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Misslyckades"
+  },
+  "nothingToDelete": {
+    "message": "Inget att ta bort"
+  },
+  "clickToConfirm": {
+    "message": "Klicka igen för att bekräfta"
+  },
+  "deleteConfirm": {
+    "message": "Ta bort $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

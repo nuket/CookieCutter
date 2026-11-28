@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Riješite se kolačića brže i smanjite svoj trag praćenja."
+  },
+  "actionTitle": {
+    "message": "Kliknite za otvaranje / zatvaranje CookieCuttera"
+  },
+  "imgAltCookie": {
+    "message": "Kolačić"
+  },
+  "permBanner": {
+    "message": "CookieCutter treba pristup kolačićima svih web-mjesta da bi mogao išta učiniti."
+  },
+  "permGrant": {
+    "message": "Dodijeli pristup"
+  },
+  "statActive": {
+    "message": "Aktivni"
+  },
+  "statAdded": {
+    "message": "Dodani"
+  },
+  "statUpdated": {
+    "message": "Ažurirani"
+  },
+  "statRemoved": {
+    "message": "Uklonjeni"
+  },
+  "statExpired": {
+    "message": "Istekli"
+  },
+  "chartCaption": {
+    "message": "događaji / s"
+  },
+  "settings": {
+    "message": "Postavke"
+  },
+  "maxAgeLabel": {
+    "message": "Maks. starost trajnih kolačića"
+  },
+  "maxAgeTip": {
+    "message": "Kolačići s datumom isteka skraćuju se tako da isteknu toliko dana nakon postavljanja."
+  },
+  "unitDays": {
+    "message": "dana"
+  },
+  "unitHours": {
+    "message": "sati"
+  },
+  "applyNow": {
+    "message": "Primijeni sada"
+  },
+  "applyTip": {
+    "message": "Odmah skrati maksimalnu starost svih kolačića na $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Izbriši dugotrajne kolačiće"
+  },
+  "deleteTip": {
+    "message": "Odmah izbriši sve kolačiće koji istječu za više od $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 dan"
+  },
+  "dayOther": {
+    "message": "$N$ dana",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Maks. starost kolačića sesije"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Izbriši kolačiće sesije toliko vremena nakon što ih je web-mjesto zadnji put postavilo"
+  },
+  "clearOnSleepLabel": {
+    "message": "Očisti kolačiće sesije pri spavanju, zaključavanju ili pokretanju preglednika"
+  },
+  "clearOnSleepTip": {
+    "message": "Izbriši sve kolačiće sesije kad se zaslon zaključa, računalo probudi iz spavanja ili preglednik pokrene"
+  },
+  "leaveAloneLabel": {
+    "message": "Ne diraj"
+  },
+  "leaveAloneTip": {
+    "message": "Kolačići ovih domena nikad se automatski ne skraćuju niti brišu"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "primjer.hr"
+  },
+  "add": {
+    "message": "Dodaj"
+  },
+  "hint": {
+    "message": "Domenu možete označiti kao nedirnutu i njezinim gumbom {inf} na {link} ispod."
+  },
+  "hintLink": {
+    "message": "popisu Po domeni"
+  },
+  "expandAll": {
+    "message": "Proširi sve"
+  },
+  "collapseAll": {
+    "message": "Sažmi sve"
+  },
+  "footer": {
+    "message": "autori: {author} i {tool}"
+  },
+  "groupWeek": {
+    "message": "Istječe za manje od 1 tjedna"
+  },
+  "groupMonth": {
+    "message": "Istječe za 1 tjedan – 1 mjesec"
+  },
+  "group2mo": {
+    "message": "Istječe za 1 – 2 mjeseca"
+  },
+  "group3mo": {
+    "message": "Istječe za 2 – 3 mjeseca"
+  },
+  "groupRest": {
+    "message": "Istječe za više od 3 mjeseca"
+  },
+  "groupSession": {
+    "message": "Sesija – istječe pri zatvaranju preglednika"
+  },
+  "recentlyModified": {
+    "message": "Nedavno izmijenjeni"
+  },
+  "noActivitySeen": {
+    "message": "Nema aktivnosti"
+  },
+  "byDomain": {
+    "message": "Po domeni"
+  },
+  "noName": {
+    "message": "(bez naziva)"
+  },
+  "justNow": {
+    "message": "upravo sada"
+  },
+  "agoSeconds": {
+    "message": "prije $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "prije $N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "prije $N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "prije $N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "sesija"
+  },
+  "untilExpired": {
+    "message": "isteklo"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ mj.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ g.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Istječe: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Kolačić sesije: bez isteka"
+  },
+  "deleteDomainTip": {
+    "message": "Izbriši sve kolačiće za $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Nedirnuto: kliknite da biste ove kolačiće ponovno skraćivali"
+  },
+  "keepOffTip": {
+    "message": "Ne diraj: nikad ne skraćuj niti briši kolačiće za $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Prestani štititi $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Radim…"
+  },
+  "capped": {
+    "message": "Skraćeno: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Izbrisano: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Neuspjeh"
+  },
+  "nothingToDelete": {
+    "message": "Nema što izbrisati"
+  },
+  "clickToConfirm": {
+    "message": "Kliknite ponovno za potvrdu"
+  },
+  "deleteConfirm": {
+    "message": "Izbrisati $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

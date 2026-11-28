@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Szabaduljon meg gyorsabban a sütiktől, és csökkentse a követési lábnyomát."
+  },
+  "actionTitle": {
+    "message": "Kattintson a CookieCutter megnyitásához / bezárásához"
+  },
+  "imgAltCookie": {
+    "message": "Süti"
+  },
+  "permBanner": {
+    "message": "A CookieCutternek minden webhely sütijeihez hozzá kell férnie, hogy bármit tehessen."
+  },
+  "permGrant": {
+    "message": "Hozzáférés megadása"
+  },
+  "statActive": {
+    "message": "Aktív"
+  },
+  "statAdded": {
+    "message": "Hozzáadva"
+  },
+  "statUpdated": {
+    "message": "Frissítve"
+  },
+  "statRemoved": {
+    "message": "Eltávolítva"
+  },
+  "statExpired": {
+    "message": "Lejárt"
+  },
+  "chartCaption": {
+    "message": "esemény / mp"
+  },
+  "settings": {
+    "message": "Beállítások"
+  },
+  "maxAgeLabel": {
+    "message": "Állandó sütik max. életkora"
+  },
+  "maxAgeTip": {
+    "message": "A lejárati dátummal rendelkező sütik úgy rövidülnek, hogy a beállítás után ennyi nappal lejárjanak."
+  },
+  "unitDays": {
+    "message": "nap"
+  },
+  "unitHours": {
+    "message": "óra"
+  },
+  "applyNow": {
+    "message": "Alkalmazás most"
+  },
+  "applyTip": {
+    "message": "Az összes süti maximális életkorának azonnali rövidítése erre: $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Hosszú életű sütik törlése"
+  },
+  "deleteTip": {
+    "message": "Az összes olyan süti azonnali törlése, amely több mint $DAYS$ múlva jár le.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 nap"
+  },
+  "dayOther": {
+    "message": "$N$ nap",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Munkamenet-sütik max. életkora"
+  },
+  "sessionMaxAgeTip": {
+    "message": "A munkamenet-sütik törlése ennyi idővel azután, hogy a webhely utoljára beállította őket"
+  },
+  "clearOnSleepLabel": {
+    "message": "Munkamenet-sütik törlése alvás, zárolás vagy böngészőindítás esetén"
+  },
+  "clearOnSleepTip": {
+    "message": "Az összes munkamenet-süti törlése a képernyő zárolásakor, a gép alvásból ébredésekor vagy a böngésző indulásakor"
+  },
+  "leaveAloneLabel": {
+    "message": "Békén hagyás"
+  },
+  "leaveAloneTip": {
+    "message": "Ezeknek a domaineknek a sütijei soha nem rövidülnek és nem törlődnek automatikusan"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "pelda.hu"
+  },
+  "add": {
+    "message": "Hozzáadás"
+  },
+  "hint": {
+    "message": "Egy domaint a lenti {link} {inf} gombjával is békén hagyhat."
+  },
+  "hintLink": {
+    "message": "Domain szerinti lista"
+  },
+  "expandAll": {
+    "message": "Összes kibontása"
+  },
+  "collapseAll": {
+    "message": "Összes összecsukása"
+  },
+  "footer": {
+    "message": "készítette: {author} és {tool}"
+  },
+  "groupWeek": {
+    "message": "Kevesebb mint 1 héten belül lejár"
+  },
+  "groupMonth": {
+    "message": "1 hét – 1 hónap múlva lejár"
+  },
+  "group2mo": {
+    "message": "1 – 2 hónap múlva lejár"
+  },
+  "group3mo": {
+    "message": "2 – 3 hónap múlva lejár"
+  },
+  "groupRest": {
+    "message": "Több mint 3 hónap múlva jár le"
+  },
+  "groupSession": {
+    "message": "Munkamenet – a böngésző bezárásakor jár le"
+  },
+  "recentlyModified": {
+    "message": "Nemrég módosítva"
+  },
+  "noActivitySeen": {
+    "message": "Nem volt aktivitás"
+  },
+  "byDomain": {
+    "message": "Domain szerint"
+  },
+  "noName": {
+    "message": "(névtelen)"
+  },
+  "justNow": {
+    "message": "az imént"
+  },
+  "agoSeconds": {
+    "message": "$N$ mp-e",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ perce",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ órája",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ napja",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "munkamenet"
+  },
+  "untilExpired": {
+    "message": "lejárt"
+  },
+  "untilUnderMinute": {
+    "message": "<1 p"
+  },
+  "untilMinutes": {
+    "message": "$N$ p",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ ó",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ n",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ hó",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ év",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Lejár: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Munkamenet-süti: nincs lejárat"
+  },
+  "deleteDomainTip": {
+    "message": "$DOMAIN$ összes sütijének törlése",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Békén hagyva: kattintson, hogy ezek a sütik ismét öregedjenek"
+  },
+  "keepOffTip": {
+    "message": "Békén hagyás: $DOMAIN$ sütijei soha ne öregedjenek és ne törlődjenek",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "$DOMAIN$ védelmének megszüntetése",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Folyamatban…"
+  },
+  "capped": {
+    "message": "$N$ rövidítve",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ törölve",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Sikertelen"
+  },
+  "nothingToDelete": {
+    "message": "Nincs mit törölni"
+  },
+  "clickToConfirm": {
+    "message": "Kattintson újra a megerősítéshez"
+  },
+  "deleteConfirm": {
+    "message": "Törli ($N$)?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

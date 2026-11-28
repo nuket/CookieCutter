@@ -1,0 +1,7 @@
+Tämä laajennus antaa sinun asettaa lyhyemmän enimmäisiän jokaiselle selaimesi evästeelle.
+
+Monet sivustot asettavat evästeiden vanhenemispäivän kauas tulevaisuuteen, jopa 400 päivän päähän Chromessa / Edgessä ja mahdollisesti pidemmälle Firefoxissa. Se tarkoittaa, että sama eväste voi seurata sinua esimerkiksi jopa 400 päivää.
+
+Tällä laajennuksella voit asettaa nimenomaisen oletusenimmäisiän, 14 päivää tai minkä haluat, ja eväste pudotetaan tuona aikaisempana päivänä.
+
+Koska monet käyttäjät eivät enää sulje selaimen välilehtiä säännöllisesti, myös istuntoevästeet voivat elää lähes rajattomasti ja seurata käyttäjän toimintaa. Laajennus antaa asettaa enimmäisiän istuntoevästeille; oletuksena eväste pudotetaan 24 tuntia sen jälkeen, kun sivusto viimeksi päivitti sen.

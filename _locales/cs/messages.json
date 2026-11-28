@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Zbavte se cookies rychleji a zmenšete svou sledovací stopu."
+  },
+  "actionTitle": {
+    "message": "Kliknutím otevřete / zavřete CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Sušenka"
+  },
+  "permBanner": {
+    "message": "CookieCutter potřebuje přístup k cookies všech webů, aby mohl cokoli dělat."
+  },
+  "permGrant": {
+    "message": "Udělit přístup"
+  },
+  "statActive": {
+    "message": "Aktivní"
+  },
+  "statAdded": {
+    "message": "Přidané"
+  },
+  "statUpdated": {
+    "message": "Aktualizované"
+  },
+  "statRemoved": {
+    "message": "Odebrané"
+  },
+  "statExpired": {
+    "message": "Vypršelé"
+  },
+  "chartCaption": {
+    "message": "událostí / s"
+  },
+  "settings": {
+    "message": "Nastavení"
+  },
+  "maxAgeLabel": {
+    "message": "Max. stáří trvalých cookies"
+  },
+  "maxAgeTip": {
+    "message": "Cookies s datem vypršení se zkrátí tak, aby vypršely tolik dní po nastavení."
+  },
+  "unitDays": {
+    "message": "dní"
+  },
+  "unitHours": {
+    "message": "hodin"
+  },
+  "applyNow": {
+    "message": "Použít nyní"
+  },
+  "applyTip": {
+    "message": "Ihned zkrátit maximální stáří všech cookies na $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Smazat dlouhodobé cookies"
+  },
+  "deleteTip": {
+    "message": "Ihned smazat všechny cookies, které vyprší za více než $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 den"
+  },
+  "dayOther": {
+    "message": "$N$ dní",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Max. stáří cookies relace"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Smazat cookies relace po uplynutí této doby od posledního nastavení webem"
+  },
+  "clearOnSleepLabel": {
+    "message": "Vymazat cookies relace při uspání, zamknutí nebo startu prohlížeče"
+  },
+  "clearOnSleepTip": {
+    "message": "Smazat všechny cookies relace při zamknutí obrazovky, probuzení počítače z režimu spánku nebo startu prohlížeče"
+  },
+  "leaveAloneLabel": {
+    "message": "Nechat být"
+  },
+  "leaveAloneTip": {
+    "message": "Cookies těchto domén se nikdy automaticky nezkracují ani nemažou"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "priklad.cz"
+  },
+  "add": {
+    "message": "Přidat"
+  },
+  "hint": {
+    "message": "Doménu můžete nechat být i pomocí jejího tlačítka {inf} v {link} níže."
+  },
+  "hintLink": {
+    "message": "seznamu Podle domény"
+  },
+  "expandAll": {
+    "message": "Rozbalit vše"
+  },
+  "collapseAll": {
+    "message": "Sbalit vše"
+  },
+  "footer": {
+    "message": "autoři: {author} a {tool}"
+  },
+  "groupWeek": {
+    "message": "Vyprší za méně než 1 týden"
+  },
+  "groupMonth": {
+    "message": "Vyprší za 1 týden – 1 měsíc"
+  },
+  "group2mo": {
+    "message": "Vyprší za 1 – 2 měsíce"
+  },
+  "group3mo": {
+    "message": "Vyprší za 2 – 3 měsíce"
+  },
+  "groupRest": {
+    "message": "Vyprší za více než 3 měsíce"
+  },
+  "groupSession": {
+    "message": "Relace – vyprší při zavření prohlížeče"
+  },
+  "recentlyModified": {
+    "message": "Nedávno změněné"
+  },
+  "noActivitySeen": {
+    "message": "Žádná aktivita"
+  },
+  "byDomain": {
+    "message": "Podle domény"
+  },
+  "noName": {
+    "message": "(bez názvu)"
+  },
+  "justNow": {
+    "message": "právě teď"
+  },
+  "agoSeconds": {
+    "message": "před $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "před $N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "před $N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "před $N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "relace"
+  },
+  "untilExpired": {
+    "message": "vypršelo"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ měs.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ r.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Vyprší: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Cookie relace: bez data vypršení"
+  },
+  "deleteDomainTip": {
+    "message": "Smazat všechny cookies domény $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Ponecháno: kliknutím začnete tyto cookies znovu zkracovat"
+  },
+  "keepOffTip": {
+    "message": "Nechat být: nikdy nezkracovat ani nemazat cookies domény $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Přestat chránit $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Pracuji…"
+  },
+  "capped": {
+    "message": "Zkráceno: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Smazáno: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Selhalo"
+  },
+  "nothingToDelete": {
+    "message": "Není co mazat"
+  },
+  "clickToConfirm": {
+    "message": "Potvrďte dalším kliknutím"
+  },
+  "deleteConfirm": {
+    "message": "Smazat $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

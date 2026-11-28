@@ -1,0 +1,7 @@
+Această extensie îți permite să setezi o vârstă maximă mai scurtă pentru fiecare cookie din browser.
+
+Multe site-uri setează date de expirare a cookie-urilor foarte îndepărtate, până la 400 de zile pentru Chrome / Edge și posibil mai mult pentru Firefox. Asta înseamnă că același cookie te poate urmări, de exemplu, timp de până la 400 de zile.
+
+Cu această extensie poți seta explicit o vârstă maximă implicită de 14 zile, sau cât dorești, iar cookie-ul va fi eliminat la acea dată mai apropiată.
+
+În plus, cum mulți utilizatori nu-și mai închid regulat filele browserului, și cookie-urile de sesiune pot avea o durată de viață aproape nelimitată pentru urmărirea activității. Extensia îți permite să setezi o vârstă maximă pentru cookie-urile de sesiune; implicit, un cookie este eliminat la 24 de ore după ultima actualizare de către un site.

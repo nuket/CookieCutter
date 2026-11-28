@@ -1,0 +1,7 @@
+Bu uzantı, tarayıcınızdaki her çerez için daha kısa bir azami yaş belirlemenizi sağlar.
+
+Birçok web sitesi çerezlerin son kullanma tarihini çok ileriye koyar: Chrome / Edge'de 400 güne kadar, Firefox'ta ise muhtemelen daha da uzun. Bu, aynı çerezin sizi örneğin 400 gün boyunca izleyebileceği anlamına gelir.
+
+Bu uzantıyla 14 gün ya da dilediğiniz bir süre için açık bir varsayılan azami yaş belirleyebilirsiniz; çerez bu daha erken tarihte bırakılır.
+
+Ayrıca birçok kullanıcı tarayıcı sekmelerini artık düzenli olarak kapatmadığından, oturum çerezleri de kullanıcı etkinliğini izlemek için neredeyse sınırsız bir ömre sahip olabilir. Bu uzantı, oturum çerezleri için bir azami yaş belirlemenize olanak tanır; varsayılan olarak bir çerez, bir web sitesinin onu son güncellemesinden 24 saat sonra bırakılır.

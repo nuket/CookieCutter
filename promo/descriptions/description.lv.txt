@@ -1,0 +1,7 @@
+Šis paplašinājums ļauj katrai pārlūka sīkdatnei iestatīt īsāku maksimālo vecumu.
+
+Daudzas vietnes sīkdatņu derīguma termiņu nosaka tālu nākotnē: līdz 400 dienām pārlūkos Chrome / Edge un, iespējams, ilgāk pārlūkā Firefox. Tas nozīmē, ka viena un tā pati sīkdatne jūs var izsekot, piemēram, līdz 400 dienām.
+
+Ar šo paplašinājumu varat skaidri iestatīt noklusējuma maksimālo vecumu 14 dienas vai jebkuru citu, un sīkdatne tiks dzēsta šajā agrākajā datumā.
+
+Turklāt, tā kā daudzi lietotāji vairs regulāri neaizver pārlūka cilnes, arī sesijas sīkdatnēm var būt gandrīz neierobežots mūžs lietotāja aktivitātes izsekošanai. Paplašinājums ļauj iestatīt sesijas sīkdatņu maksimālo vecumu; pēc noklusējuma sīkdatne tiek dzēsta 24 stundas pēc tam, kad vietne to pēdējo reizi atjaunināja.

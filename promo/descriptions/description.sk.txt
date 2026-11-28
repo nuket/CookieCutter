@@ -1,0 +1,7 @@
+Toto rozšírenie vám umožní nastaviť kratší maximálny vek pre každý súbor cookie v prehliadači.
+
+Mnohé weby nastavujú dátum exspirácie cookies ďaleko do budúcnosti, až 400 dní v Chrome / Edge a vo Firefoxe možno ešte dlhšie. To znamená, že ten istý súbor cookie vás môže sledovať napríklad až 400 dní.
+
+S týmto rozšírením môžete výslovne nastaviť predvolený maximálny vek 14 dní alebo akýkoľvek iný a súbor cookie bude k tomuto skoršiemu dátumu zahodený.
+
+A keďže mnohí používatelia už karty prehliadača pravidelne nezatvárajú, aj cookies relácie môžu mať takmer neobmedzenú životnosť na sledovanie aktivity používateľa. Rozšírenie umožňuje nastaviť maximálny vek cookies relácie; predvolene sa súbor cookie zahodí 24 hodín po poslednej aktualizácii webom.

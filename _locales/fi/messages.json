@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Pudota evästeet nopeammin ja pienennä seurantajälkeäsi."
+  },
+  "actionTitle": {
+    "message": "Avaa / sulje CookieCutter napsauttamalla"
+  },
+  "imgAltCookie": {
+    "message": "Keksi"
+  },
+  "permBanner": {
+    "message": "CookieCutter tarvitsee pääsyn kaikkien sivustojen evästeisiin voidakseen tehdä mitään."
+  },
+  "permGrant": {
+    "message": "Myönnä pääsy"
+  },
+  "statActive": {
+    "message": "Aktiiviset"
+  },
+  "statAdded": {
+    "message": "Lisätyt"
+  },
+  "statUpdated": {
+    "message": "Päivitetyt"
+  },
+  "statRemoved": {
+    "message": "Poistetut"
+  },
+  "statExpired": {
+    "message": "Vanhentuneet"
+  },
+  "chartCaption": {
+    "message": "tapahtumaa / s"
+  },
+  "settings": {
+    "message": "Asetukset"
+  },
+  "maxAgeLabel": {
+    "message": "Pysyvien evästeiden enimmäisikä"
+  },
+  "maxAgeTip": {
+    "message": "Evästeet, joilla on vanhenemispäivä, lyhennetään vanhenemaan näin monta päivää asettamisen jälkeen."
+  },
+  "unitDays": {
+    "message": "päivää"
+  },
+  "unitHours": {
+    "message": "tuntia"
+  },
+  "applyNow": {
+    "message": "Käytä nyt"
+  },
+  "applyTip": {
+    "message": "Lyhennä kaikkien evästeiden enimmäisikä heti arvoon $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Poista pitkäikäiset evästeet"
+  },
+  "deleteTip": {
+    "message": "Poista heti kaikki evästeet, jotka vanhenevat vasta yli $DAYS$ kuluttua.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 päivä"
+  },
+  "dayOther": {
+    "message": "$N$ päivää",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Istuntoevästeiden enimmäisikä"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Poista istuntoevästeet näin pitkän ajan kuluttua siitä, kun sivusto viimeksi asetti ne"
+  },
+  "clearOnSleepLabel": {
+    "message": "Tyhjennä istuntoevästeet lepotilassa, lukituksessa tai selaimen käynnistyessä"
+  },
+  "clearOnSleepTip": {
+    "message": "Poista kaikki istuntoevästeet, kun näyttö lukitaan, kone herää lepotilasta tai selain käynnistyy"
+  },
+  "leaveAloneLabel": {
+    "message": "Jätä rauhaan"
+  },
+  "leaveAloneTip": {
+    "message": "Näiden verkkotunnusten evästeitä ei koskaan vanhenneta tai tyhjennetä automaattisesti"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "esimerkki.fi"
+  },
+  "add": {
+    "message": "Lisää"
+  },
+  "hint": {
+    "message": "Voit myös merkitä verkkotunnuksen rauhaan jätettäväksi sen {inf}-painikkeella alla olevassa {link}."
+  },
+  "hintLink": {
+    "message": "Verkkotunnuksittain-luettelossa"
+  },
+  "expandAll": {
+    "message": "Laajenna kaikki"
+  },
+  "collapseAll": {
+    "message": "Tiivistä kaikki"
+  },
+  "footer": {
+    "message": "tekijät: {author} ja {tool}"
+  },
+  "groupWeek": {
+    "message": "Vanhenee alle 1 viikossa"
+  },
+  "groupMonth": {
+    "message": "Vanhenee 1 viikon – 1 kuukauden kuluttua"
+  },
+  "group2mo": {
+    "message": "Vanhenee 1 – 2 kuukauden kuluttua"
+  },
+  "group3mo": {
+    "message": "Vanhenee 2 – 3 kuukauden kuluttua"
+  },
+  "groupRest": {
+    "message": "Vanhenee yli 3 kuukauden kuluttua"
+  },
+  "groupSession": {
+    "message": "Istunto – vanhenee, kun selain suljetaan"
+  },
+  "recentlyModified": {
+    "message": "Äskettäin muutetut"
+  },
+  "noActivitySeen": {
+    "message": "Ei havaittua toimintaa"
+  },
+  "byDomain": {
+    "message": "Verkkotunnuksittain"
+  },
+  "noName": {
+    "message": "(ei nimeä)"
+  },
+  "justNow": {
+    "message": "juuri nyt"
+  },
+  "agoSeconds": {
+    "message": "$N$ s sitten",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ min sitten",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ h sitten",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ pv sitten",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "istunto"
+  },
+  "untilExpired": {
+    "message": "vanhentunut"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ pv",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ kk",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ v",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Vanhenee $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Istuntoeväste: ei vanhenemispäivää"
+  },
+  "deleteDomainTip": {
+    "message": "Poista kaikki evästeet verkkotunnukselta $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Jätetty rauhaan: napsauta vanhentaaksesi nämä evästeet taas"
+  },
+  "keepOffTip": {
+    "message": "Jätä rauhaan: älä koskaan vanhenna tai tyhjennä verkkotunnuksen $DOMAIN$ evästeitä",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Lopeta verkkotunnuksen $DOMAIN$ suojaaminen",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Työskennellään…"
+  },
+  "capped": {
+    "message": "$N$ lyhennetty",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ poistettu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Epäonnistui"
+  },
+  "nothingToDelete": {
+    "message": "Ei mitään poistettavaa"
+  },
+  "clickToConfirm": {
+    "message": "Vahvista napsauttamalla uudelleen"
+  },
+  "deleteConfirm": {
+    "message": "Poistetaanko $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

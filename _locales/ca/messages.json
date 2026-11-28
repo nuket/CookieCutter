@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Desfés-te de les galetes més ràpid i redueix la teva empremta de seguiment."
+  },
+  "actionTitle": {
+    "message": "Fes clic per obrir / tancar el CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Galeta"
+  },
+  "permBanner": {
+    "message": "El CookieCutter necessita accés a les galetes de tots els llocs per poder fer res."
+  },
+  "permGrant": {
+    "message": "Concedeix l'accés"
+  },
+  "statActive": {
+    "message": "Actives"
+  },
+  "statAdded": {
+    "message": "Afegides"
+  },
+  "statUpdated": {
+    "message": "Actualitzades"
+  },
+  "statRemoved": {
+    "message": "Eliminades"
+  },
+  "statExpired": {
+    "message": "Caducades"
+  },
+  "chartCaption": {
+    "message": "esdeveniments / s"
+  },
+  "settings": {
+    "message": "Configuració"
+  },
+  "maxAgeLabel": {
+    "message": "Edat màx. de les galetes persistents"
+  },
+  "maxAgeTip": {
+    "message": "Les galetes amb data de caducitat s'escurcen perquè caduquin aquest nombre de dies després d'establir-se."
+  },
+  "unitDays": {
+    "message": "dies"
+  },
+  "unitHours": {
+    "message": "hores"
+  },
+  "applyNow": {
+    "message": "Aplica ara"
+  },
+  "applyTip": {
+    "message": "Escurça ara mateix l'edat màxima de totes les galetes a $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Suprimeix les galetes de llarga durada"
+  },
+  "deleteTip": {
+    "message": "Suprimeix ara mateix totes les galetes que caduquen d'aquí a més de $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 dia"
+  },
+  "dayOther": {
+    "message": "$N$ dies",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Edat màx. de les galetes de sessió"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Suprimeix les galetes de sessió passat aquest temps des que el lloc les va establir per última vegada"
+  },
+  "clearOnSleepLabel": {
+    "message": "Esborra les galetes de sessió en suspendre, bloquejar o iniciar el navegador"
+  },
+  "clearOnSleepTip": {
+    "message": "Suprimeix totes les galetes de sessió quan es bloqueja la pantalla, l'ordinador surt de la suspensió o s'inicia el navegador"
+  },
+  "leaveAloneLabel": {
+    "message": "No toquis"
+  },
+  "leaveAloneTip": {
+    "message": "Les galetes d'aquests dominis no s'envelleixen ni s'esborren mai automàticament"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "exemple.cat"
+  },
+  "add": {
+    "message": "Afegeix"
+  },
+  "hint": {
+    "message": "També pots marcar un domini perquè no es toqui amb el seu botó {inf} a la {link} de sota."
+  },
+  "hintLink": {
+    "message": "llista Per domini"
+  },
+  "expandAll": {
+    "message": "Desplega-ho tot"
+  },
+  "collapseAll": {
+    "message": "Replega-ho tot"
+  },
+  "footer": {
+    "message": "per {author} i {tool}"
+  },
+  "groupWeek": {
+    "message": "Caduca d'aquí a menys d'1 setmana"
+  },
+  "groupMonth": {
+    "message": "Caduca d'aquí a 1 setmana – 1 mes"
+  },
+  "group2mo": {
+    "message": "Caduca d'aquí a 1 – 2 mesos"
+  },
+  "group3mo": {
+    "message": "Caduca d'aquí a 2 – 3 mesos"
+  },
+  "groupRest": {
+    "message": "Caduca d'aquí a més de 3 mesos"
+  },
+  "groupSession": {
+    "message": "Sessió – caduca en tancar el navegador"
+  },
+  "recentlyModified": {
+    "message": "Modificades recentment"
+  },
+  "noActivitySeen": {
+    "message": "Sense activitat"
+  },
+  "byDomain": {
+    "message": "Per domini"
+  },
+  "noName": {
+    "message": "(sense nom)"
+  },
+  "justNow": {
+    "message": "ara mateix"
+  },
+  "agoSeconds": {
+    "message": "fa $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "fa $N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "fa $N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "fa $N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "sessió"
+  },
+  "untilExpired": {
+    "message": "caducada"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ mesos",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ a",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Caduca el $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Galeta de sessió: sense caducitat"
+  },
+  "deleteDomainTip": {
+    "message": "Suprimeix totes les galetes de $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Sense tocar: fes clic per tornar a envellir aquestes galetes"
+  },
+  "keepOffTip": {
+    "message": "No toquis: no envelleixis ni esborris mai les galetes de $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Deixa de protegir $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "S'està treballant…"
+  },
+  "capped": {
+    "message": "$N$ escurçades",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ suprimides",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Ha fallat"
+  },
+  "nothingToDelete": {
+    "message": "No hi ha res per suprimir"
+  },
+  "clickToConfirm": {
+    "message": "Torna a fer clic per confirmar"
+  },
+  "deleteConfirm": {
+    "message": "Vols suprimir $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

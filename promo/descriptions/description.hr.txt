@@ -1,0 +1,7 @@
+Ovo proširenje omogućuje vam da postavite kraću maksimalnu starost za svaki kolačić u pregledniku.
+
+Mnoga web-mjesta postavljaju datume isteka kolačića daleko u budućnost, do 400 dana za Chrome / Edge i moguće dulje za Firefox. To znači da vas isti kolačić može pratiti, primjerice, do 400 dana.
+
+S ovim proširenjem možete izričito postaviti zadanu maksimalnu starost od 14 dana ili koju god želite, a kolačić će biti odbačen na taj raniji datum.
+
+Osim toga, budući da mnogi korisnici više ne zatvaraju redovito kartice preglednika, i kolačići sesije mogu imati gotovo neograničen vijek za praćenje aktivnosti. Proširenje vam omogućuje postavljanje maksimalne starosti kolačića sesije; prema zadanim postavkama kolačić se odbacuje 24 sata nakon što ga je web-mjesto zadnji put ažuriralo.

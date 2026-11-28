@@ -1,0 +1,7 @@
+Denne utvidelsen lar deg sette en kortere maksimal alder for hver informasjonskapsel i nettleseren.
+
+Mange nettsteder setter utløpsdatoen for informasjonskapsler langt frem i tid, opptil 400 dager i Chrome / Edge og muligens lenger i Firefox. Det betyr at den samme kapselen for eksempel kan spore deg i opptil 400 dager.
+
+Med denne utvidelsen kan du uttrykkelig sette en standard maks. alder på 14 dager, eller det du ønsker, og kapselen fjernes på den tidligere datoen.
+
+Siden mange brukere dessuten ikke lenger lukker nettleserfanene regelmessig, kan også øktkapsler få nesten ubegrenset levetid for å spore brukeraktivitet. Utvidelsen lar deg sette en maks. alder for øktkapsler; som standard fjernes en kapsel 24 timer etter at et nettsted sist oppdaterte den.

@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "تخلّص من ملفات تعريف الارتباط أسرع وقلّل أثر التتبّع الخاص بك."
+  },
+  "actionTitle": {
+    "message": "انقر لفتح / إغلاق CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "كعكة"
+  },
+  "permBanner": {
+    "message": "يحتاج CookieCutter إلى الوصول إلى ملفات تعريف الارتباط في جميع المواقع ليعمل."
+  },
+  "permGrant": {
+    "message": "منح الوصول"
+  },
+  "statActive": {
+    "message": "نشطة"
+  },
+  "statAdded": {
+    "message": "مضافة"
+  },
+  "statUpdated": {
+    "message": "محدّثة"
+  },
+  "statRemoved": {
+    "message": "محذوفة"
+  },
+  "statExpired": {
+    "message": "منتهية"
+  },
+  "chartCaption": {
+    "message": "حدث / ث"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "maxAgeLabel": {
+    "message": "الحد الأقصى لعمر الملفات الدائمة"
+  },
+  "maxAgeTip": {
+    "message": "تُقصَّر ملفات تعريف الارتباط التي لها تاريخ انتهاء بحيث تنتهي بعد هذا العدد من الأيام من تعيينها."
+  },
+  "unitDays": {
+    "message": "يومًا"
+  },
+  "unitHours": {
+    "message": "ساعة"
+  },
+  "applyNow": {
+    "message": "تطبيق الآن"
+  },
+  "applyTip": {
+    "message": "تقصير الحد الأقصى لعمر جميع ملفات تعريف الارتباط إلى $DAYS$ الآن.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "حذف الملفات طويلة الأمد"
+  },
+  "deleteTip": {
+    "message": "حذف جميع ملفات تعريف الارتباط التي تنتهي بعد أكثر من $DAYS$ الآن.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "يوم واحد"
+  },
+  "dayOther": {
+    "message": "$N$ يومًا",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "الحد الأقصى لعمر ملفات الجلسة"
+  },
+  "sessionMaxAgeTip": {
+    "message": "حذف ملفات الجلسة بعد مرور هذه المدة على آخر تعيين لها من الموقع"
+  },
+  "clearOnSleepLabel": {
+    "message": "مسح ملفات الجلسة عند السكون أو القفل أو بدء المتصفح"
+  },
+  "clearOnSleepTip": {
+    "message": "حذف جميع ملفات الجلسة عند قفل الشاشة أو استيقاظ الجهاز من السكون أو بدء تشغيل المتصفح"
+  },
+  "leaveAloneLabel": {
+    "message": "اتركه"
+  },
+  "leaveAloneTip": {
+    "message": "لا تُقصَّر ملفات تعريف الارتباط لهذه النطاقات ولا تُمسح تلقائيًا أبدًا"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "example.com"
+  },
+  "add": {
+    "message": "إضافة"
+  },
+  "hint": {
+    "message": "يمكنك أيضًا وضع علامة «اتركه» على نطاق عبر زر {inf} الخاص به في {link} أدناه."
+  },
+  "hintLink": {
+    "message": "قائمة «حسب النطاق»"
+  },
+  "expandAll": {
+    "message": "توسيع الكل"
+  },
+  "collapseAll": {
+    "message": "طيّ الكل"
+  },
+  "footer": {
+    "message": "من {author} و{tool}"
+  },
+  "groupWeek": {
+    "message": "ينتهي خلال أقل من أسبوع"
+  },
+  "groupMonth": {
+    "message": "ينتهي خلال أسبوع – شهر"
+  },
+  "group2mo": {
+    "message": "ينتهي خلال 1 – 2 شهر"
+  },
+  "group3mo": {
+    "message": "ينتهي خلال 2 – 3 أشهر"
+  },
+  "groupRest": {
+    "message": "ينتهي بعد أكثر من 3 أشهر"
+  },
+  "groupSession": {
+    "message": "جلسة – ينتهي عند إغلاق المتصفح"
+  },
+  "recentlyModified": {
+    "message": "عُدّلت مؤخرًا"
+  },
+  "noActivitySeen": {
+    "message": "لا نشاط"
+  },
+  "byDomain": {
+    "message": "حسب النطاق"
+  },
+  "noName": {
+    "message": "(بلا اسم)"
+  },
+  "justNow": {
+    "message": "الآن"
+  },
+  "agoSeconds": {
+    "message": "قبل $N$ ث",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "قبل $N$ د",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "قبل $N$ س",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "قبل $N$ ي",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "جلسة"
+  },
+  "untilExpired": {
+    "message": "منتهٍ"
+  },
+  "untilUnderMinute": {
+    "message": "<1 د"
+  },
+  "untilMinutes": {
+    "message": "$N$ د",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ س",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ ي",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ ش",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ سنة",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "ينتهي في $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "ملف جلسة: بلا تاريخ انتهاء"
+  },
+  "deleteDomainTip": {
+    "message": "حذف جميع ملفات تعريف الارتباط لـ $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "متروك: انقر لإعادة تقصير هذه الملفات"
+  },
+  "keepOffTip": {
+    "message": "اتركه: لا تُقصِّر أو تمسح ملفات $DOMAIN$ أبدًا",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "إيقاف حماية $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "جارٍ العمل…"
+  },
+  "capped": {
+    "message": "تم تقصير $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "تم حذف $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "فشل"
+  },
+  "nothingToDelete": {
+    "message": "لا شيء للحذف"
+  },
+  "clickToConfirm": {
+    "message": "انقر مرة أخرى للتأكيد"
+  },
+  "deleteConfirm": {
+    "message": "حذف $N$؟",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

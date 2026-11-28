@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Atsikratykite slapukų greičiau ir sumažinkite savo sekimo pėdsaką."
+  },
+  "actionTitle": {
+    "message": "Spustelėkite, kad atidarytumėte / uždarytumėte CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Sausainis"
+  },
+  "permBanner": {
+    "message": "Kad galėtų ką nors daryti, CookieCutter reikia prieigos prie visų svetainių slapukų."
+  },
+  "permGrant": {
+    "message": "Suteikti prieigą"
+  },
+  "statActive": {
+    "message": "Aktyvūs"
+  },
+  "statAdded": {
+    "message": "Pridėti"
+  },
+  "statUpdated": {
+    "message": "Atnaujinti"
+  },
+  "statRemoved": {
+    "message": "Pašalinti"
+  },
+  "statExpired": {
+    "message": "Pasibaigę"
+  },
+  "chartCaption": {
+    "message": "įvykiai / s"
+  },
+  "settings": {
+    "message": "Nustatymai"
+  },
+  "maxAgeLabel": {
+    "message": "Didž. nuolatinių slapukų amžius"
+  },
+  "maxAgeTip": {
+    "message": "Slapukai su galiojimo data sutrumpinami taip, kad baigtų galioti po tiek dienų nuo nustatymo."
+  },
+  "unitDays": {
+    "message": "d."
+  },
+  "unitHours": {
+    "message": "val."
+  },
+  "applyNow": {
+    "message": "Taikyti dabar"
+  },
+  "applyTip": {
+    "message": "Iš karto sutrumpinti visų slapukų didžiausią amžių iki $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Ištrinti ilgalaikius slapukus"
+  },
+  "deleteTip": {
+    "message": "Iš karto ištrinti visus slapukus, kurie baigia galioti po daugiau nei $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 d."
+  },
+  "dayOther": {
+    "message": "$N$ d.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Didž. seanso slapukų amžius"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Ištrinti seanso slapukus praėjus tiek laiko nuo paskutinio svetainės nustatymo"
+  },
+  "clearOnSleepLabel": {
+    "message": "Valyti seanso slapukus užmiegant, užrakinant arba paleidžiant naršyklę"
+  },
+  "clearOnSleepTip": {
+    "message": "Ištrinti visus seanso slapukus, kai užrakinamas ekranas, kompiuteris pabunda iš miego arba paleidžiama naršyklė"
+  },
+  "leaveAloneLabel": {
+    "message": "Neliesti"
+  },
+  "leaveAloneTip": {
+    "message": "Šių domenų slapukai niekada automatiškai netrumpinami ir nevalomi"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "pavyzdys.lt"
+  },
+  "add": {
+    "message": "Pridėti"
+  },
+  "hint": {
+    "message": "Domeną neliesti galite pažymėti ir jo mygtuku {inf} {link} žemiau."
+  },
+  "hintLink": {
+    "message": "sąraše „Pagal domeną“"
+  },
+  "expandAll": {
+    "message": "Išskleisti viską"
+  },
+  "collapseAll": {
+    "message": "Suskleisti viską"
+  },
+  "footer": {
+    "message": "autoriai: {author} ir {tool}"
+  },
+  "groupWeek": {
+    "message": "Baigia galioti greičiau nei per 1 savaitę"
+  },
+  "groupMonth": {
+    "message": "Baigia galioti po 1 savaitės – 1 mėnesio"
+  },
+  "group2mo": {
+    "message": "Baigia galioti po 1 – 2 mėnesių"
+  },
+  "group3mo": {
+    "message": "Baigia galioti po 2 – 3 mėnesių"
+  },
+  "groupRest": {
+    "message": "Baigia galioti po daugiau nei 3 mėnesių"
+  },
+  "groupSession": {
+    "message": "Seansas – baigia galioti uždarius naršyklę"
+  },
+  "recentlyModified": {
+    "message": "Neseniai pakeisti"
+  },
+  "noActivitySeen": {
+    "message": "Veiklos nematyta"
+  },
+  "byDomain": {
+    "message": "Pagal domeną"
+  },
+  "noName": {
+    "message": "(be pavadinimo)"
+  },
+  "justNow": {
+    "message": "ką tik"
+  },
+  "agoSeconds": {
+    "message": "prieš $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "prieš $N$ min.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "prieš $N$ val.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "prieš $N$ d.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "seansas"
+  },
+  "untilExpired": {
+    "message": "baigė galioti"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min."
+  },
+  "untilMinutes": {
+    "message": "$N$ min.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ val.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ d.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ mėn.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ m.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Baigia galioti: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Seanso slapukas: be galiojimo datos"
+  },
+  "deleteDomainTip": {
+    "message": "Ištrinti visus $DOMAIN$ slapukus",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Neliečiama: spustelėkite, kad šie slapukai vėl būtų trumpinami"
+  },
+  "keepOffTip": {
+    "message": "Neliesti: niekada netrumpinti ir nevalyti $DOMAIN$ slapukų",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Nebesaugoti $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Vykdoma…"
+  },
+  "capped": {
+    "message": "Sutrumpinta: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Ištrinta: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Nepavyko"
+  },
+  "nothingToDelete": {
+    "message": "Nėra ko trinti"
+  },
+  "clickToConfirm": {
+    "message": "Spustelėkite dar kartą, kad patvirtintumėte"
+  },
+  "deleteConfirm": {
+    "message": "Ištrinti $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

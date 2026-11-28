@@ -25,7 +25,9 @@ export function dayCount(n) {
 //   data-i18n-placeholder="key" -> placeholder
 //   data-i18n-alt="key"         -> alt
 export function localizeDocument(root = document) {
-    document.documentElement.lang = chrome.i18n?.getUILanguage?.() || 'en';
+    const lang = chrome.i18n?.getUILanguage?.() || 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.dir  = /^(ar|he|fa|ur)(-|_|$)/i.test(lang) ? 'rtl' : 'ltr';
     for (const el of root.querySelectorAll('[data-i18n]'))             el.textContent = t(el.dataset.i18n);
     for (const el of root.querySelectorAll('[data-i18n-title]'))       el.title       = t(el.dataset.i18nTitle);
     for (const el of root.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = t(el.dataset.i18nPlaceholder);

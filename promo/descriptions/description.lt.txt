@@ -1,0 +1,7 @@
+Šis plėtinys leidžia kiekvienam naršyklės slapukui nustatyti trumpesnį didžiausią amžių.
+
+Daugelis svetainių nustato slapukų galiojimo datas toli ateityje: iki 400 dienų „Chrome“ / „Edge“ ir galbūt ilgiau „Firefox“. Tai reiškia, kad tas pats slapukas gali jus sekti, pavyzdžiui, iki 400 dienų.
+
+Su šiuo plėtiniu galite aiškiai nustatyti numatytąjį didžiausią 14 dienų ar bet kokį kitą amžių, ir slapukas bus pašalintas tą ankstesnę dieną.
+
+Be to, kadangi daugelis naudotojų nebeuždaro naršyklės kortelių reguliariai, ir seanso slapukai gali gyvuoti beveik neribotai, sekdami naudotojo veiklą. Plėtinys leidžia nustatyti didžiausią seanso slapukų amžių; pagal numatytuosius nustatymus slapukas pašalinamas praėjus 24 valandoms nuo paskutinio svetainės atnaujinimo.

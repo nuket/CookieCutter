@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Решите се колачића брже и смањите свој траг праћења."
+  },
+  "actionTitle": {
+    "message": "Кликните да отворите / затворите CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Колачић"
+  },
+  "permBanner": {
+    "message": "CookieCutter треба приступ колачићима свих сајтова да би ишта могао да уради."
+  },
+  "permGrant": {
+    "message": "Дозволи приступ"
+  },
+  "statActive": {
+    "message": "Активни"
+  },
+  "statAdded": {
+    "message": "Додати"
+  },
+  "statUpdated": {
+    "message": "Ажурирани"
+  },
+  "statRemoved": {
+    "message": "Уклоњени"
+  },
+  "statExpired": {
+    "message": "Истекли"
+  },
+  "chartCaption": {
+    "message": "догађаји / с"
+  },
+  "settings": {
+    "message": "Подешавања"
+  },
+  "maxAgeLabel": {
+    "message": "Макс. старост трајних колачића"
+  },
+  "maxAgeTip": {
+    "message": "Колачићи са датумом истека скраћују се тако да истекну толико дана након постављања."
+  },
+  "unitDays": {
+    "message": "дана"
+  },
+  "unitHours": {
+    "message": "сати"
+  },
+  "applyNow": {
+    "message": "Примени сада"
+  },
+  "applyTip": {
+    "message": "Одмах скрати максималну старост свих колачића на $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Обриши дуготрајне колачиће"
+  },
+  "deleteTip": {
+    "message": "Одмах обриши све колачиће који истичу за више од $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 дан"
+  },
+  "dayOther": {
+    "message": "$N$ дана",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Макс. старост колачића сесије"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Обриши колачиће сесије толико времена након што их је сајт последњи пут поставио"
+  },
+  "clearOnSleepLabel": {
+    "message": "Очисти колачиће сесије при спавању, закључавању или покретању прегледача"
+  },
+  "clearOnSleepTip": {
+    "message": "Обриши све колачиће сесије кад се екран закључа, рачунар пробуди из спавања или прегледач покрене"
+  },
+  "leaveAloneLabel": {
+    "message": "Не дирај"
+  },
+  "leaveAloneTip": {
+    "message": "Колачићи ових домена никад се аутоматски не скраћују нити бришу"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "primer.rs"
+  },
+  "add": {
+    "message": "Додај"
+  },
+  "hint": {
+    "message": "Домен можете означити као недирнут и његовим дугметом {inf} на {link} испод."
+  },
+  "hintLink": {
+    "message": "листи „По домену“"
+  },
+  "expandAll": {
+    "message": "Прошири све"
+  },
+  "collapseAll": {
+    "message": "Скупи све"
+  },
+  "footer": {
+    "message": "аутори: {author} и {tool}"
+  },
+  "groupWeek": {
+    "message": "Истиче за мање од 1 недеље"
+  },
+  "groupMonth": {
+    "message": "Истиче за 1 недељу – 1 месец"
+  },
+  "group2mo": {
+    "message": "Истиче за 1 – 2 месеца"
+  },
+  "group3mo": {
+    "message": "Истиче за 2 – 3 месеца"
+  },
+  "groupRest": {
+    "message": "Истиче за више од 3 месеца"
+  },
+  "groupSession": {
+    "message": "Сесија – истиче при затварању прегледача"
+  },
+  "recentlyModified": {
+    "message": "Недавно измењени"
+  },
+  "noActivitySeen": {
+    "message": "Нема активности"
+  },
+  "byDomain": {
+    "message": "По домену"
+  },
+  "noName": {
+    "message": "(без имена)"
+  },
+  "justNow": {
+    "message": "управо сада"
+  },
+  "agoSeconds": {
+    "message": "пре $N$ с",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "пре $N$ мин",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "пре $N$ ч",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "пре $N$ д",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "сесија"
+  },
+  "untilExpired": {
+    "message": "истекло"
+  },
+  "untilUnderMinute": {
+    "message": "<1 мин"
+  },
+  "untilMinutes": {
+    "message": "$N$ мин",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ ч",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ д",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ мес.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ г.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Истиче: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Колачић сесије: без истека"
+  },
+  "deleteDomainTip": {
+    "message": "Обриши све колачиће за $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Недирнуто: кликните да бисте ове колачиће поново скраћивали"
+  },
+  "keepOffTip": {
+    "message": "Не дирај: никад не скраћуј нити бриши колачиће за $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Престани да штитиш $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Радим…"
+  },
+  "capped": {
+    "message": "Скраћено: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Обрисано: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Неуспех"
+  },
+  "nothingToDelete": {
+    "message": "Нема шта да се обрише"
+  },
+  "clickToConfirm": {
+    "message": "Кликните поново за потврду"
+  },
+  "deleteConfirm": {
+    "message": "Обрисати $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

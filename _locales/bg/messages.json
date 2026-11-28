@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Отървете се от бисквитките по-бързо и намалете следата си за проследяване."
+  },
+  "actionTitle": {
+    "message": "Щракнете, за да отворите / затворите CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Бисквитка"
+  },
+  "permBanner": {
+    "message": "CookieCutter се нуждае от достъп до бисквитките на всички сайтове, за да работи."
+  },
+  "permGrant": {
+    "message": "Дай достъп"
+  },
+  "statActive": {
+    "message": "Активни"
+  },
+  "statAdded": {
+    "message": "Добавени"
+  },
+  "statUpdated": {
+    "message": "Обновени"
+  },
+  "statRemoved": {
+    "message": "Премахнати"
+  },
+  "statExpired": {
+    "message": "Изтекли"
+  },
+  "chartCaption": {
+    "message": "събития / с"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "maxAgeLabel": {
+    "message": "Макс. възраст на постоянните бисквитки"
+  },
+  "maxAgeTip": {
+    "message": "Бисквитките с дата на изтичане се скъсяват така, че да изтекат толкова дни след задаването им."
+  },
+  "unitDays": {
+    "message": "дни"
+  },
+  "unitHours": {
+    "message": "часа"
+  },
+  "applyNow": {
+    "message": "Приложи сега"
+  },
+  "applyTip": {
+    "message": "Веднага скъси максималната възраст на всички бисквитки до $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Изтрий дълготрайните бисквитки"
+  },
+  "deleteTip": {
+    "message": "Веднага изтрий всички бисквитки, които изтичат след повече от $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 ден"
+  },
+  "dayOther": {
+    "message": "$N$ дни",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Макс. възраст на сесийните бисквитки"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Изтривай сесийните бисквитки толкова време след последното им задаване от сайта"
+  },
+  "clearOnSleepLabel": {
+    "message": "Изчиствай сесийните бисквитки при заспиване, заключване или стартиране на браузъра"
+  },
+  "clearOnSleepTip": {
+    "message": "Изтривай всички сесийни бисквитки при заключване на екрана, събуждане на компютъра или стартиране на браузъра"
+  },
+  "leaveAloneLabel": {
+    "message": "Не пипай"
+  },
+  "leaveAloneTip": {
+    "message": "Бисквитките на тези домейни никога не се скъсяват или изчистват автоматично"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "primer.bg"
+  },
+  "add": {
+    "message": "Добави"
+  },
+  "hint": {
+    "message": "Можете да отбележите домейн като непипан и с бутона му {inf} в {link} по-долу."
+  },
+  "hintLink": {
+    "message": "списъка „По домейн“"
+  },
+  "expandAll": {
+    "message": "Разгъни всички"
+  },
+  "collapseAll": {
+    "message": "Свий всички"
+  },
+  "footer": {
+    "message": "от {author} и {tool}"
+  },
+  "groupWeek": {
+    "message": "Изтича след по-малко от 1 седмица"
+  },
+  "groupMonth": {
+    "message": "Изтича след 1 седмица – 1 месец"
+  },
+  "group2mo": {
+    "message": "Изтича след 1 – 2 месеца"
+  },
+  "group3mo": {
+    "message": "Изтича след 2 – 3 месеца"
+  },
+  "groupRest": {
+    "message": "Изтича след повече от 3 месеца"
+  },
+  "groupSession": {
+    "message": "Сесия – изтича при затваряне на браузъра"
+  },
+  "recentlyModified": {
+    "message": "Наскоро променени"
+  },
+  "noActivitySeen": {
+    "message": "Няма активност"
+  },
+  "byDomain": {
+    "message": "По домейн"
+  },
+  "noName": {
+    "message": "(без име)"
+  },
+  "justNow": {
+    "message": "току-що"
+  },
+  "agoSeconds": {
+    "message": "преди $N$ с",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "преди $N$ мин",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "преди $N$ ч",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "преди $N$ д",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "сесия"
+  },
+  "untilExpired": {
+    "message": "изтекла"
+  },
+  "untilUnderMinute": {
+    "message": "<1 мин"
+  },
+  "untilMinutes": {
+    "message": "$N$ мин",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ ч",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ д",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ мес.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ г.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Изтича: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Сесийна бисквитка: без срок"
+  },
+  "deleteDomainTip": {
+    "message": "Изтрий всички бисквитки за $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Не се пипа: щракнете, за да скъсявате тези бисквитки отново"
+  },
+  "keepOffTip": {
+    "message": "Не пипай: никога не скъсявай и не изчиствай бисквитките за $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Спри да защитаваш $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Работя…"
+  },
+  "capped": {
+    "message": "Скъсени: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Изтрити: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Неуспешно"
+  },
+  "nothingToDelete": {
+    "message": "Няма какво да се изтрие"
+  },
+  "clickToConfirm": {
+    "message": "Щракнете отново за потвърждение"
+  },
+  "deleteConfirm": {
+    "message": "Да се изтрият $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

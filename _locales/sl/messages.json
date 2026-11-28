@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Znebite se piškotkov hitreje in zmanjšajte svojo sled sledenja."
+  },
+  "actionTitle": {
+    "message": "Kliknite za odpiranje / zapiranje CookieCutterja"
+  },
+  "imgAltCookie": {
+    "message": "Piškotek"
+  },
+  "permBanner": {
+    "message": "CookieCutter potrebuje dostop do piškotkov vseh spletnih mest, da lahko karkoli naredi."
+  },
+  "permGrant": {
+    "message": "Dovoli dostop"
+  },
+  "statActive": {
+    "message": "Aktivni"
+  },
+  "statAdded": {
+    "message": "Dodani"
+  },
+  "statUpdated": {
+    "message": "Posodobljeni"
+  },
+  "statRemoved": {
+    "message": "Odstranjeni"
+  },
+  "statExpired": {
+    "message": "Potekli"
+  },
+  "chartCaption": {
+    "message": "dogodki / s"
+  },
+  "settings": {
+    "message": "Nastavitve"
+  },
+  "maxAgeLabel": {
+    "message": "Najv. starost trajnih piškotkov"
+  },
+  "maxAgeTip": {
+    "message": "Piškotki z datumom poteka se skrajšajo tako, da potečejo toliko dni po nastavitvi."
+  },
+  "unitDays": {
+    "message": "dni"
+  },
+  "unitHours": {
+    "message": "ur"
+  },
+  "applyNow": {
+    "message": "Uporabi zdaj"
+  },
+  "applyTip": {
+    "message": "Takoj skrajšaj največjo starost vseh piškotkov na $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Izbriši dolgotrajne piškotke"
+  },
+  "deleteTip": {
+    "message": "Takoj izbriši vse piškotke, ki potečejo čez več kot $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 dan"
+  },
+  "dayOther": {
+    "message": "$N$ dni",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Najv. starost piškotkov seje"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Izbriši piškotke seje toliko časa po tem, ko jih je spletno mesto nazadnje nastavilo"
+  },
+  "clearOnSleepLabel": {
+    "message": "Počisti piškotke seje ob spanju, zaklepanju ali zagonu brskalnika"
+  },
+  "clearOnSleepTip": {
+    "message": "Izbriši vse piškotke seje, ko se zaslon zaklene, računalnik prebudi iz spanja ali brskalnik zažene"
+  },
+  "leaveAloneLabel": {
+    "message": "Pusti pri miru"
+  },
+  "leaveAloneTip": {
+    "message": "Piškotki teh domen se nikoli samodejno ne skrajšajo ali počistijo"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "primer.si"
+  },
+  "add": {
+    "message": "Dodaj"
+  },
+  "hint": {
+    "message": "Domeno lahko označite, naj ostane pri miru, tudi z njenim gumbom {inf} na {link} spodaj."
+  },
+  "hintLink": {
+    "message": "seznamu Po domeni"
+  },
+  "expandAll": {
+    "message": "Razširi vse"
+  },
+  "collapseAll": {
+    "message": "Strni vse"
+  },
+  "footer": {
+    "message": "avtorja: {author} in {tool}"
+  },
+  "groupWeek": {
+    "message": "Poteče v manj kot 1 tednu"
+  },
+  "groupMonth": {
+    "message": "Poteče čez 1 teden – 1 mesec"
+  },
+  "group2mo": {
+    "message": "Poteče čez 1 – 2 meseca"
+  },
+  "group3mo": {
+    "message": "Poteče čez 2 – 3 mesece"
+  },
+  "groupRest": {
+    "message": "Poteče čez več kot 3 mesece"
+  },
+  "groupSession": {
+    "message": "Seja – poteče ob zaprtju brskalnika"
+  },
+  "recentlyModified": {
+    "message": "Nedavno spremenjeni"
+  },
+  "noActivitySeen": {
+    "message": "Ni dejavnosti"
+  },
+  "byDomain": {
+    "message": "Po domeni"
+  },
+  "noName": {
+    "message": "(brez imena)"
+  },
+  "justNow": {
+    "message": "pravkar"
+  },
+  "agoSeconds": {
+    "message": "pred $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "pred $N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "pred $N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "pred $N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "seja"
+  },
+  "untilExpired": {
+    "message": "poteklo"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ mes.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ l.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Poteče: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Piškotek seje: brez poteka"
+  },
+  "deleteDomainTip": {
+    "message": "Izbriši vse piškotke za $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Pri miru: kliknite, da se ti piškotki spet skrajšujejo"
+  },
+  "keepOffTip": {
+    "message": "Pusti pri miru: nikoli ne skrajšuj ali čisti piškotkov za $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Nehaj ščititi $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Delam…"
+  },
+  "capped": {
+    "message": "Skrajšanih: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Izbrisanih: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Ni uspelo"
+  },
+  "nothingToDelete": {
+    "message": "Ničesar za brisanje"
+  },
+  "clickToConfirm": {
+    "message": "Kliknite znova za potrditev"
+  },
+  "deleteConfirm": {
+    "message": "Izbrišem $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

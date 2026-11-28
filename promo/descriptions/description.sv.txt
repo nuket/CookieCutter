@@ -1,0 +1,7 @@
+Det här tillägget låter dig sätta en kortare maxålder för varje kaka i webbläsaren.
+
+Många webbplatser sätter kakornas utgångsdatum långt fram i tiden, upp till 400 dagar i Chrome / Edge och möjligen längre i Firefox. Det betyder att samma kaka kan spåra dig i upp till 400 dagar, till exempel.
+
+Med det här tillägget kan du uttryckligen sätta en standardmaxålder på 14 dagar, eller vad du vill, och kakan tas bort vid det tidigare datumet.
+
+Eftersom många användare dessutom inte längre stänger sina webbläsarflikar regelbundet kan även sessionskakor få nästan obegränsad livslängd för att spåra användarens aktivitet. Tillägget låter dig sätta en maxålder för sessionskakor; som standard tas en kaka bort 24 timmar efter att en webbplats senast uppdaterade den.

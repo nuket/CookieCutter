@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Απορρίψτε τα cookies πιο γρήγορα και μειώστε το αποτύπωμα παρακολούθησής σας."
+  },
+  "actionTitle": {
+    "message": "Κάντε κλικ για άνοιγμα / κλείσιμο του CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Μπισκότο"
+  },
+  "permBanner": {
+    "message": "Το CookieCutter χρειάζεται πρόσβαση στα cookies όλων των ιστότοπων για να λειτουργήσει."
+  },
+  "permGrant": {
+    "message": "Παραχώρηση πρόσβασης"
+  },
+  "statActive": {
+    "message": "Ενεργά"
+  },
+  "statAdded": {
+    "message": "Προστέθηκαν"
+  },
+  "statUpdated": {
+    "message": "Ενημερώθηκαν"
+  },
+  "statRemoved": {
+    "message": "Αφαιρέθηκαν"
+  },
+  "statExpired": {
+    "message": "Έληξαν"
+  },
+  "chartCaption": {
+    "message": "συμβάντα / δευτ."
+  },
+  "settings": {
+    "message": "Ρυθμίσεις"
+  },
+  "maxAgeLabel": {
+    "message": "Μέγ. ηλικία μόνιμων cookies"
+  },
+  "maxAgeTip": {
+    "message": "Τα cookies με ημερομηνία λήξης συντομεύονται ώστε να λήγουν τόσες ημέρες μετά τον ορισμό τους."
+  },
+  "unitDays": {
+    "message": "ημέρες"
+  },
+  "unitHours": {
+    "message": "ώρες"
+  },
+  "applyNow": {
+    "message": "Εφαρμογή τώρα"
+  },
+  "applyTip": {
+    "message": "Άμεση συντόμευση της μέγιστης ηλικίας όλων των cookies σε $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Διαγραφή μακρόβιων cookies"
+  },
+  "deleteTip": {
+    "message": "Άμεση διαγραφή όλων των cookies που λήγουν σε περισσότερο από $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 ημέρα"
+  },
+  "dayOther": {
+    "message": "$N$ ημέρες",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Μέγ. ηλικία cookies συνεδρίας"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Διαγραφή των cookies συνεδρίας τόσο χρόνο μετά τον τελευταίο ορισμό τους από τον ιστότοπο"
+  },
+  "clearOnSleepLabel": {
+    "message": "Εκκαθάριση cookies συνεδρίας σε αδράνεια, κλείδωμα ή εκκίνηση του προγράμματος περιήγησης"
+  },
+  "clearOnSleepTip": {
+    "message": "Διαγραφή όλων των cookies συνεδρίας όταν κλειδώνει η οθόνη, όταν ο υπολογιστής επανέρχεται από αδράνεια ή όταν ξεκινά το πρόγραμμα περιήγησης"
+  },
+  "leaveAloneLabel": {
+    "message": "Μην αγγίζετε"
+  },
+  "leaveAloneTip": {
+    "message": "Τα cookies αυτών των τομέων δεν συντομεύονται ούτε διαγράφονται ποτέ αυτόματα"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "paradeigma.gr"
+  },
+  "add": {
+    "message": "Προσθήκη"
+  },
+  "hint": {
+    "message": "Μπορείτε επίσης να επισημάνετε έναν τομέα ως «μην αγγίζετε» με το κουμπί {inf} του στη {link} παρακάτω."
+  },
+  "hintLink": {
+    "message": "λίστα Ανά τομέα"
+  },
+  "expandAll": {
+    "message": "Ανάπτυξη όλων"
+  },
+  "collapseAll": {
+    "message": "Σύμπτυξη όλων"
+  },
+  "footer": {
+    "message": "από {author} και {tool}"
+  },
+  "groupWeek": {
+    "message": "Λήγει σε λιγότερο από 1 εβδομάδα"
+  },
+  "groupMonth": {
+    "message": "Λήγει σε 1 εβδομάδα – 1 μήνα"
+  },
+  "group2mo": {
+    "message": "Λήγει σε 1 – 2 μήνες"
+  },
+  "group3mo": {
+    "message": "Λήγει σε 2 – 3 μήνες"
+  },
+  "groupRest": {
+    "message": "Λήγει σε περισσότερο από 3 μήνες"
+  },
+  "groupSession": {
+    "message": "Συνεδρία – λήγει με το κλείσιμο του προγράμματος περιήγησης"
+  },
+  "recentlyModified": {
+    "message": "Πρόσφατα τροποποιημένα"
+  },
+  "noActivitySeen": {
+    "message": "Καμία δραστηριότητα"
+  },
+  "byDomain": {
+    "message": "Ανά τομέα"
+  },
+  "noName": {
+    "message": "(χωρίς όνομα)"
+  },
+  "justNow": {
+    "message": "μόλις τώρα"
+  },
+  "agoSeconds": {
+    "message": "πριν $N$ δ.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "πριν $N$ λ.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "πριν $N$ ώ.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "πριν $N$ ημ.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "συνεδρία"
+  },
+  "untilExpired": {
+    "message": "έληξε"
+  },
+  "untilUnderMinute": {
+    "message": "<1 λ."
+  },
+  "untilMinutes": {
+    "message": "$N$ λ.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ ώ.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ ημ.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ μήν.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ έτ.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Λήγει: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Cookie συνεδρίας: χωρίς λήξη"
+  },
+  "deleteDomainTip": {
+    "message": "Διαγραφή όλων των cookies για $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Δεν αγγίζεται: κάντε κλικ για να συντομεύονται ξανά αυτά τα cookies"
+  },
+  "keepOffTip": {
+    "message": "Μην αγγίζετε: ποτέ μη συντομεύετε ή διαγράφετε τα cookies για $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Διακοπή προστασίας του $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Εργασία…"
+  },
+  "capped": {
+    "message": "Συντομεύτηκαν $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Διαγράφηκαν $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Αποτυχία"
+  },
+  "nothingToDelete": {
+    "message": "Τίποτα για διαγραφή"
+  },
+  "clickToConfirm": {
+    "message": "Κάντε ξανά κλικ για επιβεβαίωση"
+  },
+  "deleteConfirm": {
+    "message": "Διαγραφή $N$;",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

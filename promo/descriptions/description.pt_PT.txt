@@ -1,0 +1,7 @@
+Esta extensão permite definir uma idade máxima mais curta para cada cookie do seu navegador.
+
+Muitos sites definem datas de validade de cookies muito distantes, até 400 dias no Chrome / Edge e possivelmente mais no Firefox. Isto significa que o mesmo cookie pode rastreá-lo durante 400 dias, por exemplo.
+
+Com esta extensão, pode definir explicitamente uma idade máxima predefinida de 14 dias, ou a que preferir, e o cookie será descartado nessa data mais próxima.
+
+Além disso, como muitos utilizadores já não fecham os separadores do navegador com regularidade, os cookies de sessão também podem ter uma vida quase ilimitada para rastrear a atividade do utilizador. Esta extensão permite definir uma idade máxima para cookies de sessão; por predefinição, um cookie é descartado 24 horas depois da última vez que um site o atualizou.

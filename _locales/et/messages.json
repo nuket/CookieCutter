@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Vabane küpsistest kiiremini ja vähenda oma jälgimisjälge."
+  },
+  "actionTitle": {
+    "message": "Klõpsa CookieCutteri avamiseks / sulgemiseks"
+  },
+  "imgAltCookie": {
+    "message": "Küpsis"
+  },
+  "permBanner": {
+    "message": "CookieCutter vajab töötamiseks juurdepääsu kõigi saitide küpsistele."
+  },
+  "permGrant": {
+    "message": "Anna juurdepääs"
+  },
+  "statActive": {
+    "message": "Aktiivsed"
+  },
+  "statAdded": {
+    "message": "Lisatud"
+  },
+  "statUpdated": {
+    "message": "Uuendatud"
+  },
+  "statRemoved": {
+    "message": "Eemaldatud"
+  },
+  "statExpired": {
+    "message": "Aegunud"
+  },
+  "chartCaption": {
+    "message": "sündmust / s"
+  },
+  "settings": {
+    "message": "Seaded"
+  },
+  "maxAgeLabel": {
+    "message": "Püsiküpsiste maks. vanus"
+  },
+  "maxAgeTip": {
+    "message": "Aegumiskuupäevaga küpsised lühendatakse nii, et need aeguvad nii mitu päeva pärast seadmist."
+  },
+  "unitDays": {
+    "message": "päeva"
+  },
+  "unitHours": {
+    "message": "tundi"
+  },
+  "applyNow": {
+    "message": "Rakenda kohe"
+  },
+  "applyTip": {
+    "message": "Lühenda kõigi küpsiste maksimaalne vanus kohe väärtusele $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Kustuta pikaealised küpsised"
+  },
+  "deleteTip": {
+    "message": "Kustuta kohe kõik küpsised, mis aeguvad rohkem kui $DAYS$ pärast.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 päev"
+  },
+  "dayOther": {
+    "message": "$N$ päeva",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Seansiküpsiste maks. vanus"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Kustuta seansiküpsised nii kaua pärast seda, kui sait need viimati seadis"
+  },
+  "clearOnSleepLabel": {
+    "message": "Puhasta seansiküpsised unerežiimi, lukustamise või brauseri käivitamise korral"
+  },
+  "clearOnSleepTip": {
+    "message": "Kustuta kõik seansiküpsised, kui ekraan lukustatakse, arvuti ärkab unerežiimist või brauser käivitub"
+  },
+  "leaveAloneLabel": {
+    "message": "Jäta rahule"
+  },
+  "leaveAloneTip": {
+    "message": "Nende domeenide küpsiseid ei lühendata ega puhastata kunagi automaatselt"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "naide.ee"
+  },
+  "add": {
+    "message": "Lisa"
+  },
+  "hint": {
+    "message": "Domeeni saab rahule jätta ka selle nupuga {inf} allolevas {link}."
+  },
+  "hintLink": {
+    "message": "loendis „Domeeni järgi“"
+  },
+  "expandAll": {
+    "message": "Laienda kõik"
+  },
+  "collapseAll": {
+    "message": "Ahenda kõik"
+  },
+  "footer": {
+    "message": "autorid: {author} ja {tool}"
+  },
+  "groupWeek": {
+    "message": "Aegub vähem kui 1 nädala pärast"
+  },
+  "groupMonth": {
+    "message": "Aegub 1 nädala – 1 kuu pärast"
+  },
+  "group2mo": {
+    "message": "Aegub 1 – 2 kuu pärast"
+  },
+  "group3mo": {
+    "message": "Aegub 2 – 3 kuu pärast"
+  },
+  "groupRest": {
+    "message": "Aegub rohkem kui 3 kuu pärast"
+  },
+  "groupSession": {
+    "message": "Seanss – aegub brauseri sulgemisel"
+  },
+  "recentlyModified": {
+    "message": "Hiljuti muudetud"
+  },
+  "noActivitySeen": {
+    "message": "Tegevust pole nähtud"
+  },
+  "byDomain": {
+    "message": "Domeeni järgi"
+  },
+  "noName": {
+    "message": "(nimetu)"
+  },
+  "justNow": {
+    "message": "just nüüd"
+  },
+  "agoSeconds": {
+    "message": "$N$ s tagasi",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ min tagasi",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ h tagasi",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ p tagasi",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "seanss"
+  },
+  "untilExpired": {
+    "message": "aegunud"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ p",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ k",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ a",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Aegub: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Seansiküpsis: aegumiskuupäev puudub"
+  },
+  "deleteDomainTip": {
+    "message": "Kustuta kõik domeeni $DOMAIN$ küpsised",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Rahule jäetud: klõpsa, et neid küpsiseid uuesti lühendada"
+  },
+  "keepOffTip": {
+    "message": "Jäta rahule: ära kunagi lühenda ega puhasta domeeni $DOMAIN$ küpsiseid",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Lõpeta domeeni $DOMAIN$ kaitsmine",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Töötan…"
+  },
+  "capped": {
+    "message": "Lühendatud: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Kustutatud: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Ebaõnnestus"
+  },
+  "nothingToDelete": {
+    "message": "Pole midagi kustutada"
+  },
+  "clickToConfirm": {
+    "message": "Kinnitamiseks klõpsa uuesti"
+  },
+  "deleteConfirm": {
+    "message": "Kas kustutada $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

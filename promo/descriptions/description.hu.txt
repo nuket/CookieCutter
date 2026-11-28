@@ -1,0 +1,7 @@
+Ez a bővítmény lehetővé teszi, hogy a böngésző minden sütijéhez rövidebb maximális életkort állítson be.
+
+Sok webhely a sütik lejárati dátumát messze a jövőbe teszi, Chrome / Edge esetén akár 400 napra, Firefox esetén talán még tovább. Ez azt jelenti, hogy ugyanaz a süti például akár 400 napig követheti Önt.
+
+Ezzel a bővítménnyel kifejezetten beállíthat egy alapértelmezett 14 napos, vagy tetszőleges, maximális életkort, és a süti ezen a korábbi időpontban kerül eldobásra.
+
+Mivel sok felhasználó ma már nem zárja be rendszeresen a böngészőlapokat, a munkamenet-sütik is szinte korlátlan ideig élhetnek a felhasználói tevékenység követésére. A bővítménnyel maximális életkort állíthat be a munkamenet-sütikhez; alapértelmezés szerint a süti 24 órával azután kerül eldobásra, hogy egy webhely utoljára frissítette.

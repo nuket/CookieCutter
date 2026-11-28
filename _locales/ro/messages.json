@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Scapă mai repede de cookie-uri și redu-ți amprenta de urmărire."
+  },
+  "actionTitle": {
+    "message": "Clic pentru a deschide / închide CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Biscuit"
+  },
+  "permBanner": {
+    "message": "CookieCutter are nevoie de acces la cookie-urile tuturor site-urilor ca să poată face ceva."
+  },
+  "permGrant": {
+    "message": "Acordă acces"
+  },
+  "statActive": {
+    "message": "Active"
+  },
+  "statAdded": {
+    "message": "Adăugate"
+  },
+  "statUpdated": {
+    "message": "Actualizate"
+  },
+  "statRemoved": {
+    "message": "Eliminate"
+  },
+  "statExpired": {
+    "message": "Expirate"
+  },
+  "chartCaption": {
+    "message": "evenimente / s"
+  },
+  "settings": {
+    "message": "Setări"
+  },
+  "maxAgeLabel": {
+    "message": "Vârsta max. a cookie-urilor persistente"
+  },
+  "maxAgeTip": {
+    "message": "Cookie-urile cu dată de expirare sunt scurtate astfel încât să expire la atâtea zile după setare."
+  },
+  "unitDays": {
+    "message": "zile"
+  },
+  "unitHours": {
+    "message": "ore"
+  },
+  "applyNow": {
+    "message": "Aplică acum"
+  },
+  "applyTip": {
+    "message": "Scurtează imediat vârsta maximă a tuturor cookie-urilor la $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Șterge cookie-urile de lungă durată"
+  },
+  "deleteTip": {
+    "message": "Șterge imediat toate cookie-urile care expiră peste mai mult de $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 zi"
+  },
+  "dayOther": {
+    "message": "$N$ zile",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Vârsta max. a cookie-urilor de sesiune"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Șterge cookie-urile de sesiune la atâta timp după ultima setare de către site"
+  },
+  "clearOnSleepLabel": {
+    "message": "Șterge cookie-urile de sesiune la repaus, blocare sau pornirea browserului"
+  },
+  "clearOnSleepTip": {
+    "message": "Șterge toate cookie-urile de sesiune când ecranul se blochează, computerul revine din repaus sau browserul pornește"
+  },
+  "leaveAloneLabel": {
+    "message": "Lasă în pace"
+  },
+  "leaveAloneTip": {
+    "message": "Cookie-urile acestor domenii nu sunt niciodată scurtate sau șterse automat"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "exemplu.ro"
+  },
+  "add": {
+    "message": "Adaugă"
+  },
+  "hint": {
+    "message": "Poți marca un domeniu ca lăsat în pace și cu butonul său {inf} din {link} de mai jos."
+  },
+  "hintLink": {
+    "message": "lista După domeniu"
+  },
+  "expandAll": {
+    "message": "Extinde tot"
+  },
+  "collapseAll": {
+    "message": "Restrânge tot"
+  },
+  "footer": {
+    "message": "de {author} și {tool}"
+  },
+  "groupWeek": {
+    "message": "Expiră în mai puțin de 1 săptămână"
+  },
+  "groupMonth": {
+    "message": "Expiră în 1 săptămână – 1 lună"
+  },
+  "group2mo": {
+    "message": "Expiră în 1 – 2 luni"
+  },
+  "group3mo": {
+    "message": "Expiră în 2 – 3 luni"
+  },
+  "groupRest": {
+    "message": "Expiră în peste 3 luni"
+  },
+  "groupSession": {
+    "message": "Sesiune – expiră la închiderea browserului"
+  },
+  "recentlyModified": {
+    "message": "Modificate recent"
+  },
+  "noActivitySeen": {
+    "message": "Nicio activitate"
+  },
+  "byDomain": {
+    "message": "După domeniu"
+  },
+  "noName": {
+    "message": "(fără nume)"
+  },
+  "justNow": {
+    "message": "chiar acum"
+  },
+  "agoSeconds": {
+    "message": "acum $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "acum $N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "acum $N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "acum $N$ z",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "sesiune"
+  },
+  "untilExpired": {
+    "message": "expirat"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ z",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ luni",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ ani",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Expiră la $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Cookie de sesiune: fără expirare"
+  },
+  "deleteDomainTip": {
+    "message": "Șterge toate cookie-urile pentru $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Lăsat în pace: clic pentru a scurta din nou aceste cookie-uri"
+  },
+  "keepOffTip": {
+    "message": "Lasă în pace: nu scurta și nu șterge niciodată cookie-urile pentru $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Nu mai proteja $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Se lucrează…"
+  },
+  "capped": {
+    "message": "$N$ scurtate",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ șterse",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Eșuat"
+  },
+  "nothingToDelete": {
+    "message": "Nimic de șters"
+  },
+  "clickToConfirm": {
+    "message": "Clic din nou pentru a confirma"
+  },
+  "deleteConfirm": {
+    "message": "Ștergi $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

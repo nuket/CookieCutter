@@ -1,0 +1,7 @@
+Denne udvidelse lader dig sætte en kortere maksimal alder for hver cookie i din browser.
+
+Mange websteder sætter cookies' udløbsdato langt ude i fremtiden, op til 400 dage i Chrome / Edge og muligvis længere i Firefox. Det betyder, at den samme cookie for eksempel kan spore dig i op til 400 dage.
+
+Med denne udvidelse kan du udtrykkeligt sætte en standard maks. alder på 14 dage eller hvad du ønsker, og cookien bliver fjernet på den tidligere dato.
+
+Da mange brugere desuden ikke længere lukker deres browserfaner regelmæssigt, kan sessionscookies også få en næsten ubegrænset levetid til at spore brugeraktivitet. Udvidelsen lader dig sætte en maks. alder for sessionscookies; som standard fjernes en cookie 24 timer efter, at et websted sidst opdaterede den.

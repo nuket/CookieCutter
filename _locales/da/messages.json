@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Slip cookies hurtigere, og reducer dit sporingsaftryk."
+  },
+  "actionTitle": {
+    "message": "Klik for at åbne / lukke CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Småkage"
+  },
+  "permBanner": {
+    "message": "CookieCutter skal have adgang til cookies på alle websteder for at kunne gøre noget."
+  },
+  "permGrant": {
+    "message": "Giv adgang"
+  },
+  "statActive": {
+    "message": "Aktive"
+  },
+  "statAdded": {
+    "message": "Tilføjet"
+  },
+  "statUpdated": {
+    "message": "Opdateret"
+  },
+  "statRemoved": {
+    "message": "Fjernet"
+  },
+  "statExpired": {
+    "message": "Udløbet"
+  },
+  "chartCaption": {
+    "message": "hændelser / s"
+  },
+  "settings": {
+    "message": "Indstillinger"
+  },
+  "maxAgeLabel": {
+    "message": "Maks. alder for vedvarende cookies"
+  },
+  "maxAgeTip": {
+    "message": "Cookies med udløbsdato forkortes, så de udløber dette antal dage efter, de blev sat."
+  },
+  "unitDays": {
+    "message": "dage"
+  },
+  "unitHours": {
+    "message": "timer"
+  },
+  "applyNow": {
+    "message": "Anvend nu"
+  },
+  "applyTip": {
+    "message": "Forkort maks. alderen for alle cookies til $DAYS$ med det samme.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Slet langlivede cookies"
+  },
+  "deleteTip": {
+    "message": "Slet alle cookies, der først udløber om mere end $DAYS$, med det samme.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 dag"
+  },
+  "dayOther": {
+    "message": "$N$ dage",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Maks. alder for sessionscookies"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Slet sessionscookies så lang tid efter, at webstedet sidst satte dem"
+  },
+  "clearOnSleepLabel": {
+    "message": "Ryd sessionscookies ved dvale, låsning eller browserstart"
+  },
+  "clearOnSleepTip": {
+    "message": "Slet alle sessionscookies, når skærmen låses, computeren vågner fra dvale, eller browseren starter"
+  },
+  "leaveAloneLabel": {
+    "message": "Lad være"
+  },
+  "leaveAloneTip": {
+    "message": "Cookies fra disse domæner ældes eller ryddes aldrig automatisk"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "eksempel.dk"
+  },
+  "add": {
+    "message": "Tilføj"
+  },
+  "hint": {
+    "message": "Du kan også markere et domæne, der skal lades være, med dets {inf}-knap i {link} nedenfor."
+  },
+  "hintLink": {
+    "message": "listen Efter domæne"
+  },
+  "expandAll": {
+    "message": "Udvid alle"
+  },
+  "collapseAll": {
+    "message": "Fold alle sammen"
+  },
+  "footer": {
+    "message": "af {author} og {tool}"
+  },
+  "groupWeek": {
+    "message": "Udløber om mindre end 1 uge"
+  },
+  "groupMonth": {
+    "message": "Udløber om 1 uge – 1 måned"
+  },
+  "group2mo": {
+    "message": "Udløber om 1 – 2 måneder"
+  },
+  "group3mo": {
+    "message": "Udløber om 2 – 3 måneder"
+  },
+  "groupRest": {
+    "message": "Udløber om mere end 3 måneder"
+  },
+  "groupSession": {
+    "message": "Session – udløber, når browseren lukkes"
+  },
+  "recentlyModified": {
+    "message": "Senest ændret"
+  },
+  "noActivitySeen": {
+    "message": "Ingen aktivitet set"
+  },
+  "byDomain": {
+    "message": "Efter domæne"
+  },
+  "noName": {
+    "message": "(uden navn)"
+  },
+  "justNow": {
+    "message": "lige nu"
+  },
+  "agoSeconds": {
+    "message": "for $N$ s siden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "for $N$ min siden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "for $N$ t siden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "for $N$ d siden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "session"
+  },
+  "untilExpired": {
+    "message": "udløbet"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ t",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ mdr.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ år",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Udløber $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Sessionscookie: ingen udløbsdato"
+  },
+  "deleteDomainTip": {
+    "message": "Slet alle cookies for $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Lades være: klik for at ælde disse cookies igen"
+  },
+  "keepOffTip": {
+    "message": "Lad være: æld eller ryd aldrig cookies for $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Stop med at beskytte $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Arbejder…"
+  },
+  "capped": {
+    "message": "$N$ forkortet",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ slettet",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Mislykkedes"
+  },
+  "nothingToDelete": {
+    "message": "Intet at slette"
+  },
+  "clickToConfirm": {
+    "message": "Klik igen for at bekræfte"
+  },
+  "deleteConfirm": {
+    "message": "Slet $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

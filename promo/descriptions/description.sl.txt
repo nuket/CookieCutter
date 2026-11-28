@@ -1,0 +1,7 @@
+Ta razširitev vam omogoča, da za vsak piškotek v brskalniku nastavite krajšo največjo starost.
+
+Veliko spletnih mest nastavi datume poteka piškotkov daleč v prihodnost, do 400 dni za Chrome / Edge in morda dlje za Firefox. To pomeni, da vam lahko isti piškotek sledi na primer do 400 dni.
+
+S to razširitvijo lahko izrecno nastavite privzeto največjo starost 14 dni ali poljubno drugo in piškotek bo zavržen na ta zgodnejši datum.
+
+Ker mnogi uporabniki zavihkov brskalnika ne zapirajo več redno, imajo lahko tudi piškotki seje skoraj neomejeno življenjsko dobo za sledenje dejavnosti. Razširitev omogoča nastavitev največje starosti piškotkov seje; privzeto se piškotek zavrže 24 ur po tem, ko ga je spletno mesto nazadnje posodobilo.

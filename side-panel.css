@@ -263,7 +263,7 @@ canvas {
 .setting-row input[type="number"] {
     width: 68px;
     font-variant-numeric: tabular-nums;
-    text-align: right;
+    text-align: end;
 }
 
 .setting-row input[type="text"] {
@@ -314,7 +314,7 @@ canvas {
     flex: 1;
     font-size: 14px;
     color: var(--dim);
-    text-align: right;
+    text-align: end;
     font-variant-numeric: tabular-nums;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -355,7 +355,7 @@ canvas {
     position: absolute;
     width: 12px;
     height: 12px;
-    left: 2px;
+    inset-inline-start: 2px;
     top: 2px;
     background: var(--dim);
     border-radius: 50%;
@@ -364,6 +364,7 @@ canvas {
 
 .switch input:checked + .slider { background: var(--accent); }
 .switch input:checked + .slider::before { transform: translateX(14px); background: #fff; }
+:root[dir="rtl"] .switch input:checked + .slider::before { transform: translateX(-14px); }
 .switch input:focus-visible + .slider { outline: 1px solid var(--accent); outline-offset: 1px; }
 
 /* Leave-alone list */
@@ -486,7 +487,7 @@ canvas {
     text-transform: uppercase;
     letter-spacing: 0.07em;
     cursor: pointer;
-    text-align: left;
+    text-align: start;
 }
 
 /* Sticky headers: the section header pins to the top of the scroll area,
@@ -532,7 +533,7 @@ canvas {
     font-size: 12px;
     font-variant-numeric: tabular-nums;
     color: var(--dim);
-    margin-right: 4px;
+    margin-inline-end: 4px;
 }
 
 /* Group accent colours */
@@ -557,7 +558,7 @@ canvas {
 }
 
 .domain-subgroup .group-header {
-    padding-left: 22px;
+    padding-inline-start: 22px;
     background: var(--bg);
     font-size: 12.5px;
 }
@@ -584,7 +585,7 @@ canvas {
     background: var(--bg);
     border: none;
     border-bottom: 1px solid var(--border);
-    border-left: 1px solid var(--border);
+    border-inline-start: 1px solid var(--border);
     color: var(--dim);
     font-size: 14px;
     cursor: pointer;
@@ -635,7 +636,7 @@ canvas {
 
 
 .cookie-item.subitem {
-    padding-left: 32px;
+    padding-inline-start: 32px;
 }
 
 .cookie-item {
@@ -676,7 +677,7 @@ canvas {
 .cookie-time,
 .cookie-expiry {
     flex-shrink: 0;
-    text-align: right;
+    text-align: end;
     color: var(--dim);
     font-size: 13px;
     font-variant-numeric: tabular-nums;
