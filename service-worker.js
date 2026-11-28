@@ -8,6 +8,11 @@ import {
     isExempt, DEFAULT_SETTINGS, loadSettings,
 } from './cookie-utils.js';
 
+// Firefox exposes the promise-returning API as `browser`; Chrome as `chrome`
+// (newer Chrome has both). Prefer `browser` so every call below returns a
+// promise in either browser. This shadows the global only in this module.
+const chrome = globalThis.browser ?? globalThis.chrome;
+
 console.log('Run service-worker.js');
 
 // --------------------------------------------------------------------------
@@ -300,9 +305,30 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 // Side panel behavior
 // --------------------------------------------------------------------------
 
-chrome.sidePanel
-    .setPanelBehavior({ openPanelOnActionClick: true })
-    .catch((error) => console.error(error));
+if (chrome.sidePanel) {
+    // Chrome: the toolbar button opens the side panel.
+    chrome.sidePanel
+        .setPanelBehavior({ openPanelOnActionClick: true })
+        .catch((error) => console.error(error));
+} else if (chrome.sidebarAction) {
+    // Firefox: toggle the sidebar from the button click (a user gesture).
+    chrome.action.onClicked.addListener(() => {
+        chrome.sidebarAction.toggle().catch((error) => console.error(error));
+    });
+}
+
+// Firefox grants host permissions on request rather than at install. Once
+// the user grants them, the cookie jar becomes visible: recount and stamp.
+chrome.permissions?.onAdded?.addListener(() => {
+    ready.then(async () => {
+        const all = await getAllCookies();
+        stats.active = all.length;
+        reconcileLastSet(all, Date.now());
+        await chrome.storage.local.set({ stats, lastSet });
+        lastSetDirty = false;
+        console.log('Host permission granted; active cookies:', stats.active);
+    }).catch((e) => console.error('permission handler failed:', e));
+});
 
 // --------------------------------------------------------------------------
 // Chart bucket helpers

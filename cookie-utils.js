@@ -3,6 +3,11 @@
 // Copyright (c) 2025 - 2027 Max Vilimpoc, all rights reserved
 // --------------------------------------------------------------------------
 
+// Firefox exposes the promise-returning API as `browser`; Chrome as `chrome`
+// (newer Chrome has both). Prefer `browser` so every call below returns a
+// promise in either browser. This shadows the global only in this module.
+const chrome = globalThis.browser ?? globalThis.chrome;
+
 // Build the URL that chrome.cookies.set() / remove() need to address a cookie.
 // A leading "." on the domain must be stripped to form a valid host.
 export function cookieUrl(cookie) {

@@ -12,6 +12,11 @@
         <img src="icons/icon-128.png" alt="Cookie" class="cookie-img">
     </header>
 
+    <div id="perm-banner" class="perm-banner" hidden>
+        <span>CookieCutter needs access to cookies on all sites to do anything.</span>
+        <button id="perm-grant" class="btn">Grant access</button>
+    </div>
+
     <section class="stats-row">
         <div class="stat" id="stat-active">
             <span class="stat-value" id="val-active">0</span>
@@ -49,7 +54,7 @@
         <summary>Settings</summary>
 
         <div class="setting-row">
-            <label for="max-age">Persistent cookie max age</label>
+            <label for="max-age" title="Cookies with an expiry date are cut down to expire this many days after being set.">Persistent cookie max age</label>
             <input type="number" id="max-age" min="1" step="1" value="14">
             <span class="unit">days</span>
         </div>

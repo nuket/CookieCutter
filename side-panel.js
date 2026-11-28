@@ -8,6 +8,11 @@ import {
     isExempt, domainMatches, normalizeDomain, DEFAULT_SETTINGS, loadSettings,
 } from './cookie-utils.js';
 
+// Firefox exposes the promise-returning API as `browser`; Chrome as `chrome`
+// (newer Chrome has both). Prefer `browser` so every call below returns a
+// promise in either browser. This shadows the global only in this module.
+const chrome = globalThis.browser ?? globalThis.chrome;
+
 console.log('Run side-panel.js');
 
 // --------------------------------------------------------------------------
@@ -829,7 +834,7 @@ function applyStats(newStats) {
 }
 
 // Initial load: set displayed and target to the same values (no animation).
-chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet'], (result) => {
+chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet']).then((result) => {
     if (result.stats) {
         applyStats(result.stats);
         Object.assign(displayed, target);
@@ -840,6 +845,35 @@ chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet']
     if (result.lastSet)            lastSet = result.lastSet;
     loadCookies();
 });
+
+// --------------------------------------------------------------------------
+// Host permission (Firefox grants it on request, not at install)
+// --------------------------------------------------------------------------
+
+const permBanner = document.getElementById('perm-banner');
+const permGrant  = document.getElementById('perm-grant');
+const ALL_SITES  = { origins: ['<all_urls>'] };
+
+async function checkHostPermission() {
+    try {
+        permBanner.hidden = await chrome.permissions.contains(ALL_SITES);
+    } catch {
+        permBanner.hidden = true;   // API unavailable: nothing to ask for
+    }
+}
+
+permGrant.addEventListener('click', async () => {
+    try {
+        if (await chrome.permissions.request(ALL_SITES)) {
+            permBanner.hidden = true;
+            loadCookies();
+        }
+    } catch (e) {
+        console.warn('permission request failed:', e);
+    }
+});
+
+checkHostPermission();
 
 // Subsequent updates: animate counters, update chart data, refresh cookie list.
 chrome.storage.onChanged.addListener((changes, area) => {

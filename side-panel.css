@@ -85,6 +85,23 @@ h1 {
     flex-shrink: 0;
 }
 
+/* Host permission banner (Firefox) */
+
+.perm-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--amber) 12%, var(--bg));
+    font-size: 13px;
+    color: var(--text);
+}
+
+.perm-banner[hidden] { display: none; }
+
+.perm-banner span { flex: 1; }
+
 /* Stats row */
 
 .stats-row {

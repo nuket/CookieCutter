@@ -63,15 +63,38 @@ You can see the `max-age` enforcement in the service worker console log.
 
 ## Installation
 
-CookieCutter is not published to the Chrome Web Store, so it must be loaded as an unpacked extension:
+CookieCutter is not published to any extension store, so it must be loaded
+from the repository folder. One manifest serves Chrome, Edge, and Firefox.
+
+### Chrome / Edge
 
 1. Clone or download this repository.
-2. Open Chrome or Edge and navigate to `chrome://extensions`.
+2. Navigate to `chrome://extensions`.
 3. Enable **Developer mode** (toggle in the top-right corner).
 4. Click **Load unpacked** and select the repository folder.
 5. Click the CookieCutter icon in the toolbar to open the side panel.
 
-To update after pulling new changes, click the **Reload** button on the extension card in `chrome://extensions`.
+To update after pulling new changes, click the **Reload** button on the
+extension card in `chrome://extensions`. Chrome may show warnings about
+the Firefox-only manifest keys; they are harmless.
+
+### Firefox (121 or newer)
+
+1. Navigate to `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…** and select `manifest.json` in the
+   repository folder.
+3. Click the CookieCutter icon in the toolbar to toggle the sidebar.
+4. Firefox does not grant access to cookies at install. The sidebar shows
+   a **Grant access** button the first time; click it and accept the prompt.
+   Nothing is tracked or aged until then.
+
+Temporary add-ons are removed when Firefox exits; load it again next
+session, or click **Reload** on the add-on's card after pulling changes.
+
+Two Firefox differences: it has no screen-lock signal, so the
+clear-on-sleep setting fires only on wake from sleep and on browser
+start, and the sidebar is opened with the toolbar button or the View →
+Sidebar menu rather than a side panel.
 
 ## License
 
