@@ -87,10 +87,40 @@ done
 
 mkdir -p dist
 rm -f "$out"
-# -r recurse, -X drop extra file attributes, -D no directory entries, -9 best compression.
-zip -q -X -D -9 -r "$out" "${files[@]}"
 
-count=$(unzip -Z1 "$out" | wc -l)
+# Every entry gets the same timestamp: the HEAD commit time (SOURCE_DATE_EPOCH
+# convention), or the current time outside a git checkout. Entries are added
+# in sorted order with fixed permissions, so one commit always yields a
+# byte-identical zip.
+stamp=$(git log -1 --format=%ct 2>/dev/null || date +%s)
+SOURCE_DATE_EPOCH="$stamp" python3 - "$out" "${files[@]}" <<'PY'
+import os, sys, time, zipfile
+
+out, *roots = sys.argv[1:]
+epoch = int(os.environ['SOURCE_DATE_EPOCH'])
+# Zip stores local time with 2-second resolution and no zone; use UTC and
+# clamp to the format's 1980 floor.
+t = time.gmtime(max(epoch, 315532800))
+stamp = (t.tm_year, t.tm_mon, t.tm_mday, t.tm_hour, t.tm_min, t.tm_sec & ~1)
+
+paths = []
+for r in roots:
+    if os.path.isdir(r):
+        for d, _, fs in os.walk(r):
+            paths += [os.path.join(d, f) for f in fs]
+    else:
+        paths.append(r)
+
+with zipfile.ZipFile(out, 'w') as z:
+    for p in sorted(paths):
+        info = zipfile.ZipInfo(p.replace(os.sep, '/'), date_time=stamp)
+        info.compress_type = zipfile.ZIP_DEFLATED
+        info.external_attr = 0o644 << 16
+        with open(p, 'rb') as fh:
+            z.writestr(info, fh.read(), compresslevel=9)
+print(f"{len(paths)} files stamped {time.strftime('%Y-%m-%d %H:%M:%S UTC', t)}")
+PY
+
 size=$(du -h "$out" | cut -f1)
-echo "Wrote $out  (version $version, $count files, $size)"
+echo "Wrote $out  (version $version, $size)"
 echo "Locales: $(ls _locales | tr '\n' ' ')"
