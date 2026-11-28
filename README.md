@@ -64,13 +64,13 @@ You can see the `max-age` enforcement in the service worker console log.
 ## Languages
 
 The side panel and extension description follow the browser's UI
-language and are available in 34 languages: English, Arabic, Bulgarian,
+language and are available in 38 languages: English, Arabic, Bulgarian,
 Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish,
-Dutch, Estonian, Finnish, French, German, Greek, Hungarian, Italian,
-Japanese, Korean, Latvian, Lithuanian, Norwegian, Polish, Portuguese
-(Brazil and Portugal), Romanian, Russian, Serbian, Slovak, Slovenian,
-Spanish, Swedish, Turkish and Ukrainian. Arabic lays the panel out
-right-to-left. Strings live in `_locales/<lang>/messages.json`; English
+Dutch, Estonian, Finnish, French, German, Greek, Hebrew, Hindi,
+Hungarian, Italian, Japanese, Korean, Latvian, Lithuanian, Norwegian,
+Persian, Polish, Portuguese (Brazil and Portugal), Romanian, Russian,
+Serbian, Slovak, Slovenian, Spanish, Swedish, Turkish, Ukrainian and
+Urdu. Arabic, Hebrew, Persian and Urdu lay the panel out right-to-left. Strings live in `_locales/<lang>/messages.json`; English
 is the fallback. The translations were machine-assisted, so corrections
 from native speakers are very welcome.
 

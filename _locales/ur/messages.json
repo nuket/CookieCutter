@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "کوکیز سے جلد چھٹکارا پائیں اور اپنے ٹریکنگ نشانات کم کریں۔"
+  },
+  "actionTitle": {
+    "message": "CookieCutter کھولنے / بند کرنے کے لیے کلک کریں"
+  },
+  "imgAltCookie": {
+    "message": "کوکی"
+  },
+  "permBanner": {
+    "message": "CookieCutter کو کام کرنے کے لیے تمام سائٹس کی کوکیز تک رسائی درکار ہے۔"
+  },
+  "permGrant": {
+    "message": "رسائی دیں"
+  },
+  "statActive": {
+    "message": "فعال"
+  },
+  "statAdded": {
+    "message": "شامل"
+  },
+  "statUpdated": {
+    "message": "اپ ڈیٹ"
+  },
+  "statRemoved": {
+    "message": "ہٹائی گئیں"
+  },
+  "statExpired": {
+    "message": "ختم"
+  },
+  "chartCaption": {
+    "message": "واقعات / سیکنڈ"
+  },
+  "settings": {
+    "message": "ترتیبات"
+  },
+  "maxAgeLabel": {
+    "message": "مستقل کوکیز کی زیادہ سے زیادہ عمر"
+  },
+  "maxAgeTip": {
+    "message": "میعاد ختم ہونے کی تاریخ والی کوکیز کو اس طرح مختصر کیا جاتا ہے کہ وہ سیٹ ہونے کے اتنے دن بعد ختم ہو جائیں۔"
+  },
+  "unitDays": {
+    "message": "دن"
+  },
+  "unitHours": {
+    "message": "گھنٹے"
+  },
+  "applyNow": {
+    "message": "ابھی لاگو کریں"
+  },
+  "applyTip": {
+    "message": "تمام کوکیز کی زیادہ سے زیادہ عمر ابھی $DAYS$ تک مختصر کریں۔",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "طویل مدتی کوکیز حذف کریں"
+  },
+  "deleteTip": {
+    "message": "وہ تمام کوکیز ابھی حذف کریں جو $DAYS$ سے زیادہ بعد ختم ہوں گی۔",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 دن"
+  },
+  "dayOther": {
+    "message": "$N$ دن",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "سیشن کوکیز کی زیادہ سے زیادہ عمر"
+  },
+  "sessionMaxAgeTip": {
+    "message": "سائٹ کے آخری بار سیٹ کرنے کے اتنے وقت بعد سیشن کوکیز حذف کریں"
+  },
+  "clearOnSleepLabel": {
+    "message": "سلیپ، لاک یا براؤزر شروع ہونے پر سیشن کوکیز صاف کریں"
+  },
+  "clearOnSleepTip": {
+    "message": "اسکرین لاک ہونے، کمپیوٹر کے سلیپ سے جاگنے یا براؤزر شروع ہونے پر تمام سیشن کوکیز حذف کریں"
+  },
+  "leaveAloneLabel": {
+    "message": "چھوڑ دیں"
+  },
+  "leaveAloneTip": {
+    "message": "ان ڈومینز کی کوکیز کبھی خود بخود مختصر یا صاف نہیں کی جاتیں"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "example.pk"
+  },
+  "add": {
+    "message": "شامل کریں"
+  },
+  "hint": {
+    "message": "آپ نیچے {link} میں {inf} بٹن سے بھی کسی ڈومین کو چھوڑ دینے کے لیے نشان زد کر سکتے ہیں۔"
+  },
+  "hintLink": {
+    "message": "«ڈومین کے لحاظ سے» فہرست"
+  },
+  "expandAll": {
+    "message": "سب کھولیں"
+  },
+  "collapseAll": {
+    "message": "سب بند کریں"
+  },
+  "footer": {
+    "message": "{author} اور {tool} کی طرف سے"
+  },
+  "groupWeek": {
+    "message": "1 ہفتے سے کم میں ختم"
+  },
+  "groupMonth": {
+    "message": "1 ہفتے – 1 مہینے میں ختم"
+  },
+  "group2mo": {
+    "message": "1 – 2 مہینے میں ختم"
+  },
+  "group3mo": {
+    "message": "2 – 3 مہینے میں ختم"
+  },
+  "groupRest": {
+    "message": "3 مہینے سے زیادہ میں ختم"
+  },
+  "groupSession": {
+    "message": "سیشن – براؤزر بند ہونے پر ختم"
+  },
+  "recentlyModified": {
+    "message": "حال ہی میں تبدیل شدہ"
+  },
+  "noActivitySeen": {
+    "message": "کوئی سرگرمی نہیں"
+  },
+  "byDomain": {
+    "message": "ڈومین کے لحاظ سے"
+  },
+  "noName": {
+    "message": "(بے نام)"
+  },
+  "justNow": {
+    "message": "ابھی ابھی"
+  },
+  "agoSeconds": {
+    "message": "$N$ سیکنڈ پہلے",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ منٹ پہلے",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ گھنٹے پہلے",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ دن پہلے",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "سیشن"
+  },
+  "untilExpired": {
+    "message": "ختم"
+  },
+  "untilUnderMinute": {
+    "message": "<1 منٹ"
+  },
+  "untilMinutes": {
+    "message": "$N$ منٹ",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ گھنٹے",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ دن",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ ماہ",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ سال",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "ختم: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "سیشن کوکی: کوئی میعاد نہیں"
+  },
+  "deleteDomainTip": {
+    "message": "$DOMAIN$ کی تمام کوکیز حذف کریں",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "چھوڑی ہوئی: ان کوکیز کو دوبارہ مختصر کرنے کے لیے کلک کریں"
+  },
+  "keepOffTip": {
+    "message": "چھوڑ دیں: $DOMAIN$ کی کوکیز کبھی مختصر یا صاف نہ کریں",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "$DOMAIN$ کا تحفظ ختم کریں",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "کام جاری ہے…"
+  },
+  "capped": {
+    "message": "$N$ مختصر کی گئیں",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ حذف کی گئیں",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "ناکام"
+  },
+  "nothingToDelete": {
+    "message": "حذف کرنے کو کچھ نہیں"
+  },
+  "clickToConfirm": {
+    "message": "تصدیق کے لیے دوبارہ کلک کریں"
+  },
+  "deleteConfirm": {
+    "message": "$N$ حذف کریں؟",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

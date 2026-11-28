@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "कुकीज़ से जल्दी छुटकारा पाएँ और अपनी ट्रैकिंग छाप घटाएँ।"
+  },
+  "actionTitle": {
+    "message": "CookieCutter खोलने / बंद करने के लिए क्लिक करें"
+  },
+  "imgAltCookie": {
+    "message": "कुकी"
+  },
+  "permBanner": {
+    "message": "कुछ भी करने के लिए CookieCutter को सभी साइटों की कुकीज़ तक पहुँच चाहिए।"
+  },
+  "permGrant": {
+    "message": "पहुँच दें"
+  },
+  "statActive": {
+    "message": "सक्रिय"
+  },
+  "statAdded": {
+    "message": "जोड़ी गईं"
+  },
+  "statUpdated": {
+    "message": "अपडेट हुईं"
+  },
+  "statRemoved": {
+    "message": "हटाई गईं"
+  },
+  "statExpired": {
+    "message": "समाप्त"
+  },
+  "chartCaption": {
+    "message": "इवेंट / सेकंड"
+  },
+  "settings": {
+    "message": "सेटिंग"
+  },
+  "maxAgeLabel": {
+    "message": "स्थायी कुकी की अधिकतम आयु"
+  },
+  "maxAgeTip": {
+    "message": "समाप्ति तिथि वाली कुकीज़ को इतना छोटा कर दिया जाता है कि वे सेट होने के इतने दिन बाद समाप्त हो जाएँ।"
+  },
+  "unitDays": {
+    "message": "दिन"
+  },
+  "unitHours": {
+    "message": "घंटे"
+  },
+  "applyNow": {
+    "message": "अभी लागू करें"
+  },
+  "applyTip": {
+    "message": "सभी कुकीज़ की अधिकतम आयु अभी $DAYS$ कर दें।",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "लंबी अवधि वाली कुकीज़ हटाएँ"
+  },
+  "deleteTip": {
+    "message": "वे सभी कुकीज़ अभी हटाएँ जो $DAYS$ से अधिक बाद समाप्त होंगी।",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 दिन"
+  },
+  "dayOther": {
+    "message": "$N$ दिन",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "सत्र कुकी की अधिकतम आयु"
+  },
+  "sessionMaxAgeTip": {
+    "message": "साइट द्वारा आख़िरी बार सेट किए जाने के इतने समय बाद सत्र कुकीज़ हटाएँ"
+  },
+  "clearOnSleepLabel": {
+    "message": "स्लीप, लॉक या ब्राउज़र शुरू होने पर सत्र कुकीज़ साफ़ करें"
+  },
+  "clearOnSleepTip": {
+    "message": "स्क्रीन लॉक होने, कंप्यूटर के स्लीप से जागने या ब्राउज़र शुरू होने पर सभी सत्र कुकीज़ हटाएँ"
+  },
+  "leaveAloneLabel": {
+    "message": "छोड़ दें"
+  },
+  "leaveAloneTip": {
+    "message": "इन डोमेन की कुकीज़ कभी स्वतः छोटी या साफ़ नहीं की जातीं"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "example.in"
+  },
+  "add": {
+    "message": "जोड़ें"
+  },
+  "hint": {
+    "message": "आप नीचे {link} में {inf} बटन से भी किसी डोमेन को छोड़ देने के लिए चिह्नित कर सकते हैं।"
+  },
+  "hintLink": {
+    "message": "“डोमेन के अनुसार” सूची"
+  },
+  "expandAll": {
+    "message": "सभी खोलें"
+  },
+  "collapseAll": {
+    "message": "सभी समेटें"
+  },
+  "footer": {
+    "message": "{author} और {tool} द्वारा"
+  },
+  "groupWeek": {
+    "message": "1 सप्ताह से कम में समाप्त"
+  },
+  "groupMonth": {
+    "message": "1 सप्ताह – 1 माह में समाप्त"
+  },
+  "group2mo": {
+    "message": "1 – 2 माह में समाप्त"
+  },
+  "group3mo": {
+    "message": "2 – 3 माह में समाप्त"
+  },
+  "groupRest": {
+    "message": "3 माह से अधिक में समाप्त"
+  },
+  "groupSession": {
+    "message": "सत्र – ब्राउज़र बंद होने पर समाप्त"
+  },
+  "recentlyModified": {
+    "message": "हाल ही में बदली गईं"
+  },
+  "noActivitySeen": {
+    "message": "कोई गतिविधि नहीं"
+  },
+  "byDomain": {
+    "message": "डोमेन के अनुसार"
+  },
+  "noName": {
+    "message": "(बिना नाम)"
+  },
+  "justNow": {
+    "message": "अभी-अभी"
+  },
+  "agoSeconds": {
+    "message": "$N$ सेकंड पहले",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ मिनट पहले",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ घंटे पहले",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ दिन पहले",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "सत्र"
+  },
+  "untilExpired": {
+    "message": "समाप्त"
+  },
+  "untilUnderMinute": {
+    "message": "<1 मिनट"
+  },
+  "untilMinutes": {
+    "message": "$N$ मिनट",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ घंटे",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ दिन",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ माह",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ वर्ष",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "समाप्ति: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "सत्र कुकी: कोई समाप्ति नहीं"
+  },
+  "deleteDomainTip": {
+    "message": "$DOMAIN$ की सभी कुकीज़ हटाएँ",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "छोड़ी हुई: इन कुकीज़ को फिर से छोटा करने के लिए क्लिक करें"
+  },
+  "keepOffTip": {
+    "message": "छोड़ दें: $DOMAIN$ की कुकीज़ कभी छोटी या साफ़ न करें",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "$DOMAIN$ की सुरक्षा हटाएँ",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "काम जारी…"
+  },
+  "capped": {
+    "message": "$N$ छोटी कीं",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ हटाईं",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "विफल"
+  },
+  "nothingToDelete": {
+    "message": "हटाने को कुछ नहीं"
+  },
+  "clickToConfirm": {
+    "message": "पुष्टि के लिए फिर क्लिक करें"
+  },
+  "deleteConfirm": {
+    "message": "$N$ हटाएँ?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

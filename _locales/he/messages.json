@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "היפטרו מעוגיות מהר יותר וצמצמו את טביעת המעקב שלכם."
+  },
+  "actionTitle": {
+    "message": "לחצו כדי לפתוח / לסגור את CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "עוגייה"
+  },
+  "permBanner": {
+    "message": "CookieCutter זקוק לגישה לעוגיות בכל האתרים כדי לפעול."
+  },
+  "permGrant": {
+    "message": "הענקת גישה"
+  },
+  "statActive": {
+    "message": "פעילות"
+  },
+  "statAdded": {
+    "message": "נוספו"
+  },
+  "statUpdated": {
+    "message": "עודכנו"
+  },
+  "statRemoved": {
+    "message": "הוסרו"
+  },
+  "statExpired": {
+    "message": "פגו"
+  },
+  "chartCaption": {
+    "message": "אירועים / שנ׳"
+  },
+  "settings": {
+    "message": "הגדרות"
+  },
+  "maxAgeLabel": {
+    "message": "גיל מרבי לעוגיות קבועות"
+  },
+  "maxAgeTip": {
+    "message": "עוגיות עם תאריך תפוגה מקוצרות כך שיפוגו מספר ימים זה לאחר הגדרתן."
+  },
+  "unitDays": {
+    "message": "ימים"
+  },
+  "unitHours": {
+    "message": "שעות"
+  },
+  "applyNow": {
+    "message": "החל עכשיו"
+  },
+  "applyTip": {
+    "message": "קיצור הגיל המרבי של כל העוגיות ל-$DAYS$, עכשיו.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "מחיקת עוגיות ארוכות טווח"
+  },
+  "deleteTip": {
+    "message": "מחיקת כל העוגיות שפגות בעוד יותר מ-$DAYS$, עכשיו.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "יום אחד"
+  },
+  "dayOther": {
+    "message": "$N$ ימים",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "גיל מרבי לעוגיות הפעלה"
+  },
+  "sessionMaxAgeTip": {
+    "message": "מחיקת עוגיות הפעלה פרק זמן זה לאחר שהאתר הגדיר אותן לאחרונה"
+  },
+  "clearOnSleepLabel": {
+    "message": "ניקוי עוגיות הפעלה בשינה, בנעילה או בהפעלת הדפדפן"
+  },
+  "clearOnSleepTip": {
+    "message": "מחיקת כל עוגיות ההפעלה כשהמסך ננעל, כשהמחשב מתעורר משינה או כשהדפדפן מופעל"
+  },
+  "leaveAloneLabel": {
+    "message": "להניח"
+  },
+  "leaveAloneTip": {
+    "message": "עוגיות של דומיינים אלה לעולם לא מקוצרות או מנוקות אוטומטית"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "example.co.il"
+  },
+  "add": {
+    "message": "הוספה"
+  },
+  "hint": {
+    "message": "אפשר גם לסמן דומיין להנחה באמצעות הכפתור {inf} שלו ב{link} למטה."
+  },
+  "hintLink": {
+    "message": "רשימה לפי דומיין"
+  },
+  "expandAll": {
+    "message": "הרחבת הכול"
+  },
+  "collapseAll": {
+    "message": "כיווץ הכול"
+  },
+  "footer": {
+    "message": "מאת {author} ו-{tool}"
+  },
+  "groupWeek": {
+    "message": "פג בעוד פחות משבוע"
+  },
+  "groupMonth": {
+    "message": "פג בעוד שבוע – חודש"
+  },
+  "group2mo": {
+    "message": "פג בעוד 1 – 2 חודשים"
+  },
+  "group3mo": {
+    "message": "פג בעוד 2 – 3 חודשים"
+  },
+  "groupRest": {
+    "message": "פג בעוד יותר מ-3 חודשים"
+  },
+  "groupSession": {
+    "message": "הפעלה – פג בסגירת הדפדפן"
+  },
+  "recentlyModified": {
+    "message": "שונו לאחרונה"
+  },
+  "noActivitySeen": {
+    "message": "לא נראתה פעילות"
+  },
+  "byDomain": {
+    "message": "לפי דומיין"
+  },
+  "noName": {
+    "message": "(ללא שם)"
+  },
+  "justNow": {
+    "message": "הרגע"
+  },
+  "agoSeconds": {
+    "message": "לפני $N$ שנ׳",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "לפני $N$ דק׳",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "לפני $N$ שע׳",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "לפני $N$ ימ׳",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "הפעלה"
+  },
+  "untilExpired": {
+    "message": "פג"
+  },
+  "untilUnderMinute": {
+    "message": "<1 דק׳"
+  },
+  "untilMinutes": {
+    "message": "$N$ דק׳",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ שע׳",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ ימ׳",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ חוד׳",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ שנ׳",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "פג ב-$DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "עוגיית הפעלה: ללא תפוגה"
+  },
+  "deleteDomainTip": {
+    "message": "מחיקת כל העוגיות של $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "מונח: לחצו כדי לקצר שוב את העוגיות האלה"
+  },
+  "keepOffTip": {
+    "message": "להניח: לעולם לא לקצר או לנקות עוגיות של $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "הפסקת ההגנה על $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "עובד…"
+  },
+  "capped": {
+    "message": "קוצרו $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "נמחקו $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "נכשל"
+  },
+  "nothingToDelete": {
+    "message": "אין מה למחוק"
+  },
+  "clickToConfirm": {
+    "message": "לחצו שוב לאישור"
+  },
+  "deleteConfirm": {
+    "message": "למחוק $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

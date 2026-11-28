@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "زودتر از شر کوکی‌ها خلاص شوید و ردپای ردیابی خود را کم کنید."
+  },
+  "actionTitle": {
+    "message": "برای باز / بسته کردن CookieCutter کلیک کنید"
+  },
+  "imgAltCookie": {
+    "message": "کوکی"
+  },
+  "permBanner": {
+    "message": "CookieCutter برای کار کردن به دسترسی به کوکی‌های همه سایت‌ها نیاز دارد."
+  },
+  "permGrant": {
+    "message": "اعطای دسترسی"
+  },
+  "statActive": {
+    "message": "فعال"
+  },
+  "statAdded": {
+    "message": "افزوده‌شده"
+  },
+  "statUpdated": {
+    "message": "به‌روزشده"
+  },
+  "statRemoved": {
+    "message": "حذف‌شده"
+  },
+  "statExpired": {
+    "message": "منقضی"
+  },
+  "chartCaption": {
+    "message": "رویداد / ثانیه"
+  },
+  "settings": {
+    "message": "تنظیمات"
+  },
+  "maxAgeLabel": {
+    "message": "حداکثر عمر کوکی‌های دائمی"
+  },
+  "maxAgeTip": {
+    "message": "کوکی‌هایی که تاریخ انقضا دارند طوری کوتاه می‌شوند که این تعداد روز پس از تنظیم منقضی شوند."
+  },
+  "unitDays": {
+    "message": "روز"
+  },
+  "unitHours": {
+    "message": "ساعت"
+  },
+  "applyNow": {
+    "message": "اعمال اکنون"
+  },
+  "applyTip": {
+    "message": "حداکثر عمر همه کوکی‌ها را همین حالا به $DAYS$ کوتاه کن.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "حذف کوکی‌های طولانی‌مدت"
+  },
+  "deleteTip": {
+    "message": "همه کوکی‌هایی را که بیش از $DAYS$ دیگر منقضی می‌شوند همین حالا حذف کن.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 روز"
+  },
+  "dayOther": {
+    "message": "$N$ روز",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "حداکثر عمر کوکی‌های نشست"
+  },
+  "sessionMaxAgeTip": {
+    "message": "حذف کوکی‌های نشست این مدت پس از آخرین باری که سایت آن‌ها را تنظیم کرده"
+  },
+  "clearOnSleepLabel": {
+    "message": "پاک کردن کوکی‌های نشست هنگام خواب، قفل یا شروع مرورگر"
+  },
+  "clearOnSleepTip": {
+    "message": "حذف همه کوکی‌های نشست وقتی صفحه قفل می‌شود، دستگاه از خواب بیدار می‌شود یا مرورگر شروع به کار می‌کند"
+  },
+  "leaveAloneLabel": {
+    "message": "دست نزن"
+  },
+  "leaveAloneTip": {
+    "message": "کوکی‌های این دامنه‌ها هرگز به‌طور خودکار کوتاه یا پاک نمی‌شوند"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "example.ir"
+  },
+  "add": {
+    "message": "افزودن"
+  },
+  "hint": {
+    "message": "همچنین می‌توانید دامنه‌ای را با دکمه {inf} آن در {link} پایین به‌عنوان «دست نزن» علامت بزنید."
+  },
+  "hintLink": {
+    "message": "فهرست «بر اساس دامنه»"
+  },
+  "expandAll": {
+    "message": "باز کردن همه"
+  },
+  "collapseAll": {
+    "message": "بستن همه"
+  },
+  "footer": {
+    "message": "ساخته {author} و {tool}"
+  },
+  "groupWeek": {
+    "message": "در کمتر از 1 هفته منقضی می‌شود"
+  },
+  "groupMonth": {
+    "message": "در 1 هفته – 1 ماه منقضی می‌شود"
+  },
+  "group2mo": {
+    "message": "در 1 – 2 ماه منقضی می‌شود"
+  },
+  "group3mo": {
+    "message": "در 2 – 3 ماه منقضی می‌شود"
+  },
+  "groupRest": {
+    "message": "در بیش از 3 ماه منقضی می‌شود"
+  },
+  "groupSession": {
+    "message": "نشست – با بستن مرورگر منقضی می‌شود"
+  },
+  "recentlyModified": {
+    "message": "به‌تازگی تغییریافته"
+  },
+  "noActivitySeen": {
+    "message": "فعالیتی دیده نشد"
+  },
+  "byDomain": {
+    "message": "بر اساس دامنه"
+  },
+  "noName": {
+    "message": "(بی‌نام)"
+  },
+  "justNow": {
+    "message": "همین حالا"
+  },
+  "agoSeconds": {
+    "message": "$N$ ث پیش",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ د پیش",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ س پیش",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ روز پیش",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "نشست"
+  },
+  "untilExpired": {
+    "message": "منقضی"
+  },
+  "untilUnderMinute": {
+    "message": "<1 د"
+  },
+  "untilMinutes": {
+    "message": "$N$ د",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ س",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ روز",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ ماه",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ سال",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "انقضا: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "کوکی نشست: بدون انقضا"
+  },
+  "deleteDomainTip": {
+    "message": "حذف همه کوکی‌های $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "دست‌نخورده: برای کوتاه کردن دوباره این کوکی‌ها کلیک کنید"
+  },
+  "keepOffTip": {
+    "message": "دست نزن: کوکی‌های $DOMAIN$ هرگز کوتاه یا پاک نشوند",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "توقف محافظت از $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "در حال انجام…"
+  },
+  "capped": {
+    "message": "$N$ کوتاه شد",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ حذف شد",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "ناموفق"
+  },
+  "nothingToDelete": {
+    "message": "چیزی برای حذف نیست"
+  },
+  "clickToConfirm": {
+    "message": "برای تأیید دوباره کلیک کنید"
+  },
+  "deleteConfirm": {
+    "message": "$N$ حذف شود؟",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}
