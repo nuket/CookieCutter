@@ -79,15 +79,35 @@ def cookie_layer(height, radius=0.09, strength=0.75):
     return layer, pad, c.size
 
 
+def ink_left(f, s):
+    """Pixels between the text origin and the first inked column, so lines
+    of different sizes can be aligned on their ink rather than their origin."""
+    size = f.size
+    im = Image.new('L', (size * 4, size * 3), 0)
+    ImageDraw.Draw(im).text((size, size * 2), s[0], font=f, fill=255, anchor='ls')
+    bb = im.getbbox()
+    return (bb[0] - size) if bb else 0
+
+
+def text_line(d, x, y, s, f, fill):
+    """Draw left-aligned text with its ink edge at x. Returns the origin x used."""
+    ox = x - ink_left(f, s)
+    d.text((ox, y), s, font=f, fill=fill, anchor='ls')
+    return ox
+
+
 def tracked_width(f, s, tracking):
     return sum(f.getlength(ch) for ch in s) + tracking * (len(s) - 1)
 
 
 def draw_tracked(d, xy, s, f, fill, tracking):
+    """Tracked text with its ink edge at x. Returns the origin x used."""
     x, y = xy
+    x = ox = x - ink_left(f, s)
     for ch in s:
         d.text((x, y), ch, font=f, fill=fill, anchor='ls')
         x += f.getlength(ch) + tracking
+    return ox
 
 
 def draw_check(d, cx, cy, r):
@@ -233,18 +253,18 @@ def small_tile():
     ry = y2 + rule_gap
     ty = ry + 3 + tag_gap
 
-    d.text((tx, y1), line1, font=f_word, fill=TITLE, anchor='ls')
-    d.text((tx, y2), line2, font=f_word, fill=TITLE, anchor='ls')
+    x1 = text_line(d, tx, y1, line1, f_word, TITLE)
+    x2 = text_line(d, tx, y2, line2, f_word, TITLE)
     d.rectangle((tx, ry, tx + 40, ry + 3), fill=ACCENT)
-    draw_tracked(d, (tx, ty), tag, f_tag, MUTED, tracking)
+    xt = draw_tracked(d, (tx, ty), tag, f_tag, MUTED, tracking)
 
     im.convert('RGB').save(os.path.join(DIST, 'promo-small-440x280.png'), optimize=True)
 
     body  = svg_cookie(gx, (H - ch) / 2, cw, ch)
-    body += svg_text(tx, y1, line1, 48, TITLE, 700)
-    body += svg_text(tx, y2, line2, 48, TITLE, 700)
+    body += svg_text(x1, y1, line1, 48, TITLE, 700)
+    body += svg_text(x2, y2, line2, 48, TITLE, 700)
     body += f'  <rect x="{tx:.1f}" y="{ry:.1f}" width="40" height="3" fill="{hexc(ACCENT)}"/>\n'
-    body += svg_text(tx, ty, tag, 12, MUTED, 400, tracking)
+    body += svg_text(xt, ty, tag, 12, MUTED, 400, tracking)
     write_svg(os.path.join(DIST, 'promo-small-440x280.svg'), W, H, body,
               glow_std=cookie_h * 0.09, with_panel=False)
 
@@ -290,26 +310,27 @@ def marquee():
     y_rule = y_tag2 + 34
     y_feat = [y_rule + 44 + i * 40 for i in range(3)]
 
-    draw_tracked(d, (x, y_eye), eyebrow, f_eyebrow, ACCENT, 3.2)
-    d.text((x, y_word), 'CookieCutter', font=f_word, fill=TITLE, anchor='ls')
-    d.text((x, y_tag1), tag1, font=f_tag, fill=ACCENT, anchor='ls')
-    d.text((x, y_tag2), tag2, font=f_tag, fill=MUTED, anchor='ls')
+    x_eye  = draw_tracked(d, (x, y_eye), eyebrow, f_eyebrow, ACCENT, 3.2)
+    x_word = text_line(d, x, y_word, 'CookieCutter', f_word, TITLE)
+    x_tag1 = text_line(d, x, y_tag1, tag1, f_tag, ACCENT)
+    x_tag2 = text_line(d, x, y_tag2, tag2, f_tag, MUTED)
     d.rectangle((x, y_rule, x + 440, y_rule + 1), fill=(255, 255, 255, 28))
+    x_feat = []
     for yb, s in zip(y_feat, feats):
         draw_check(d, x + 11, yb - 7, 11)
-        d.text((x + 34, yb), s, font=f_feat, fill=TITLE, anchor='ls')
+        x_feat.append(text_line(d, x + 34, yb, s, f_feat, TITLE))
 
     im.convert('RGB').save(os.path.join(DIST, 'promo-marquee-1400x560.png'), optimize=True)
 
     body  = svg_cookie(col_cx - cw / 2, (H - ch) / 2, cw, ch)
-    body += svg_text(x, y_eye, eyebrow, 14, ACCENT, 700, 3.2)
-    body += svg_text(x, y_word, 'CookieCutter', 66, TITLE, 700)
-    body += svg_text(x, y_tag1, tag1, 26, ACCENT)
-    body += svg_text(x, y_tag2, tag2, 26, MUTED)
+    body += svg_text(x_eye, y_eye, eyebrow, 14, ACCENT, 700, 3.2)
+    body += svg_text(x_word, y_word, 'CookieCutter', 66, TITLE, 700)
+    body += svg_text(x_tag1, y_tag1, tag1, 26, ACCENT)
+    body += svg_text(x_tag2, y_tag2, tag2, 26, MUTED)
     body += f'  <rect x="{x}" y="{y_rule}" width="440" height="1" fill="#ffffff" fill-opacity="0.11"/>\n'
-    for yb, s in zip(y_feat, feats):
+    for yb, s, xf in zip(y_feat, feats, x_feat):
         body += svg_check(x + 11, yb - 7, 11)
-        body += svg_text(x + 34, yb, s, 21, TITLE)
+        body += svg_text(xf, yb, s, 21, TITLE)
     body += svg_panel(px, py, p.width, p.height)
     write_svg(os.path.join(DIST, 'promo-marquee-1400x560.svg'), W, H, body,
               glow_std=cookie_h * 0.09, with_panel=True)
