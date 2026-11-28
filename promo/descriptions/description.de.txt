@@ -1,0 +1,7 @@
+Diese Erweiterung lässt Sie ein kürzeres maximales Alter für jedes Cookie in Ihrem Browser festlegen.
+
+Viele Websites setzen Cookie-Ablaufdaten weit in die Zukunft, bis zu 400 Tage bei Chrome / Edge und bei Firefox möglicherweise noch länger. Das bedeutet, dass dasselbe Cookie Sie zum Beispiel bis zu 400 Tage lang verfolgen kann.
+
+Mit dieser Erweiterung legen Sie ein ausdrückliches Standard-Höchstalter von 14 Tagen oder einem beliebigen anderen Wert fest, und das Cookie wird zu diesem früheren Zeitpunkt verworfen.
+
+Da viele Nutzer ihre Browser-Tabs außerdem nicht mehr regelmäßig schließen, können auch Sitzungs-Cookies eine nahezu unbegrenzte Lebensdauer haben, um die Aktivität der Nutzer zu verfolgen. Diese Erweiterung lässt Sie ein maximales Alter für Sitzungs-Cookies festlegen; standardmäßig wird ein Cookie 24 Stunden nach der letzten Aktualisierung durch eine Website verworfen.

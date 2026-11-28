@@ -1,0 +1,7 @@
+Cette extension vous permet de définir un âge maximal plus court pour chaque cookie de votre navigateur.
+
+De nombreux sites web fixent des dates d'expiration de cookies très lointaines, jusqu'à 400 jours pour Chrome / Edge et peut-être davantage pour Firefox. Cela signifie qu'un même cookie peut vous pister pendant 400 jours, par exemple.
+
+Avec cette extension, vous pouvez définir explicitement un âge maximal par défaut de 14 jours, ou la valeur de votre choix, et le cookie sera supprimé à cette date plus proche.
+
+De plus, comme beaucoup d'utilisateurs ne ferment plus régulièrement leurs onglets, les cookies de session peuvent eux aussi avoir une durée de vie quasi illimitée pour suivre l'activité des utilisateurs. Cette extension vous permet de définir un âge maximal pour les cookies de session ; par défaut, un cookie est supprimé 24 heures après sa dernière mise à jour par un site web.

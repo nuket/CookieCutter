@@ -1,0 +1,7 @@
+This extension lets you set a shorter maximum cookie age for every cookie in your browser. 
+
+Many websites set cookie expiration dates far into the future, up to 400 days for Chrome / Edge and possibly longer for Firefox. This means the same cookie can track you for up to 400 days, for example.
+
+With this extension, you can set an explicit default max age of 14 days or whatever you'd like, and the cookie will be dropped at that earlier date.
+
+Also, since many users no longer close their browser tabs regularly, session cookies may also have nearly unlimited lifetimes for tracking user activity. This extension allows you to set a session cookie max-age, which will default drop a cookie 24 hours after the last time a website updated it.

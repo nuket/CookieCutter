@@ -1,0 +1,7 @@
+Esta extensión le permite establecer una edad máxima más corta para cada cookie de su navegador.
+
+Muchos sitios web fijan fechas de caducidad de cookies muy lejanas, de hasta 400 días en Chrome / Edge y posiblemente más en Firefox. Esto significa que, por ejemplo, la misma cookie puede rastrearle durante hasta 400 días.
+
+Con esta extensión puede establecer una edad máxima predeterminada explícita de 14 días o la que prefiera, y la cookie se eliminará en esa fecha anterior.
+
+Además, como muchos usuarios ya no cierran las pestañas del navegador con regularidad, las cookies de sesión también pueden tener una vida casi ilimitada para rastrear la actividad del usuario. Esta extensión le permite fijar una edad máxima para las cookies de sesión; de forma predeterminada, una cookie se elimina 24 horas después de la última vez que un sitio web la actualizó.

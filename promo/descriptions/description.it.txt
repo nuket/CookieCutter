@@ -1,0 +1,7 @@
+Questa estensione consente di impostare un'età massima più breve per ogni cookie del browser.
+
+Molti siti web impostano date di scadenza dei cookie molto lontane nel tempo, fino a 400 giorni per Chrome / Edge e forse anche di più per Firefox. Ciò significa che, ad esempio, lo stesso cookie può tracciarti per un massimo di 400 giorni.
+
+Con questa estensione puoi impostare un'età massima predefinita esplicita di 14 giorni, o quella che preferisci, e il cookie verrà eliminato a quella data anticipata.
+
+Inoltre, poiché molti utenti non chiudono più regolarmente le schede del browser, anche i cookie di sessione possono avere una durata quasi illimitata per tracciare l'attività dell'utente. Questa estensione consente di impostare un'età massima per i cookie di sessione; per impostazione predefinita, un cookie viene eliminato 24 ore dopo l'ultimo aggiornamento da parte di un sito web.

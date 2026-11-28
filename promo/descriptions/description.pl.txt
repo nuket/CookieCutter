@@ -1,0 +1,7 @@
+To rozszerzenie pozwala ustawić krótszy maksymalny wiek dla każdego ciasteczka w przeglądarce.
+
+Wiele witryn ustawia daty wygaśnięcia ciasteczek daleko w przyszłości, do 400 dni w Chrome / Edge, a w Firefoksie być może jeszcze dłużej. Oznacza to, że to samo ciasteczko może na przykład śledzić Cię nawet przez 400 dni.
+
+Dzięki temu rozszerzeniu możesz jawnie ustawić domyślny maksymalny wiek na 14 dni lub dowolną inną wartość, a ciasteczko zostanie usunięte w tym wcześniejszym terminie.
+
+Ponadto, ponieważ wielu użytkowników nie zamyka już regularnie kart przeglądarki, także ciasteczka sesyjne mogą mieć niemal nieograniczony czas życia i służyć do śledzenia aktywności. To rozszerzenie pozwala ustawić maksymalny wiek ciasteczek sesyjnych; domyślnie ciasteczko jest usuwane 24 godziny po ostatniej aktualizacji przez witrynę.

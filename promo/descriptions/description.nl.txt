@@ -1,0 +1,7 @@
+Met deze extensie stelt u een kortere maximale leeftijd in voor elke cookie in uw browser.
+
+Veel websites geven cookies een vervaldatum ver in de toekomst, tot 400 dagen in Chrome / Edge en mogelijk langer in Firefox. Dat betekent dat dezelfde cookie u bijvoorbeeld tot 400 dagen lang kan volgen.
+
+Met deze extensie stelt u een expliciete standaard maximale leeftijd in van 14 dagen, of wat u maar wilt, en de cookie wordt op die eerdere datum verwijderd.
+
+Omdat veel gebruikers hun browsertabbladen bovendien niet meer regelmatig sluiten, kunnen ook sessiecookies een vrijwel onbeperkte levensduur hebben om gebruikersactiviteit te volgen. Met deze extensie stelt u een maximale leeftijd voor sessiecookies in; standaard wordt een cookie 24 uur na de laatste update door een website verwijderd.
