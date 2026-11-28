@@ -61,6 +61,14 @@ You can see the `max-age` enforcement in the service worker console log.
 
 ![Service Worker Console Log](ui-console.png)
 
+## Languages
+
+The side panel and extension description are translated into English,
+German, Spanish, French, Italian, Portuguese (Brazil), Dutch, Polish,
+Russian, Japanese, Chinese (Simplified) and Korean, following the
+browser's UI language. Strings live in `_locales/<lang>/messages.json`;
+English is the fallback. Corrections and new languages are welcome.
+
 ## Installation
 
 CookieCutter is not published to any extension store, so it must be loaded

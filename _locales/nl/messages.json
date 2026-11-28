@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Ruim cookies sneller op en verklein je tracking-voetafdruk."
+  },
+  "actionTitle": {
+    "message": "Klik om CookieCutter te openen / sluiten"
+  },
+  "imgAltCookie": {
+    "message": "Koekje"
+  },
+  "permBanner": {
+    "message": "CookieCutter heeft toegang tot de cookies van alle sites nodig om iets te kunnen doen."
+  },
+  "permGrant": {
+    "message": "Toegang verlenen"
+  },
+  "statActive": {
+    "message": "Actief"
+  },
+  "statAdded": {
+    "message": "Toegevoegd"
+  },
+  "statUpdated": {
+    "message": "Bijgewerkt"
+  },
+  "statRemoved": {
+    "message": "Verwijderd"
+  },
+  "statExpired": {
+    "message": "Verlopen"
+  },
+  "chartCaption": {
+    "message": "gebeurtenissen / s"
+  },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "maxAgeLabel": {
+    "message": "Max. leeftijd permanente cookies"
+  },
+  "maxAgeTip": {
+    "message": "Cookies met een vervaldatum worden ingekort zodat ze dit aantal dagen na het instellen verlopen."
+  },
+  "unitDays": {
+    "message": "dagen"
+  },
+  "unitHours": {
+    "message": "uur"
+  },
+  "applyNow": {
+    "message": "Nu toepassen"
+  },
+  "applyTip": {
+    "message": "De maximale leeftijd van alle cookies nu inkorten tot $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Langlevende cookies verwijderen"
+  },
+  "deleteTip": {
+    "message": "Alle cookies die pas over meer dan $DAYS$ verlopen nu verwijderen.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 dag"
+  },
+  "dayOther": {
+    "message": "$N$ dagen",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Max. leeftijd sessiecookies"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Sessiecookies verwijderen zo lang nadat de site ze voor het laatst heeft ingesteld"
+  },
+  "clearOnSleepLabel": {
+    "message": "Sessiecookies wissen bij slaapstand, vergrendeling of browserstart"
+  },
+  "clearOnSleepTip": {
+    "message": "Alle sessiecookies verwijderen wanneer het scherm vergrendelt, de computer uit de slaapstand komt of de browser start"
+  },
+  "leaveAloneLabel": {
+    "message": "Met rust laten"
+  },
+  "leaveAloneTip": {
+    "message": "Cookies van deze domeinen worden nooit automatisch verouderd of gewist"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "voorbeeld.nl"
+  },
+  "add": {
+    "message": "Toevoegen"
+  },
+  "hint": {
+    "message": "Je kunt een domein ook met rust laten via de {inf}-knop in de {link} hieronder."
+  },
+  "hintLink": {
+    "message": "lijst Per domein"
+  },
+  "expandAll": {
+    "message": "Alles uitklappen"
+  },
+  "collapseAll": {
+    "message": "Alles inklappen"
+  },
+  "footer": {
+    "message": "door {author} en {tool}"
+  },
+  "groupWeek": {
+    "message": "Verloopt binnen 1 week"
+  },
+  "groupMonth": {
+    "message": "Verloopt over 1 week – 1 maand"
+  },
+  "group2mo": {
+    "message": "Verloopt over 1 – 2 maanden"
+  },
+  "group3mo": {
+    "message": "Verloopt over 2 – 3 maanden"
+  },
+  "groupRest": {
+    "message": "Verloopt over meer dan 3 maanden"
+  },
+  "groupSession": {
+    "message": "Sessie – verloopt bij afsluiten van de browser"
+  },
+  "recentlyModified": {
+    "message": "Onlangs gewijzigd"
+  },
+  "noActivitySeen": {
+    "message": "Geen activiteit gezien"
+  },
+  "byDomain": {
+    "message": "Per domein"
+  },
+  "noName": {
+    "message": "(naamloos)"
+  },
+  "justNow": {
+    "message": "zojuist"
+  },
+  "agoSeconds": {
+    "message": "$N$ s geleden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ min geleden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ u geleden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ d geleden",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "sessie"
+  },
+  "untilExpired": {
+    "message": "verlopen"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ u",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ d",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ mnd",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ j",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Verloopt op $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Sessiecookie: geen vervaldatum"
+  },
+  "deleteDomainTip": {
+    "message": "Alle cookies van $DOMAIN$ verwijderen",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Wordt met rust gelaten: klik om deze cookies weer te laten verouderen"
+  },
+  "keepOffTip": {
+    "message": "Met rust laten: cookies van $DOMAIN$ nooit verouderen of wissen",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "$DOMAIN$ niet langer met rust laten",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Bezig…"
+  },
+  "capped": {
+    "message": "$N$ ingekort",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ verwijderd",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Mislukt"
+  },
+  "nothingToDelete": {
+    "message": "Niets te verwijderen"
+  },
+  "clickToConfirm": {
+    "message": "Klik nogmaals om te bevestigen"
+  },
+  "deleteConfirm": {
+    "message": "$N$ verwijderen?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -9,34 +9,34 @@
 <body>
     <header>
         <h1>CookieCutter</h1>
-        <img src="icons/icon-128.png" alt="Cookie" class="cookie-img">
+        <img src="icons/icon-128.png" alt="Cookie" data-i18n-alt="imgAltCookie" class="cookie-img">
     </header>
 
     <div id="perm-banner" class="perm-banner" hidden>
-        <span>CookieCutter needs access to cookies on all sites to do anything.</span>
-        <button id="perm-grant" class="btn">Grant access</button>
+        <span data-i18n="permBanner">CookieCutter needs access to cookies on all sites to do anything.</span>
+        <button id="perm-grant" class="btn" data-i18n="permGrant">Grant access</button>
     </div>
 
     <section class="stats-row">
         <div class="stat" id="stat-active">
             <span class="stat-value" id="val-active">0</span>
-            <span class="stat-label">Active</span>
+            <span class="stat-label" data-i18n="statActive">Active</span>
         </div>
         <div class="stat" id="stat-added">
             <span class="stat-value" id="val-added">0</span>
-            <span class="stat-label">Added</span>
+            <span class="stat-label" data-i18n="statAdded">Added</span>
         </div>
         <div class="stat" id="stat-updated">
             <span class="stat-value" id="val-updated">0</span>
-            <span class="stat-label">Updated</span>
+            <span class="stat-label" data-i18n="statUpdated">Updated</span>
         </div>
         <div class="stat" id="stat-removed">
             <span class="stat-value" id="val-removed">0</span>
-            <span class="stat-label">Removed</span>
+            <span class="stat-label" data-i18n="statRemoved">Removed</span>
         </div>
         <div class="stat" id="stat-expired">
             <span class="stat-value" id="val-expired">0</span>
-            <span class="stat-label">Expired</span>
+            <span class="stat-label" data-i18n="statExpired">Expired</span>
         </div>
     </section>
 
@@ -45,62 +45,60 @@
     </section>
 
     <section class="legend">
-        <span class="legend-item added">Added</span>
-        <span class="legend-item updated">Updated</span>
-        <span class="legend-item removed">Removed</span>
+        <span class="legend-item added" data-i18n="statAdded">Added</span>
+        <span class="legend-item updated" data-i18n="statUpdated">Updated</span>
+        <span class="legend-item removed" data-i18n="statRemoved">Removed</span>
     </section>
 
     <details class="settings" id="settings" open>
-        <summary>Settings</summary>
+        <summary data-i18n="settings">Settings</summary>
 
         <div class="setting-row">
-            <label for="max-age" title="Cookies with an expiry date are cut down to expire this many days after being set.">Persistent cookie max age</label>
+            <label for="max-age" data-i18n="maxAgeLabel" data-i18n-title="maxAgeTip" title="Cookies with an expiry date are cut down to expire this many days after being set.">Persistent cookie max age</label>
             <input type="number" id="max-age" min="1" step="1" value="14">
-            <span class="unit">days</span>
+            <span class="unit" data-i18n="unitDays">days</span>
         </div>
         <div class="setting-row actions">
-            <button id="apply-max-age" class="btn"
-                    title="Shorten all cookies' max-age to 14 days, right now.">Apply Now</button>
-            <button id="delete-over-max-age" class="btn danger"
-                    title="Delete all cookies that are set to expire after more than 14 days, right now.">Delete Long-Lasting Cookies</button>
+            <button id="apply-max-age" class="btn" data-i18n="applyNow">Apply Now</button>
+            <button id="delete-over-max-age" class="btn danger" data-i18n="deleteLongLasting">Delete Long-Lasting Cookies</button>
             <span id="max-age-status" class="status" aria-live="polite"></span>
         </div>
 
         <div class="setting-row">
-            <label class="switch" title="Delete session cookies this long after the site last set them">
+            <label class="switch" data-i18n-title="sessionMaxAgeTip" title="Delete session cookies this long after the site last set them">
                 <input type="checkbox" id="session-max-age-enabled" checked>
                 <span class="slider"></span>
             </label>
-            <label for="session-max-age">Session cookie max age</label>
+            <label for="session-max-age" data-i18n="sessionMaxAgeLabel">Session cookie max age</label>
             <input type="number" id="session-max-age" min="1" step="1" value="24">
-            <span class="unit">hours</span>
+            <span class="unit" data-i18n="unitHours">hours</span>
         </div>
 
         <div class="setting-row">
-            <label class="switch" title="Delete all session cookies when the screen locks, the machine wakes from sleep, or the browser starts">
+            <label class="switch" data-i18n-title="clearOnSleepTip" title="Delete all session cookies when the screen locks, the machine wakes from sleep, or the browser starts">
                 <input type="checkbox" id="clear-on-sleep">
                 <span class="slider"></span>
             </label>
-            <label for="clear-on-sleep">Clear session cookies on sleep, lock or browser start</label>
+            <label for="clear-on-sleep" data-i18n="clearOnSleepLabel">Clear session cookies on sleep, lock or browser start</label>
         </div>
 
         <div class="setting-row">
-            <label for="exempt-input" title="Cookies on these domains are never aged or cleared automatically">Leave alone</label>
-            <input type="text" id="exempt-input" placeholder="example.com" spellcheck="false" autocomplete="off">
-            <button id="exempt-add" class="btn">Add</button>
+            <label for="exempt-input" data-i18n="leaveAloneLabel" data-i18n-title="leaveAloneTip" title="Cookies on these domains are never aged or cleared automatically">Leave alone</label>
+            <input type="text" id="exempt-input" placeholder="example.com" data-i18n-placeholder="leaveAlonePlaceholder" spellcheck="false" autocomplete="off">
+            <button id="exempt-add" class="btn" data-i18n="add">Add</button>
         </div>
         <ul id="exempt-list" class="exempt-list"></ul>
-        <p class="hint">You can also mark a domain to leave alone with its <span class="hint-infinity">∞</span> button in the <button type="button" class="link" id="goto-by-domain">By Domain list</button> below.</p>
+        <p class="hint" id="hint">You can also mark a domain to leave alone with its <span class="hint-infinity">∞</span> button in the <button type="button" class="link" id="goto-by-domain">By Domain list</button> below.</p>
     </details>
 
     <div class="list-controls">
-        <button id="expand-all">Expand all</button>
-        <button id="collapse-all">Collapse all</button>
+        <button id="expand-all" data-i18n="expandAll">Expand all</button>
+        <button id="collapse-all" data-i18n="collapseAll">Collapse all</button>
     </div>
 
     <section id="cookie-list"></section>
 
-    <footer class="author">
+    <footer class="author" id="footer">
         by <a href="https://vilimpoc.org" target="_blank">Max Vilimpoc</a> and <a href="https://claude.ai" target="_blank">Claude Code</a>
     </footer>
 

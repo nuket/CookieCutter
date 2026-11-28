@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Cookie をより早く手放し、トラッキングの足跡を減らします。"
+  },
+  "actionTitle": {
+    "message": "クリックで CookieCutter を開く / 閉じる"
+  },
+  "imgAltCookie": {
+    "message": "クッキー"
+  },
+  "permBanner": {
+    "message": "CookieCutter が動作するには、すべてのサイトの Cookie へのアクセスが必要です。"
+  },
+  "permGrant": {
+    "message": "アクセスを許可"
+  },
+  "statActive": {
+    "message": "有効"
+  },
+  "statAdded": {
+    "message": "追加"
+  },
+  "statUpdated": {
+    "message": "更新"
+  },
+  "statRemoved": {
+    "message": "削除"
+  },
+  "statExpired": {
+    "message": "期限切れ"
+  },
+  "chartCaption": {
+    "message": "イベント / 秒"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "maxAgeLabel": {
+    "message": "永続 Cookie の最長有効期間"
+  },
+  "maxAgeTip": {
+    "message": "有効期限付きの Cookie は、設定からこの日数後に期限切れになるよう短縮されます。"
+  },
+  "unitDays": {
+    "message": "日"
+  },
+  "unitHours": {
+    "message": "時間"
+  },
+  "applyNow": {
+    "message": "今すぐ適用"
+  },
+  "applyTip": {
+    "message": "すべての Cookie の最長有効期間を今すぐ $DAYS$ に短縮します。",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "長期 Cookie を削除"
+  },
+  "deleteTip": {
+    "message": "有効期限が $DAYS$ より先のすべての Cookie を今すぐ削除します。",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 日"
+  },
+  "dayOther": {
+    "message": "$N$ 日",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "セッション Cookie の最長有効期間"
+  },
+  "sessionMaxAgeTip": {
+    "message": "サイトが最後に設定してからこの時間が経過したセッション Cookie を削除します"
+  },
+  "clearOnSleepLabel": {
+    "message": "スリープ・ロック・ブラウザー起動時にセッション Cookie を消去"
+  },
+  "clearOnSleepTip": {
+    "message": "画面のロック時、スリープからの復帰時、ブラウザーの起動時に、すべてのセッション Cookie を削除します"
+  },
+  "leaveAloneLabel": {
+    "message": "そのままにする"
+  },
+  "leaveAloneTip": {
+    "message": "これらのドメインの Cookie は自動的に短縮・消去されません"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "example.jp"
+  },
+  "add": {
+    "message": "追加"
+  },
+  "hint": {
+    "message": "下の{link}にある {inf} ボタンでも、ドメインをそのままにする指定ができます。"
+  },
+  "hintLink": {
+    "message": "「ドメイン別」リスト"
+  },
+  "expandAll": {
+    "message": "すべて展開"
+  },
+  "collapseAll": {
+    "message": "すべて折りたたむ"
+  },
+  "footer": {
+    "message": "作成: {author} と {tool}"
+  },
+  "groupWeek": {
+    "message": "1 週間以内に期限切れ"
+  },
+  "groupMonth": {
+    "message": "1 週間〜1 か月で期限切れ"
+  },
+  "group2mo": {
+    "message": "1〜2 か月で期限切れ"
+  },
+  "group3mo": {
+    "message": "2〜3 か月で期限切れ"
+  },
+  "groupRest": {
+    "message": "3 か月より先に期限切れ"
+  },
+  "groupSession": {
+    "message": "セッション – ブラウザー終了時に期限切れ"
+  },
+  "recentlyModified": {
+    "message": "最近変更"
+  },
+  "noActivitySeen": {
+    "message": "活動なし"
+  },
+  "byDomain": {
+    "message": "ドメイン別"
+  },
+  "noName": {
+    "message": "(名前なし)"
+  },
+  "justNow": {
+    "message": "たった今"
+  },
+  "agoSeconds": {
+    "message": "$N$ 秒前",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ 分前",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ 時間前",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ 日前",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "セッション"
+  },
+  "untilExpired": {
+    "message": "期限切れ"
+  },
+  "untilUnderMinute": {
+    "message": "1 分未満"
+  },
+  "untilMinutes": {
+    "message": "$N$ 分",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ 時間",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ 日",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ か月",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ 年",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "期限: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "セッション Cookie: 有効期限なし"
+  },
+  "deleteDomainTip": {
+    "message": "$DOMAIN$ のすべての Cookie を削除",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "そのまま: クリックするとこの Cookie を再び短縮対象にします"
+  },
+  "keepOffTip": {
+    "message": "そのままにする: $DOMAIN$ の Cookie を短縮・消去しない",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "$DOMAIN$ の保護を解除",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "処理中…"
+  },
+  "capped": {
+    "message": "$N$ 件を短縮",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ 件を削除",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "失敗"
+  },
+  "nothingToDelete": {
+    "message": "削除対象なし"
+  },
+  "clickToConfirm": {
+    "message": "もう一度クリックして確定"
+  },
+  "deleteConfirm": {
+    "message": "$N$ 件を削除しますか?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

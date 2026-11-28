@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Supprimez les cookies plus vite et réduisez votre empreinte de pistage."
+  },
+  "actionTitle": {
+    "message": "Cliquez pour ouvrir / fermer CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Cookie"
+  },
+  "permBanner": {
+    "message": "CookieCutter a besoin d'accéder aux cookies de tous les sites pour fonctionner."
+  },
+  "permGrant": {
+    "message": "Autoriser l'accès"
+  },
+  "statActive": {
+    "message": "Actifs"
+  },
+  "statAdded": {
+    "message": "Ajoutés"
+  },
+  "statUpdated": {
+    "message": "Mis à jour"
+  },
+  "statRemoved": {
+    "message": "Supprimés"
+  },
+  "statExpired": {
+    "message": "Expirés"
+  },
+  "chartCaption": {
+    "message": "événements / s"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "maxAgeLabel": {
+    "message": "Âge max. des cookies persistants"
+  },
+  "maxAgeTip": {
+    "message": "Les cookies dotés d'une date d'expiration sont raccourcis pour expirer ce nombre de jours après leur création."
+  },
+  "unitDays": {
+    "message": "jours"
+  },
+  "unitHours": {
+    "message": "heures"
+  },
+  "applyNow": {
+    "message": "Appliquer maintenant"
+  },
+  "applyTip": {
+    "message": "Raccourcir immédiatement l'âge maximal de tous les cookies à $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Supprimer les cookies de longue durée"
+  },
+  "deleteTip": {
+    "message": "Supprimer immédiatement tous les cookies qui expirent dans plus de $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 jour"
+  },
+  "dayOther": {
+    "message": "$N$ jours",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Âge max. des cookies de session"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Supprimer les cookies de session ce délai après leur dernière définition par le site"
+  },
+  "clearOnSleepLabel": {
+    "message": "Effacer les cookies de session à la mise en veille, au verrouillage ou au démarrage du navigateur"
+  },
+  "clearOnSleepTip": {
+    "message": "Supprimer tous les cookies de session quand l'écran se verrouille, que la machine sort de veille ou que le navigateur démarre"
+  },
+  "leaveAloneLabel": {
+    "message": "Ne pas toucher"
+  },
+  "leaveAloneTip": {
+    "message": "Les cookies de ces domaines ne sont jamais vieillis ni effacés automatiquement"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "exemple.fr"
+  },
+  "add": {
+    "message": "Ajouter"
+  },
+  "hint": {
+    "message": "Vous pouvez aussi marquer un domaine à ne pas toucher avec son bouton {inf} dans la {link} ci-dessous."
+  },
+  "hintLink": {
+    "message": "liste Par domaine"
+  },
+  "expandAll": {
+    "message": "Tout développer"
+  },
+  "collapseAll": {
+    "message": "Tout réduire"
+  },
+  "footer": {
+    "message": "par {author} et {tool}"
+  },
+  "groupWeek": {
+    "message": "Expire dans moins d'1 semaine"
+  },
+  "groupMonth": {
+    "message": "Expire dans 1 semaine – 1 mois"
+  },
+  "group2mo": {
+    "message": "Expire dans 1 – 2 mois"
+  },
+  "group3mo": {
+    "message": "Expire dans 2 – 3 mois"
+  },
+  "groupRest": {
+    "message": "Expire dans plus de 3 mois"
+  },
+  "groupSession": {
+    "message": "Session – expire à la fermeture du navigateur"
+  },
+  "recentlyModified": {
+    "message": "Modifiés récemment"
+  },
+  "noActivitySeen": {
+    "message": "Aucune activité observée"
+  },
+  "byDomain": {
+    "message": "Par domaine"
+  },
+  "noName": {
+    "message": "(sans nom)"
+  },
+  "justNow": {
+    "message": "à l'instant"
+  },
+  "agoSeconds": {
+    "message": "il y a $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "il y a $N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "il y a $N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "il y a $N$ j",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "session"
+  },
+  "untilExpired": {
+    "message": "expiré"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ h",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ j",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ mois",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ a",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Expire le $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Cookie de session : pas d'expiration"
+  },
+  "deleteDomainTip": {
+    "message": "Supprimer tous les cookies de $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Non touché : cliquez pour faire vieillir ces cookies à nouveau"
+  },
+  "keepOffTip": {
+    "message": "Ne pas toucher : ne jamais vieillir ni effacer les cookies de $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Ne plus protéger $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "En cours…"
+  },
+  "capped": {
+    "message": "$N$ raccourcis",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ supprimés",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Échec"
+  },
+  "nothingToDelete": {
+    "message": "Rien à supprimer"
+  },
+  "clickToConfirm": {
+    "message": "Cliquez à nouveau pour confirmer"
+  },
+  "deleteConfirm": {
+    "message": "Supprimer $N$ ?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

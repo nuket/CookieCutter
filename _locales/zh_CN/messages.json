@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "更快清理 Cookie，减少你的跟踪足迹。"
+  },
+  "actionTitle": {
+    "message": "点击打开 / 关闭 CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "饼干"
+  },
+  "permBanner": {
+    "message": "CookieCutter 需要访问所有网站的 Cookie 才能工作。"
+  },
+  "permGrant": {
+    "message": "授予访问权限"
+  },
+  "statActive": {
+    "message": "活跃"
+  },
+  "statAdded": {
+    "message": "新增"
+  },
+  "statUpdated": {
+    "message": "更新"
+  },
+  "statRemoved": {
+    "message": "删除"
+  },
+  "statExpired": {
+    "message": "过期"
+  },
+  "chartCaption": {
+    "message": "事件 / 秒"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "maxAgeLabel": {
+    "message": "持久 Cookie 最长有效期"
+  },
+  "maxAgeTip": {
+    "message": "带有过期时间的 Cookie 会被缩短为设置后这么多天过期。"
+  },
+  "unitDays": {
+    "message": "天"
+  },
+  "unitHours": {
+    "message": "小时"
+  },
+  "applyNow": {
+    "message": "立即应用"
+  },
+  "applyTip": {
+    "message": "立即把所有 Cookie 的最长有效期缩短为 $DAYS$。",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "删除长效 Cookie"
+  },
+  "deleteTip": {
+    "message": "立即删除所有过期时间超过 $DAYS$ 的 Cookie。",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 天"
+  },
+  "dayOther": {
+    "message": "$N$ 天",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "会话 Cookie 最长有效期"
+  },
+  "sessionMaxAgeTip": {
+    "message": "网站最后一次设置会话 Cookie 后经过这么长时间就将其删除"
+  },
+  "clearOnSleepLabel": {
+    "message": "睡眠、锁屏或浏览器启动时清除会话 Cookie"
+  },
+  "clearOnSleepTip": {
+    "message": "屏幕锁定、电脑从睡眠唤醒或浏览器启动时删除所有会话 Cookie"
+  },
+  "leaveAloneLabel": {
+    "message": "不处理"
+  },
+  "leaveAloneTip": {
+    "message": "这些域名的 Cookie 永远不会被自动缩短或清除"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "example.cn"
+  },
+  "add": {
+    "message": "添加"
+  },
+  "hint": {
+    "message": "你也可以在下方的{link}中用 {inf} 按钮把域名标记为不处理。"
+  },
+  "hintLink": {
+    "message": "“按域名”列表"
+  },
+  "expandAll": {
+    "message": "全部展开"
+  },
+  "collapseAll": {
+    "message": "全部折叠"
+  },
+  "footer": {
+    "message": "作者：{author} 与 {tool}"
+  },
+  "groupWeek": {
+    "message": "1 周内过期"
+  },
+  "groupMonth": {
+    "message": "1 周 – 1 个月内过期"
+  },
+  "group2mo": {
+    "message": "1 – 2 个月内过期"
+  },
+  "group3mo": {
+    "message": "2 – 3 个月内过期"
+  },
+  "groupRest": {
+    "message": "3 个月以后过期"
+  },
+  "groupSession": {
+    "message": "会话 – 关闭浏览器时过期"
+  },
+  "recentlyModified": {
+    "message": "最近修改"
+  },
+  "noActivitySeen": {
+    "message": "无活动"
+  },
+  "byDomain": {
+    "message": "按域名"
+  },
+  "noName": {
+    "message": "(无名称)"
+  },
+  "justNow": {
+    "message": "刚刚"
+  },
+  "agoSeconds": {
+    "message": "$N$ 秒前",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ 分钟前",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ 小时前",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ 天前",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "会话"
+  },
+  "untilExpired": {
+    "message": "已过期"
+  },
+  "untilUnderMinute": {
+    "message": "<1 分钟"
+  },
+  "untilMinutes": {
+    "message": "$N$ 分钟",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ 小时",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ 天",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ 个月",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ 年",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "过期时间：$DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "会话 Cookie：无过期时间"
+  },
+  "deleteDomainTip": {
+    "message": "删除 $DOMAIN$ 的所有 Cookie",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "不处理中：点击可重新缩短这些 Cookie"
+  },
+  "keepOffTip": {
+    "message": "不处理：永不缩短或清除 $DOMAIN$ 的 Cookie",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "停止保护 $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "处理中…"
+  },
+  "capped": {
+    "message": "已缩短 $N$ 个",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "已删除 $N$ 个",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "失败"
+  },
+  "nothingToDelete": {
+    "message": "没有可删除的"
+  },
+  "clickToConfirm": {
+    "message": "再次点击以确认"
+  },
+  "deleteConfirm": {
+    "message": "删除 $N$ 个？",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Pozbywaj się ciasteczek szybciej i zmniejsz swój ślad śledzenia."
+  },
+  "actionTitle": {
+    "message": "Kliknij, aby otworzyć / zamknąć CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Ciasteczko"
+  },
+  "permBanner": {
+    "message": "CookieCutter potrzebuje dostępu do ciasteczek wszystkich witryn, aby cokolwiek zrobić."
+  },
+  "permGrant": {
+    "message": "Przyznaj dostęp"
+  },
+  "statActive": {
+    "message": "Aktywne"
+  },
+  "statAdded": {
+    "message": "Dodane"
+  },
+  "statUpdated": {
+    "message": "Zaktualizowane"
+  },
+  "statRemoved": {
+    "message": "Usunięte"
+  },
+  "statExpired": {
+    "message": "Wygasłe"
+  },
+  "chartCaption": {
+    "message": "zdarzenia / s"
+  },
+  "settings": {
+    "message": "Ustawienia"
+  },
+  "maxAgeLabel": {
+    "message": "Maks. wiek trwałych ciasteczek"
+  },
+  "maxAgeTip": {
+    "message": "Ciasteczka z datą wygaśnięcia są skracane tak, by wygasły po tylu dniach od ustawienia."
+  },
+  "unitDays": {
+    "message": "dni"
+  },
+  "unitHours": {
+    "message": "godz."
+  },
+  "applyNow": {
+    "message": "Zastosuj teraz"
+  },
+  "applyTip": {
+    "message": "Skróć teraz maksymalny wiek wszystkich ciasteczek do $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Usuń długotrwałe ciasteczka"
+  },
+  "deleteTip": {
+    "message": "Usuń teraz wszystkie ciasteczka, które wygasają za więcej niż $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 dzień"
+  },
+  "dayOther": {
+    "message": "$N$ dni",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Maks. wiek ciasteczek sesyjnych"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Usuwaj ciasteczka sesyjne po upływie tego czasu od ostatniego ustawienia przez witrynę"
+  },
+  "clearOnSleepLabel": {
+    "message": "Czyść ciasteczka sesyjne przy uśpieniu, blokadzie lub starcie przeglądarki"
+  },
+  "clearOnSleepTip": {
+    "message": "Usuwaj wszystkie ciasteczka sesyjne, gdy ekran się blokuje, komputer budzi się z uśpienia lub przeglądarka startuje"
+  },
+  "leaveAloneLabel": {
+    "message": "Nie ruszaj"
+  },
+  "leaveAloneTip": {
+    "message": "Ciasteczka tych domen nigdy nie są automatycznie postarzane ani czyszczone"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "przyklad.pl"
+  },
+  "add": {
+    "message": "Dodaj"
+  },
+  "hint": {
+    "message": "Domenę możesz też oznaczyć jako nieruszaną przyciskiem {inf} na {link} poniżej."
+  },
+  "hintLink": {
+    "message": "liście Według domeny"
+  },
+  "expandAll": {
+    "message": "Rozwiń wszystko"
+  },
+  "collapseAll": {
+    "message": "Zwiń wszystko"
+  },
+  "footer": {
+    "message": "autorzy: {author} i {tool}"
+  },
+  "groupWeek": {
+    "message": "Wygasa za mniej niż 1 tydzień"
+  },
+  "groupMonth": {
+    "message": "Wygasa za 1 tydzień – 1 miesiąc"
+  },
+  "group2mo": {
+    "message": "Wygasa za 1 – 2 miesiące"
+  },
+  "group3mo": {
+    "message": "Wygasa za 2 – 3 miesiące"
+  },
+  "groupRest": {
+    "message": "Wygasa za ponad 3 miesiące"
+  },
+  "groupSession": {
+    "message": "Sesja – wygasa po zamknięciu przeglądarki"
+  },
+  "recentlyModified": {
+    "message": "Ostatnio zmienione"
+  },
+  "noActivitySeen": {
+    "message": "Brak aktywności"
+  },
+  "byDomain": {
+    "message": "Według domeny"
+  },
+  "noName": {
+    "message": "(bez nazwy)"
+  },
+  "justNow": {
+    "message": "przed chwilą"
+  },
+  "agoSeconds": {
+    "message": "$N$ s temu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ min temu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ godz. temu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ dn. temu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "sesja"
+  },
+  "untilExpired": {
+    "message": "wygasło"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ godz.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ dn.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ mies.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ l.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Wygasa: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Ciasteczko sesyjne: bez daty wygaśnięcia"
+  },
+  "deleteDomainTip": {
+    "message": "Usuń wszystkie ciasteczka domeny $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Nieruszane: kliknij, aby znów postarzać te ciasteczka"
+  },
+  "keepOffTip": {
+    "message": "Nie ruszaj: nigdy nie postarzaj ani nie czyść ciasteczek domeny $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Przestań chronić $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Pracuję…"
+  },
+  "capped": {
+    "message": "Skrócono: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Usunięto: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Niepowodzenie"
+  },
+  "nothingToDelete": {
+    "message": "Nie ma czego usuwać"
+  },
+  "clickToConfirm": {
+    "message": "Kliknij ponownie, aby potwierdzić"
+  },
+  "deleteConfirm": {
+    "message": "Usunąć $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

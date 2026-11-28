@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Избавляйтесь от cookie быстрее и уменьшайте свой след для трекеров."
+  },
+  "actionTitle": {
+    "message": "Нажмите, чтобы открыть / закрыть CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Печенье"
+  },
+  "permBanner": {
+    "message": "CookieCutter нужен доступ к cookie всех сайтов, иначе он ничего не сможет сделать."
+  },
+  "permGrant": {
+    "message": "Разрешить доступ"
+  },
+  "statActive": {
+    "message": "Активные"
+  },
+  "statAdded": {
+    "message": "Добавлено"
+  },
+  "statUpdated": {
+    "message": "Обновлено"
+  },
+  "statRemoved": {
+    "message": "Удалено"
+  },
+  "statExpired": {
+    "message": "Истекло"
+  },
+  "chartCaption": {
+    "message": "событий / с"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "maxAgeLabel": {
+    "message": "Макс. возраст постоянных cookie"
+  },
+  "maxAgeTip": {
+    "message": "Cookie с датой истечения укорачиваются так, чтобы истечь через столько дней после установки."
+  },
+  "unitDays": {
+    "message": "дн."
+  },
+  "unitHours": {
+    "message": "ч"
+  },
+  "applyNow": {
+    "message": "Применить сейчас"
+  },
+  "applyTip": {
+    "message": "Сразу укоротить максимальный возраст всех cookie до $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Удалить долгоживущие cookie"
+  },
+  "deleteTip": {
+    "message": "Сразу удалить все cookie, которые истекают более чем через $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 день"
+  },
+  "dayOther": {
+    "message": "$N$ дн.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Макс. возраст сессионных cookie"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Удалять сессионные cookie через это время после последней установки сайтом"
+  },
+  "clearOnSleepLabel": {
+    "message": "Очищать сессионные cookie при сне, блокировке или запуске браузера"
+  },
+  "clearOnSleepTip": {
+    "message": "Удалять все сессионные cookie при блокировке экрана, выходе компьютера из сна или запуске браузера"
+  },
+  "leaveAloneLabel": {
+    "message": "Не трогать"
+  },
+  "leaveAloneTip": {
+    "message": "Cookie этих доменов никогда не старятся и не очищаются автоматически"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "example.ru"
+  },
+  "add": {
+    "message": "Добавить"
+  },
+  "hint": {
+    "message": "Домен также можно пометить как нетронутый кнопкой {inf} в {link} ниже."
+  },
+  "hintLink": {
+    "message": "списке «По домену»"
+  },
+  "expandAll": {
+    "message": "Развернуть всё"
+  },
+  "collapseAll": {
+    "message": "Свернуть всё"
+  },
+  "footer": {
+    "message": "авторы: {author} и {tool}"
+  },
+  "groupWeek": {
+    "message": "Истекает менее чем через 1 неделю"
+  },
+  "groupMonth": {
+    "message": "Истекает через 1 неделю – 1 месяц"
+  },
+  "group2mo": {
+    "message": "Истекает через 1 – 2 месяца"
+  },
+  "group3mo": {
+    "message": "Истекает через 2 – 3 месяца"
+  },
+  "groupRest": {
+    "message": "Истекает более чем через 3 месяца"
+  },
+  "groupSession": {
+    "message": "Сессия – истекает при закрытии браузера"
+  },
+  "recentlyModified": {
+    "message": "Недавно изменённые"
+  },
+  "noActivitySeen": {
+    "message": "Активности не было"
+  },
+  "byDomain": {
+    "message": "По домену"
+  },
+  "noName": {
+    "message": "(без имени)"
+  },
+  "justNow": {
+    "message": "только что"
+  },
+  "agoSeconds": {
+    "message": "$N$ с назад",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ мин назад",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ ч назад",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ дн. назад",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "сессия"
+  },
+  "untilExpired": {
+    "message": "истекло"
+  },
+  "untilUnderMinute": {
+    "message": "<1 мин"
+  },
+  "untilMinutes": {
+    "message": "$N$ мин",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ ч",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ дн.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ мес.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ г.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Истекает: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Сессионный cookie: без срока"
+  },
+  "deleteDomainTip": {
+    "message": "Удалить все cookie домена $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Не трогается: нажмите, чтобы снова старить эти cookie"
+  },
+  "keepOffTip": {
+    "message": "Не трогать: никогда не старить и не очищать cookie домена $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Перестать защищать $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Выполняется…"
+  },
+  "capped": {
+    "message": "Укорочено: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Удалено: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Ошибка"
+  },
+  "nothingToDelete": {
+    "message": "Нечего удалять"
+  },
+  "clickToConfirm": {
+    "message": "Нажмите ещё раз для подтверждения"
+  },
+  "deleteConfirm": {
+    "message": "Удалить $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

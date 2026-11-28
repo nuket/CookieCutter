@@ -15,6 +15,7 @@ files=(
     manifest.json
     service-worker.js
     cookie-utils.js
+    i18n.js
     side-panel.html
     side-panel.js
     side-panel.css
@@ -22,16 +23,17 @@ files=(
     icons/icon-32.png
     icons/icon-48.png
     icons/icon-128.png
+    _locales
 )
 
 for f in "${files[@]}"; do
-    [[ -f "$f" ]] || { echo "missing: $f" >&2; exit 1; }
+    [[ -e "$f" ]] || { echo "missing: $f" >&2; exit 1; }
 done
 
 mkdir -p dist
 rm -f "$out"
 # -X drops extra file attributes, -9 is best compression.
-zip -X -9 "$out" "${files[@]}"
+zip -X -9 -r "$out" "${files[@]}"
 
 echo
 echo "Wrote $out"

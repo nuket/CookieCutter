@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "쿠키를 더 빨리 없애고 추적 흔적을 줄이세요."
+  },
+  "actionTitle": {
+    "message": "클릭하여 CookieCutter 열기 / 닫기"
+  },
+  "imgAltCookie": {
+    "message": "쿠키"
+  },
+  "permBanner": {
+    "message": "CookieCutter가 작동하려면 모든 사이트의 쿠키에 접근할 수 있어야 합니다."
+  },
+  "permGrant": {
+    "message": "접근 허용"
+  },
+  "statActive": {
+    "message": "활성"
+  },
+  "statAdded": {
+    "message": "추가됨"
+  },
+  "statUpdated": {
+    "message": "업데이트됨"
+  },
+  "statRemoved": {
+    "message": "삭제됨"
+  },
+  "statExpired": {
+    "message": "만료됨"
+  },
+  "chartCaption": {
+    "message": "이벤트 / 초"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "maxAgeLabel": {
+    "message": "영구 쿠키 최대 수명"
+  },
+  "maxAgeTip": {
+    "message": "만료일이 있는 쿠키는 설정 후 이 일수가 지나면 만료되도록 단축됩니다."
+  },
+  "unitDays": {
+    "message": "일"
+  },
+  "unitHours": {
+    "message": "시간"
+  },
+  "applyNow": {
+    "message": "지금 적용"
+  },
+  "applyTip": {
+    "message": "모든 쿠키의 최대 수명을 지금 바로 $DAYS$(으)로 단축합니다.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "장기 쿠키 삭제"
+  },
+  "deleteTip": {
+    "message": "만료가 $DAYS$보다 더 남은 모든 쿠키를 지금 바로 삭제합니다.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1일"
+  },
+  "dayOther": {
+    "message": "$N$일",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "세션 쿠키 최대 수명"
+  },
+  "sessionMaxAgeTip": {
+    "message": "사이트가 마지막으로 설정한 뒤 이 시간이 지난 세션 쿠키를 삭제합니다"
+  },
+  "clearOnSleepLabel": {
+    "message": "절전, 잠금 또는 브라우저 시작 시 세션 쿠키 지우기"
+  },
+  "clearOnSleepTip": {
+    "message": "화면이 잠기거나, 컴퓨터가 절전에서 깨어나거나, 브라우저가 시작될 때 모든 세션 쿠키를 삭제합니다"
+  },
+  "leaveAloneLabel": {
+    "message": "그대로 두기"
+  },
+  "leaveAloneTip": {
+    "message": "이 도메인의 쿠키는 자동으로 단축되거나 지워지지 않습니다"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "example.kr"
+  },
+  "add": {
+    "message": "추가"
+  },
+  "hint": {
+    "message": "아래 {link}에서 {inf} 버튼으로도 도메인을 그대로 두도록 표시할 수 있습니다."
+  },
+  "hintLink": {
+    "message": "'도메인별' 목록"
+  },
+  "expandAll": {
+    "message": "모두 펼치기"
+  },
+  "collapseAll": {
+    "message": "모두 접기"
+  },
+  "footer": {
+    "message": "제작: {author} 및 {tool}"
+  },
+  "groupWeek": {
+    "message": "1주 이내 만료"
+  },
+  "groupMonth": {
+    "message": "1주 – 1개월 내 만료"
+  },
+  "group2mo": {
+    "message": "1 – 2개월 내 만료"
+  },
+  "group3mo": {
+    "message": "2 – 3개월 내 만료"
+  },
+  "groupRest": {
+    "message": "3개월 이후 만료"
+  },
+  "groupSession": {
+    "message": "세션 – 브라우저 종료 시 만료"
+  },
+  "recentlyModified": {
+    "message": "최근 변경됨"
+  },
+  "noActivitySeen": {
+    "message": "활동 없음"
+  },
+  "byDomain": {
+    "message": "도메인별"
+  },
+  "noName": {
+    "message": "(이름 없음)"
+  },
+  "justNow": {
+    "message": "방금"
+  },
+  "agoSeconds": {
+    "message": "$N$초 전",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$분 전",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$시간 전",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$일 전",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "세션"
+  },
+  "untilExpired": {
+    "message": "만료됨"
+  },
+  "untilUnderMinute": {
+    "message": "<1분"
+  },
+  "untilMinutes": {
+    "message": "$N$분",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$시간",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$일",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$개월",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$년",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "만료: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "세션 쿠키: 만료 없음"
+  },
+  "deleteDomainTip": {
+    "message": "$DOMAIN$의 모든 쿠키 삭제",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "그대로 두는 중: 클릭하면 이 쿠키를 다시 단축합니다"
+  },
+  "keepOffTip": {
+    "message": "그대로 두기: $DOMAIN$의 쿠키를 단축하거나 지우지 않음",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "$DOMAIN$ 보호 해제",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "처리 중…"
+  },
+  "capped": {
+    "message": "$N$개 단축됨",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$개 삭제됨",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "실패"
+  },
+  "nothingToDelete": {
+    "message": "삭제할 항목 없음"
+  },
+  "clickToConfirm": {
+    "message": "다시 클릭하여 확인"
+  },
+  "deleteConfirm": {
+    "message": "$N$개를 삭제할까요?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}
