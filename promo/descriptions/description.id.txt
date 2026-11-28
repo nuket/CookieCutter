@@ -1,0 +1,7 @@
+Ekstensi ini memungkinkan Anda menetapkan usia maksimum yang lebih pendek untuk setiap cookie di browser.
+
+Banyak situs web menetapkan tanggal kedaluwarsa cookie jauh di masa depan, hingga 400 hari di Chrome / Edge dan mungkin lebih lama di Firefox. Artinya, cookie yang sama bisa melacak Anda hingga 400 hari, misalnya.
+
+Dengan ekstensi ini, Anda dapat menetapkan secara eksplisit usia maksimum default 14 hari atau berapa pun yang Anda inginkan, dan cookie akan dibuang pada tanggal yang lebih awal itu.
+
+Selain itu, karena banyak pengguna tidak lagi menutup tab browser secara rutin, cookie sesi juga bisa berumur hampir tanpa batas untuk melacak aktivitas pengguna. Ekstensi ini memungkinkan Anda menetapkan usia maksimum cookie sesi; secara default, cookie dibuang 24 jam setelah terakhir kali situs web memperbaruinya.

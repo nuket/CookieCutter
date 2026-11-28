@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Loại bỏ cookie nhanh hơn và giảm dấu vết theo dõi của bạn."
+  },
+  "actionTitle": {
+    "message": "Nhấp để mở / đóng CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Bánh quy"
+  },
+  "permBanner": {
+    "message": "CookieCutter cần quyền truy cập cookie trên mọi trang web để hoạt động."
+  },
+  "permGrant": {
+    "message": "Cấp quyền"
+  },
+  "statActive": {
+    "message": "Đang hoạt động"
+  },
+  "statAdded": {
+    "message": "Đã thêm"
+  },
+  "statUpdated": {
+    "message": "Đã cập nhật"
+  },
+  "statRemoved": {
+    "message": "Đã xóa"
+  },
+  "statExpired": {
+    "message": "Đã hết hạn"
+  },
+  "chartCaption": {
+    "message": "sự kiện / giây"
+  },
+  "settings": {
+    "message": "Cài đặt"
+  },
+  "maxAgeLabel": {
+    "message": "Tuổi tối đa của cookie lâu dài"
+  },
+  "maxAgeTip": {
+    "message": "Cookie có ngày hết hạn sẽ được rút ngắn để hết hạn sau số ngày này kể từ khi được đặt."
+  },
+  "unitDays": {
+    "message": "ngày"
+  },
+  "unitHours": {
+    "message": "giờ"
+  },
+  "applyNow": {
+    "message": "Áp dụng ngay"
+  },
+  "applyTip": {
+    "message": "Rút ngắn tuổi tối đa của mọi cookie xuống $DAYS$ ngay bây giờ.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Xóa cookie tồn tại lâu"
+  },
+  "deleteTip": {
+    "message": "Xóa ngay mọi cookie sẽ hết hạn sau hơn $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 ngày"
+  },
+  "dayOther": {
+    "message": "$N$ ngày",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Tuổi tối đa của cookie phiên"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Xóa cookie phiên sau khoảng thời gian này kể từ lần cuối trang web đặt chúng"
+  },
+  "clearOnSleepLabel": {
+    "message": "Xóa cookie phiên khi ngủ, khóa màn hình hoặc khởi động trình duyệt"
+  },
+  "clearOnSleepTip": {
+    "message": "Xóa mọi cookie phiên khi màn hình khóa, máy thức dậy từ chế độ ngủ hoặc trình duyệt khởi động"
+  },
+  "leaveAloneLabel": {
+    "message": "Để yên"
+  },
+  "leaveAloneTip": {
+    "message": "Cookie của các tên miền này không bao giờ bị rút ngắn hay xóa tự động"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "vidu.vn"
+  },
+  "add": {
+    "message": "Thêm"
+  },
+  "hint": {
+    "message": "Bạn cũng có thể đánh dấu để yên một tên miền bằng nút {inf} của nó trong {link} bên dưới."
+  },
+  "hintLink": {
+    "message": "danh sách Theo tên miền"
+  },
+  "expandAll": {
+    "message": "Mở rộng tất cả"
+  },
+  "collapseAll": {
+    "message": "Thu gọn tất cả"
+  },
+  "footer": {
+    "message": "bởi {author} và {tool}"
+  },
+  "groupWeek": {
+    "message": "Hết hạn trong vòng chưa đầy 1 tuần"
+  },
+  "groupMonth": {
+    "message": "Hết hạn trong 1 tuần – 1 tháng"
+  },
+  "group2mo": {
+    "message": "Hết hạn trong 1 – 2 tháng"
+  },
+  "group3mo": {
+    "message": "Hết hạn trong 2 – 3 tháng"
+  },
+  "groupRest": {
+    "message": "Hết hạn sau hơn 3 tháng"
+  },
+  "groupSession": {
+    "message": "Phiên – hết hạn khi đóng trình duyệt"
+  },
+  "recentlyModified": {
+    "message": "Mới sửa đổi"
+  },
+  "noActivitySeen": {
+    "message": "Không thấy hoạt động"
+  },
+  "byDomain": {
+    "message": "Theo tên miền"
+  },
+  "noName": {
+    "message": "(không tên)"
+  },
+  "justNow": {
+    "message": "vừa xong"
+  },
+  "agoSeconds": {
+    "message": "$N$ giây trước",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ phút trước",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ giờ trước",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ ngày trước",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "phiên"
+  },
+  "untilExpired": {
+    "message": "đã hết hạn"
+  },
+  "untilUnderMinute": {
+    "message": "<1 phút"
+  },
+  "untilMinutes": {
+    "message": "$N$ phút",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ giờ",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ ngày",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ tháng",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ năm",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Hết hạn $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Cookie phiên: không có hạn"
+  },
+  "deleteDomainTip": {
+    "message": "Xóa mọi cookie của $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Đang để yên: nhấp để rút ngắn lại các cookie này"
+  },
+  "keepOffTip": {
+    "message": "Để yên: không bao giờ rút ngắn hay xóa cookie của $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Ngừng bảo vệ $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Đang xử lý…"
+  },
+  "capped": {
+    "message": "Đã rút ngắn $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Đã xóa $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Thất bại"
+  },
+  "nothingToDelete": {
+    "message": "Không có gì để xóa"
+  },
+  "clickToConfirm": {
+    "message": "Nhấp lần nữa để xác nhận"
+  },
+  "deleteConfirm": {
+    "message": "Xóa $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

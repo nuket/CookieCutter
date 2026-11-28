@@ -1,0 +1,7 @@
+Hinahayaan ka ng extension na ito na magtakda ng mas maikling maximum na edad para sa bawat cookie sa iyong browser.
+
+Maraming website ang nagtatakda ng expiry date ng cookies na napakalayo sa hinaharap, hanggang 400 araw para sa Chrome / Edge at posibleng mas matagal pa para sa Firefox. Ibig sabihin, ang parehong cookie ay maaaring mag-track sa iyo nang hanggang 400 araw, halimbawa.
+
+Gamit ang extension na ito, maaari kang magtakda ng malinaw na default na maximum na edad na 14 araw o kahit anong gusto mo, at buburahin ang cookie sa mas maagang petsang iyon.
+
+Bukod pa rito, dahil marami nang user ang hindi na regular na nagsasara ng mga browser tab, maaari ring halos walang hangganan ang buhay ng session cookies para sa pag-track ng aktibidad ng user. Hinahayaan ka ng extension na ito na magtakda ng maximum na edad ng session cookies; bilang default, binubura ang cookie 24 oras matapos itong huling i-update ng isang website.

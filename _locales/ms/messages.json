@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Buang kuki lebih pantas dan kurangkan jejak penjejakan anda."
+  },
+  "actionTitle": {
+    "message": "Klik untuk membuka / menutup CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Biskut"
+  },
+  "permBanner": {
+    "message": "CookieCutter memerlukan akses kepada kuki di semua laman web untuk berfungsi."
+  },
+  "permGrant": {
+    "message": "Beri akses"
+  },
+  "statActive": {
+    "message": "Aktif"
+  },
+  "statAdded": {
+    "message": "Ditambah"
+  },
+  "statUpdated": {
+    "message": "Dikemas kini"
+  },
+  "statRemoved": {
+    "message": "Dibuang"
+  },
+  "statExpired": {
+    "message": "Tamat tempoh"
+  },
+  "chartCaption": {
+    "message": "peristiwa / saat"
+  },
+  "settings": {
+    "message": "Tetapan"
+  },
+  "maxAgeLabel": {
+    "message": "Usia maks. kuki kekal"
+  },
+  "maxAgeTip": {
+    "message": "Kuki yang mempunyai tarikh tamat tempoh dipendekkan supaya tamat tempoh sekian hari selepas ditetapkan."
+  },
+  "unitDays": {
+    "message": "hari"
+  },
+  "unitHours": {
+    "message": "jam"
+  },
+  "applyNow": {
+    "message": "Gunakan sekarang"
+  },
+  "applyTip": {
+    "message": "Pendekkan usia maksimum semua kuki kepada $DAYS$ sekarang juga.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Padam kuki jangka panjang"
+  },
+  "deleteTip": {
+    "message": "Padam sekarang juga semua kuki yang tamat tempoh lebih daripada $DAYS$ lagi.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 hari"
+  },
+  "dayOther": {
+    "message": "$N$ hari",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Usia maks. kuki sesi"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Padam kuki sesi selang masa ini selepas laman web terakhir menetapkannya"
+  },
+  "clearOnSleepLabel": {
+    "message": "Kosongkan kuki sesi semasa tidur, kunci atau pelayar dimulakan"
+  },
+  "clearOnSleepTip": {
+    "message": "Padam semua kuki sesi apabila skrin dikunci, komputer bangun daripada tidur atau pelayar dimulakan"
+  },
+  "leaveAloneLabel": {
+    "message": "Biarkan"
+  },
+  "leaveAloneTip": {
+    "message": "Kuki domain ini tidak pernah dipendekkan atau dikosongkan secara automatik"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "contoh.com.my"
+  },
+  "add": {
+    "message": "Tambah"
+  },
+  "hint": {
+    "message": "Anda juga boleh menandakan domain untuk dibiarkan dengan butang {inf} dalam {link} di bawah."
+  },
+  "hintLink": {
+    "message": "senarai Mengikut domain"
+  },
+  "expandAll": {
+    "message": "Kembangkan semua"
+  },
+  "collapseAll": {
+    "message": "Runtuhkan semua"
+  },
+  "footer": {
+    "message": "oleh {author} dan {tool}"
+  },
+  "groupWeek": {
+    "message": "Tamat tempoh dalam kurang daripada 1 minggu"
+  },
+  "groupMonth": {
+    "message": "Tamat tempoh dalam 1 minggu – 1 bulan"
+  },
+  "group2mo": {
+    "message": "Tamat tempoh dalam 1 – 2 bulan"
+  },
+  "group3mo": {
+    "message": "Tamat tempoh dalam 2 – 3 bulan"
+  },
+  "groupRest": {
+    "message": "Tamat tempoh dalam lebih daripada 3 bulan"
+  },
+  "groupSession": {
+    "message": "Sesi – tamat tempoh apabila pelayar ditutup"
+  },
+  "recentlyModified": {
+    "message": "Baru diubah"
+  },
+  "noActivitySeen": {
+    "message": "Tiada aktiviti"
+  },
+  "byDomain": {
+    "message": "Mengikut domain"
+  },
+  "noName": {
+    "message": "(tanpa nama)"
+  },
+  "justNow": {
+    "message": "sebentar tadi"
+  },
+  "agoSeconds": {
+    "message": "$N$ saat lalu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ min lalu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ jam lalu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ hari lalu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "sesi"
+  },
+  "untilExpired": {
+    "message": "tamat tempoh"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ jam",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ hari",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ bulan",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ tahun",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Tamat tempoh $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Kuki sesi: tiada tamat tempoh"
+  },
+  "deleteDomainTip": {
+    "message": "Padam semua kuki untuk $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Dibiarkan: klik untuk memendekkan kuki ini semula"
+  },
+  "keepOffTip": {
+    "message": "Biarkan: jangan sesekali pendekkan atau kosongkan kuki untuk $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Berhenti melindungi $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Sedang berjalan…"
+  },
+  "capped": {
+    "message": "$N$ dipendekkan",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ dipadam",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Gagal"
+  },
+  "nothingToDelete": {
+    "message": "Tiada apa untuk dipadam"
+  },
+  "clickToConfirm": {
+    "message": "Klik sekali lagi untuk mengesahkan"
+  },
+  "deleteConfirm": {
+    "message": "Padam $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

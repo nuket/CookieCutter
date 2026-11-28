@@ -1,0 +1,7 @@
+Sambungan ini membolehkan anda menetapkan usia maksimum yang lebih pendek untuk setiap kuki dalam pelayar anda.
+
+Banyak laman web menetapkan tarikh tamat tempoh kuki yang sangat jauh, sehingga 400 hari untuk Chrome / Edge dan mungkin lebih lama untuk Firefox. Ini bermakna kuki yang sama boleh menjejaki anda sehingga 400 hari, contohnya.
+
+Dengan sambungan ini, anda boleh menetapkan secara jelas usia maksimum lalai 14 hari atau apa sahaja yang anda mahu, dan kuki akan dibuang pada tarikh yang lebih awal itu.
+
+Selain itu, memandangkan ramai pengguna tidak lagi menutup tab pelayar secara berkala, kuki sesi juga boleh mempunyai jangka hayat hampir tanpa had untuk menjejaki aktiviti pengguna. Sambungan ini membolehkan anda menetapkan usia maksimum kuki sesi; secara lalai, kuki dibuang 24 jam selepas kali terakhir laman web mengemas kininya.

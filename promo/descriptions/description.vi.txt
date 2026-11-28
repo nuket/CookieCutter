@@ -1,0 +1,7 @@
+Tiện ích này cho phép bạn đặt tuổi tối đa ngắn hơn cho mọi cookie trong trình duyệt.
+
+Nhiều trang web đặt ngày hết hạn cookie rất xa, lên tới 400 ngày với Chrome / Edge và có thể lâu hơn với Firefox. Điều đó có nghĩa là cùng một cookie có thể theo dõi bạn tới 400 ngày, chẳng hạn.
+
+Với tiện ích này, bạn có thể đặt rõ tuổi tối đa mặc định là 14 ngày hoặc bất kỳ giá trị nào bạn muốn, và cookie sẽ bị loại bỏ vào thời điểm sớm hơn đó.
+
+Ngoài ra, vì nhiều người dùng không còn đóng tab trình duyệt thường xuyên, cookie phiên cũng có thể tồn tại gần như vô hạn để theo dõi hoạt động của người dùng. Tiện ích này cho phép bạn đặt tuổi tối đa cho cookie phiên; theo mặc định, cookie bị loại bỏ 24 giờ sau lần cuối một trang web cập nhật nó.

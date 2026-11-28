@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Mas mabilis na alisin ang cookies at bawasan ang iyong tracking footprint."
+  },
+  "actionTitle": {
+    "message": "I-click para buksan / isara ang CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Cookie"
+  },
+  "permBanner": {
+    "message": "Kailangan ng CookieCutter ng access sa cookies ng lahat ng site para gumana."
+  },
+  "permGrant": {
+    "message": "Ibigay ang access"
+  },
+  "statActive": {
+    "message": "Aktibo"
+  },
+  "statAdded": {
+    "message": "Idinagdag"
+  },
+  "statUpdated": {
+    "message": "Na-update"
+  },
+  "statRemoved": {
+    "message": "Inalis"
+  },
+  "statExpired": {
+    "message": "Nag-expire"
+  },
+  "chartCaption": {
+    "message": "event / seg"
+  },
+  "settings": {
+    "message": "Mga setting"
+  },
+  "maxAgeLabel": {
+    "message": "Max na edad ng persistent cookies"
+  },
+  "maxAgeTip": {
+    "message": "Ang cookies na may expiry date ay pinaiikli para mag-expire ganito karaming araw matapos itakda."
+  },
+  "unitDays": {
+    "message": "araw"
+  },
+  "unitHours": {
+    "message": "oras"
+  },
+  "applyNow": {
+    "message": "Ilapat ngayon"
+  },
+  "applyTip": {
+    "message": "Paikliin ngayon ang max na edad ng lahat ng cookies sa $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Burahin ang pangmatagalang cookies"
+  },
+  "deleteTip": {
+    "message": "Burahin ngayon ang lahat ng cookies na mag-e-expire pa lampas sa $DAYS$.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 araw"
+  },
+  "dayOther": {
+    "message": "$N$ araw",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Max na edad ng session cookies"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Burahin ang session cookies ganito katagal matapos itong huling itakda ng site"
+  },
+  "clearOnSleepLabel": {
+    "message": "I-clear ang session cookies sa sleep, lock, o pagsisimula ng browser"
+  },
+  "clearOnSleepTip": {
+    "message": "Burahin ang lahat ng session cookies kapag nag-lock ang screen, nagising ang computer mula sa sleep, o nagsimula ang browser"
+  },
+  "leaveAloneLabel": {
+    "message": "Huwag galawin"
+  },
+  "leaveAloneTip": {
+    "message": "Hindi kailanman awtomatikong pinaiikli o kinikilear ang cookies ng mga domain na ito"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "halimbawa.ph"
+  },
+  "add": {
+    "message": "Idagdag"
+  },
+  "hint": {
+    "message": "Maaari mo ring markahan ang isang domain na huwag galawin gamit ang {inf} na button nito sa {link} sa ibaba."
+  },
+  "hintLink": {
+    "message": "listahang Ayon sa domain"
+  },
+  "expandAll": {
+    "message": "Palawakin lahat"
+  },
+  "collapseAll": {
+    "message": "I-collapse lahat"
+  },
+  "footer": {
+    "message": "ni {author} at {tool}"
+  },
+  "groupWeek": {
+    "message": "Mag-e-expire sa wala pang 1 linggo"
+  },
+  "groupMonth": {
+    "message": "Mag-e-expire sa 1 linggo – 1 buwan"
+  },
+  "group2mo": {
+    "message": "Mag-e-expire sa 1 – 2 buwan"
+  },
+  "group3mo": {
+    "message": "Mag-e-expire sa 2 – 3 buwan"
+  },
+  "groupRest": {
+    "message": "Mag-e-expire sa mahigit 3 buwan"
+  },
+  "groupSession": {
+    "message": "Session – mag-e-expire kapag isinara ang browser"
+  },
+  "recentlyModified": {
+    "message": "Kamakailang binago"
+  },
+  "noActivitySeen": {
+    "message": "Walang nakitang aktibidad"
+  },
+  "byDomain": {
+    "message": "Ayon sa domain"
+  },
+  "noName": {
+    "message": "(walang pangalan)"
+  },
+  "justNow": {
+    "message": "ngayon lang"
+  },
+  "agoSeconds": {
+    "message": "$N$ seg ang nakalipas",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ min ang nakalipas",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ oras ang nakalipas",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ araw ang nakalipas",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "session"
+  },
+  "untilExpired": {
+    "message": "nag-expire"
+  },
+  "untilUnderMinute": {
+    "message": "<1 min"
+  },
+  "untilMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ oras",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ araw",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ buwan",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ taon",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Mag-e-expire sa $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Session cookie: walang expiry"
+  },
+  "deleteDomainTip": {
+    "message": "Burahin ang lahat ng cookies para sa $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Hindi ginagalaw: i-click para paikliin muli ang cookies na ito"
+  },
+  "keepOffTip": {
+    "message": "Huwag galawin: huwag kailanman paikliin o i-clear ang cookies para sa $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Itigil ang pagprotekta sa $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Gumagana…"
+  },
+  "capped": {
+    "message": "$N$ ang pinaikli",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ ang binura",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Nabigo"
+  },
+  "nothingToDelete": {
+    "message": "Walang buburahin"
+  },
+  "clickToConfirm": {
+    "message": "I-click ulit para kumpirmahin"
+  },
+  "deleteConfirm": {
+    "message": "Burahin ang $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

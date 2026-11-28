@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "ทิ้งคุกกี้ให้เร็วขึ้นและลดร่องรอยการติดตามของคุณ"
+  },
+  "actionTitle": {
+    "message": "คลิกเพื่อเปิด / ปิด CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "คุกกี้"
+  },
+  "permBanner": {
+    "message": "CookieCutter ต้องเข้าถึงคุกกี้ของทุกเว็บไซต์จึงจะทำงานได้"
+  },
+  "permGrant": {
+    "message": "ให้สิทธิ์เข้าถึง"
+  },
+  "statActive": {
+    "message": "ใช้งานอยู่"
+  },
+  "statAdded": {
+    "message": "เพิ่ม"
+  },
+  "statUpdated": {
+    "message": "อัปเดต"
+  },
+  "statRemoved": {
+    "message": "ลบ"
+  },
+  "statExpired": {
+    "message": "หมดอายุ"
+  },
+  "chartCaption": {
+    "message": "เหตุการณ์ / วินาที"
+  },
+  "settings": {
+    "message": "การตั้งค่า"
+  },
+  "maxAgeLabel": {
+    "message": "อายุสูงสุดของคุกกี้ถาวร"
+  },
+  "maxAgeTip": {
+    "message": "คุกกี้ที่มีวันหมดอายุจะถูกตัดให้หมดอายุหลังจากตั้งค่าไปแล้วตามจำนวนวันนี้"
+  },
+  "unitDays": {
+    "message": "วัน"
+  },
+  "unitHours": {
+    "message": "ชั่วโมง"
+  },
+  "applyNow": {
+    "message": "ใช้ทันที"
+  },
+  "applyTip": {
+    "message": "ตัดอายุสูงสุดของคุกกี้ทั้งหมดให้เหลือ $DAYS$ ทันที",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "ลบคุกกี้อายุยาว"
+  },
+  "deleteTip": {
+    "message": "ลบคุกกี้ทั้งหมดที่จะหมดอายุในอีกมากกว่า $DAYS$ ทันที",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 วัน"
+  },
+  "dayOther": {
+    "message": "$N$ วัน",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "อายุสูงสุดของคุกกี้เซสชัน"
+  },
+  "sessionMaxAgeTip": {
+    "message": "ลบคุกกี้เซสชันหลังจากเว็บไซต์ตั้งค่าครั้งล่าสุดเป็นเวลาเท่านี้"
+  },
+  "clearOnSleepLabel": {
+    "message": "ล้างคุกกี้เซสชันเมื่อสลีป ล็อก หรือเริ่มเบราว์เซอร์"
+  },
+  "clearOnSleepTip": {
+    "message": "ลบคุกกี้เซสชันทั้งหมดเมื่อหน้าจอล็อก เครื่องตื่นจากสลีป หรือเบราว์เซอร์เริ่มทำงาน"
+  },
+  "leaveAloneLabel": {
+    "message": "ไม่ยุ่ง"
+  },
+  "leaveAloneTip": {
+    "message": "คุกกี้ของโดเมนเหล่านี้จะไม่ถูกตัดอายุหรือล้างโดยอัตโนมัติ"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "example.co.th"
+  },
+  "add": {
+    "message": "เพิ่ม"
+  },
+  "hint": {
+    "message": "คุณยังสามารถทำเครื่องหมายโดเมนให้ไม่ยุ่งได้ด้วยปุ่ม {inf} ของโดเมนนั้นใน{link}ด้านล่าง"
+  },
+  "hintLink": {
+    "message": "รายการตามโดเมน"
+  },
+  "expandAll": {
+    "message": "ขยายทั้งหมด"
+  },
+  "collapseAll": {
+    "message": "ยุบทั้งหมด"
+  },
+  "footer": {
+    "message": "โดย {author} และ {tool}"
+  },
+  "groupWeek": {
+    "message": "หมดอายุในอีกไม่ถึง 1 สัปดาห์"
+  },
+  "groupMonth": {
+    "message": "หมดอายุในอีก 1 สัปดาห์ – 1 เดือน"
+  },
+  "group2mo": {
+    "message": "หมดอายุในอีก 1 – 2 เดือน"
+  },
+  "group3mo": {
+    "message": "หมดอายุในอีก 2 – 3 เดือน"
+  },
+  "groupRest": {
+    "message": "หมดอายุในอีกมากกว่า 3 เดือน"
+  },
+  "groupSession": {
+    "message": "เซสชัน – หมดอายุเมื่อปิดเบราว์เซอร์"
+  },
+  "recentlyModified": {
+    "message": "แก้ไขล่าสุด"
+  },
+  "noActivitySeen": {
+    "message": "ไม่พบกิจกรรม"
+  },
+  "byDomain": {
+    "message": "ตามโดเมน"
+  },
+  "noName": {
+    "message": "(ไม่มีชื่อ)"
+  },
+  "justNow": {
+    "message": "เมื่อสักครู่"
+  },
+  "agoSeconds": {
+    "message": "$N$ วินาทีที่แล้ว",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ นาทีที่แล้ว",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ ชม.ที่แล้ว",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ วันที่แล้ว",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "เซสชัน"
+  },
+  "untilExpired": {
+    "message": "หมดอายุ"
+  },
+  "untilUnderMinute": {
+    "message": "<1 นาที"
+  },
+  "untilMinutes": {
+    "message": "$N$ นาที",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ ชม.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ วัน",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ เดือน",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ ปี",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "หมดอายุ $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "คุกกี้เซสชัน: ไม่มีวันหมดอายุ"
+  },
+  "deleteDomainTip": {
+    "message": "ลบคุกกี้ทั้งหมดของ $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "ไม่ยุ่งอยู่: คลิกเพื่อตัดอายุคุกกี้เหล่านี้อีกครั้ง"
+  },
+  "keepOffTip": {
+    "message": "ไม่ยุ่ง: ไม่ตัดอายุหรือล้างคุกกี้ของ $DOMAIN$ เลย",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "เลิกปกป้อง $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "กำลังทำงาน…"
+  },
+  "capped": {
+    "message": "ตัดอายุแล้ว $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "ลบแล้ว $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "ล้มเหลว"
+  },
+  "nothingToDelete": {
+    "message": "ไม่มีอะไรให้ลบ"
+  },
+  "clickToConfirm": {
+    "message": "คลิกอีกครั้งเพื่อยืนยัน"
+  },
+  "deleteConfirm": {
+    "message": "ลบ $N$ รายการ?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}

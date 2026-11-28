@@ -1,0 +1,310 @@
+{
+  "extDescription": {
+    "message": "Buang cookie lebih cepat dan kurangi jejak pelacakan Anda."
+  },
+  "actionTitle": {
+    "message": "Klik untuk membuka / menutup CookieCutter"
+  },
+  "imgAltCookie": {
+    "message": "Kue"
+  },
+  "permBanner": {
+    "message": "CookieCutter membutuhkan akses ke cookie di semua situs agar bisa berfungsi."
+  },
+  "permGrant": {
+    "message": "Beri akses"
+  },
+  "statActive": {
+    "message": "Aktif"
+  },
+  "statAdded": {
+    "message": "Ditambahkan"
+  },
+  "statUpdated": {
+    "message": "Diperbarui"
+  },
+  "statRemoved": {
+    "message": "Dihapus"
+  },
+  "statExpired": {
+    "message": "Kedaluwarsa"
+  },
+  "chartCaption": {
+    "message": "peristiwa / dtk"
+  },
+  "settings": {
+    "message": "Pengaturan"
+  },
+  "maxAgeLabel": {
+    "message": "Usia maks. cookie persisten"
+  },
+  "maxAgeTip": {
+    "message": "Cookie dengan tanggal kedaluwarsa dipotong agar kedaluwarsa sekian hari setelah disetel."
+  },
+  "unitDays": {
+    "message": "hari"
+  },
+  "unitHours": {
+    "message": "jam"
+  },
+  "applyNow": {
+    "message": "Terapkan sekarang"
+  },
+  "applyTip": {
+    "message": "Potong usia maksimum semua cookie menjadi $DAYS$, sekarang juga.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLongLasting": {
+    "message": "Hapus cookie berumur panjang"
+  },
+  "deleteTip": {
+    "message": "Hapus semua cookie yang kedaluwarsa lebih dari $DAYS$ lagi, sekarang juga.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "dayOne": {
+    "message": "1 hari"
+  },
+  "dayOther": {
+    "message": "$N$ hari",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionMaxAgeLabel": {
+    "message": "Usia maks. cookie sesi"
+  },
+  "sessionMaxAgeTip": {
+    "message": "Hapus cookie sesi selang waktu ini setelah situs terakhir menyetelnya"
+  },
+  "clearOnSleepLabel": {
+    "message": "Bersihkan cookie sesi saat tidur, terkunci, atau browser dimulai"
+  },
+  "clearOnSleepTip": {
+    "message": "Hapus semua cookie sesi saat layar terkunci, komputer bangun dari tidur, atau browser dimulai"
+  },
+  "leaveAloneLabel": {
+    "message": "Biarkan"
+  },
+  "leaveAloneTip": {
+    "message": "Cookie dari domain ini tidak pernah dipotong atau dibersihkan secara otomatis"
+  },
+  "leaveAlonePlaceholder": {
+    "message": "contoh.co.id"
+  },
+  "add": {
+    "message": "Tambah"
+  },
+  "hint": {
+    "message": "Anda juga bisa menandai domain agar dibiarkan dengan tombol {inf} di {link} di bawah."
+  },
+  "hintLink": {
+    "message": "daftar Per domain"
+  },
+  "expandAll": {
+    "message": "Perluas semua"
+  },
+  "collapseAll": {
+    "message": "Ciutkan semua"
+  },
+  "footer": {
+    "message": "oleh {author} dan {tool}"
+  },
+  "groupWeek": {
+    "message": "Kedaluwarsa dalam kurang dari 1 minggu"
+  },
+  "groupMonth": {
+    "message": "Kedaluwarsa dalam 1 minggu – 1 bulan"
+  },
+  "group2mo": {
+    "message": "Kedaluwarsa dalam 1 – 2 bulan"
+  },
+  "group3mo": {
+    "message": "Kedaluwarsa dalam 2 – 3 bulan"
+  },
+  "groupRest": {
+    "message": "Kedaluwarsa dalam lebih dari 3 bulan"
+  },
+  "groupSession": {
+    "message": "Sesi – kedaluwarsa saat browser ditutup"
+  },
+  "recentlyModified": {
+    "message": "Baru diubah"
+  },
+  "noActivitySeen": {
+    "message": "Tidak ada aktivitas"
+  },
+  "byDomain": {
+    "message": "Per domain"
+  },
+  "noName": {
+    "message": "(tanpa nama)"
+  },
+  "justNow": {
+    "message": "baru saja"
+  },
+  "agoSeconds": {
+    "message": "$N$ dtk lalu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoMinutes": {
+    "message": "$N$ mnt lalu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoHours": {
+    "message": "$N$ jam lalu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "agoDays": {
+    "message": "$N$ hr lalu",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilSession": {
+    "message": "sesi"
+  },
+  "untilExpired": {
+    "message": "kedaluwarsa"
+  },
+  "untilUnderMinute": {
+    "message": "<1 mnt"
+  },
+  "untilMinutes": {
+    "message": "$N$ mnt",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilHours": {
+    "message": "$N$ jam",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilDays": {
+    "message": "$N$ hr",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilMonths": {
+    "message": "$N$ bln",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "untilYears": {
+    "message": "$N$ thn",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "expiresAt": {
+    "message": "Kedaluwarsa $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionNoExpiry": {
+    "message": "Cookie sesi: tanpa kedaluwarsa"
+  },
+  "deleteDomainTip": {
+    "message": "Hapus semua cookie untuk $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOnTip": {
+    "message": "Dibiarkan: klik untuk memotong cookie ini lagi"
+  },
+  "keepOffTip": {
+    "message": "Biarkan: jangan pernah memotong atau membersihkan cookie untuk $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopLeavingAloneTip": {
+    "message": "Berhenti melindungi $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Sedang bekerja…"
+  },
+  "capped": {
+    "message": "$N$ dipotong",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "$N$ dihapus",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Gagal"
+  },
+  "nothingToDelete": {
+    "message": "Tidak ada yang dihapus"
+  },
+  "clickToConfirm": {
+    "message": "Klik lagi untuk mengonfirmasi"
+  },
+  "deleteConfirm": {
+    "message": "Hapus $N$?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  }
+}
