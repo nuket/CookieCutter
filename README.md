@@ -22,12 +22,18 @@ _force them_ to expire after 2 weeks or less.
 ## Settings
 
 **Persistent cookie max age** (default 14 days) caps the expiry of every
-cookie that carries one. New cookies are capped as they arrive.
+cookie that carries one. New cookies are capped as they arrive, and a
+sweep once a minute cuts anything that slipped past: cookies that were
+already there when the extension was installed, cookies set while the
+browser was starting or the extension was being updated, and cookies that
+outlive a limit you just lowered. The sweep counts from the moment it
+noticed the cookie and never extends one, so lowering the limit gives
+your existing cookies at most the new number of days from now.
 
 Two buttons act on the cookies you already have:
 
-- **Apply Now** shortens the expiry of every existing cookie that outlives
-  the limit, so nothing in your jar survives longer than the max age.
+- **Apply Now** runs that cut immediately rather than within the minute,
+  and reports how many cookies it touched.
 - **Delete Now** removes every existing cookie that outlives the limit
   outright, after a confirmation. This is a quicker, more targeted purge
   than Chrome's _Clear browsing data_ dialog, which can only wipe

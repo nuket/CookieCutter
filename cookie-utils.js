@@ -58,12 +58,13 @@ export function removeCookie(cookie) {
 }
 
 // Remove each cookie in turn, logging failures. Returns the count removed.
+// remove() resolves null for a cookie that was already gone; that is not a
+// failure, but it is not a removal either.
 export async function removeCookies(cookies, reason) {
     let count = 0;
     for (const cookie of cookies) {
         try {
-            await removeCookie(cookie);
-            count++;
+            if (await removeCookie(cookie)) count++;
         } catch (e) {
             console.warn(`${reason}: remove failed for`, cookie.name, 'on', cookie.domain, e);
         }
@@ -72,7 +73,7 @@ export async function removeCookies(cookies, reason) {
 }
 
 // Re-set a cookie with every attribute preserved except its expiry.
-export function setCookieExpiry(cookie, expirationDate) {
+export async function setCookieExpiry(cookie, expirationDate) {
     const details = {
         url:            cookieUrl(cookie),
         name:           cookie.name,
@@ -86,7 +87,10 @@ export function setCookieExpiry(cookie, expirationDate) {
         storeId:        cookie.storeId,
     };
     if (cookie.partitionKey) details.partitionKey = cookie.partitionKey;
-    return chrome.cookies.set(details);
+    const result = await chrome.cookies.set(details);
+    // Chrome can resolve null instead of rejecting when the write is refused.
+    if (!result) throw new Error('browser refused the cookie');
+    return result;
 }
 
 // Identity of a cookie across set/remove events and the last-set record.

@@ -59,16 +59,14 @@ let lastSet = {};
 let lastSetDirty = false;
 let lastSetTimer = null;
 
-// Pending overwrite map: tracks "overwrite+removed" events waiting for
-// the matching "explicit+added" event. key = cookieKey(), value = timestamp.
-const pendingOverwrites = new Map();
-const OVERWRITE_TTL_MS = 200;
-
-// Cookies this extension re-set itself to cap their expiry. The onChanged
-// events those writes produce are maintenance noise, not site activity, so
-// they are swallowed rather than counted. key = cookieKey(), value = timestamp.
+// Cookies this extension re-set itself to cap their expiry. The "explicit"
+// add event that write produces is maintenance noise, not site activity, so
+// it is swallowed rather than counted. It is recognised by the exact expiry
+// we wrote, which a site write landing in the same window will not carry.
+// The TTL only guards against a leak if the event never comes.
+// key = cookieKey(), value = { ts, expirationDate }.
 const selfSets = new Map();
-const SELF_SET_TTL_MS = 1000;
+const SELF_SET_TTL_MS = 30 * 1000;
 
 let debounceTimer = null;
 
@@ -77,6 +75,10 @@ const SWEEP_PERIOD_MIN = 1;
 // A sweep tick arriving this late means the machine was asleep (or the
 // browser was closed) in between.
 const SLEEP_GAP_MS     = 5 * 60 * 1000;
+// A cookie capped by the event handler expires maxAgeDays after its lastSet
+// stamp, give or take the milliseconds between the two. Anything further
+// out than this was set without us seeing it.
+const CAP_SLACK_SEC    = 60;
 
 // Cookies on "leave alone" domains are skipped by every automatic rule.
 const managed = (cookie) => !domainInList(cookie.domain, settings.exemptDomains);
@@ -95,8 +97,8 @@ async function init() {
     if (stored.lastSet)             lastSet = stored.lastSet;
     settings = await loadSettings();
 
-    await recount();
     await ensureSweepAlarm();
+    await sweep('startup');
     console.log('Initialized:', stats, settings);
 }
 
@@ -111,26 +113,19 @@ function whenReady(label, fn) {
     ready.then(fn).catch((e) => console.error(`${label} failed:`, e));
 }
 
-// Recount active cookies to correct any drift, and stamp any cookie not yet
-// in lastSet (pre-install cookies, or events missed while the worker slept).
-async function recount() {
-    const all = await getAllCookies();
-    stats.active = all.length;
-    reconcileLastSet(all, Date.now());
-    await chrome.storage.local.set({ stats, lastSet });
-    lastSetDirty = false;
-}
-
-// Keep settings in sync when the side panel changes them.
+// Keep settings in sync when the side panel changes them, and apply the
+// new rules to the jar straight away rather than at the next minute tick.
 chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
+    let changed = false;
     for (const key of Object.keys(DEFAULT_SETTINGS)) {
         if (changes[key]) {
             settings[key] = changes[key].newValue ?? DEFAULT_SETTINGS[key];
             console.log(`setting ${key} =`, settings[key]);
+            changed = true;
         }
     }
-    if (changes.blockedDomains) whenReady('purge', () => purgeBlocked('domain blocked'));
+    if (changed) whenReady('sweep', () => sweep('settings changed'));
 });
 
 // --------------------------------------------------------------------------
@@ -144,14 +139,18 @@ function markLastSetDirty() {
 }
 
 async function flushLastSet() {
+    if (lastSetTimer) clearTimeout(lastSetTimer);
     lastSetTimer = null;
     if (!lastSetDirty) return;
     lastSetDirty = false;
     await chrome.storage.local.set({ lastSet });
 }
 
-// Stamp unknown cookies and drop entries whose cookie is gone.
+// Stamp unknown cookies and drop entries whose cookie is gone. An empty jar
+// is more likely a missing host permission than a cleared browser, so the
+// stamps are kept until cookies are visible again; stale ones go then.
 function reconcileLastSet(all, now) {
+    if (all.length === 0) return;
     const live = new Set();
     for (const c of all) {
         const key = cookieKey(c);
@@ -169,7 +168,7 @@ function reconcileLastSet(all, now) {
 
 async function capCookie(cookie, maxExpirySec) {
     const key = cookieKey(cookie);
-    selfSets.set(key, Date.now());
+    selfSets.set(key, { ts: Date.now(), expirationDate: maxExpirySec });
     try {
         await setCookieExpiry(cookie, maxExpirySec);
         return true;
@@ -180,36 +179,46 @@ async function capCookie(cookie, maxExpirySec) {
     }
 }
 
-async function enforceMaxAge(cookie) {
-    if (!managed(cookie) || !exceedsMaxAge(cookie, settings.maxAgeDays)) return;
-    const maxExpirySec = Date.now() / 1000 + settings.maxAgeDays * 86400;
-    if (await capCookie(cookie, maxExpirySec)) {
+// Treat `nowMs` as the moment `cookie` was set: record it, and if the expiry
+// lies further out than maxAgeDays past it, cut it back. Never extends a
+// cookie. Returns true when a cut was made.
+async function capFrom(cookie, nowMs) {
+    const key = cookieKey(cookie);
+    if (lastSet[key] !== nowMs) { lastSet[key] = nowMs; markLastSetDirty(); }
+    if (!exceedsMaxAge(cookie, settings.maxAgeDays, nowMs / 1000)) return false;
+    return capCookie(cookie, nowMs / 1000 + settings.maxAgeDays * 86400);
+}
+
+// Event path: a site just set this cookie.
+async function enforceMaxAge(cookie, nowMs) {
+    if (!managed(cookie)) return;
+    if (await capFrom(cookie, nowMs)) {
         console.log(`Capped ${cookie.name} on ${cookie.domain} to ${settings.maxAgeDays}d`);
     }
 }
 
-// Cap every existing cookie that exceeds the limit. Returns the count capped.
-async function capAllCookies(days) {
-    const all          = await getAllCookies();
-    const nowSec       = Date.now() / 1000;
-    const maxExpirySec = nowSec + days * 86400;
+// Apply Now: cut every cookie that outlives the limit as of now. Returns the
+// count cut.
+async function capAllCookies() {
+    const all = await getAllCookies();
+    const now = Date.now();
     let count = 0;
     for (const cookie of all) {
-        if (!managed(cookie) || !exceedsMaxAge(cookie, days, nowSec)) continue;
-        if (await capCookie(cookie, maxExpirySec)) count++;
+        if (managed(cookie) && await capFrom(cookie, now)) count++;
     }
-    console.log(`Capped ${count} cookies to ${days}d`);
+    await flushLastSet();
+    console.log(`Capped ${count} cookies to ${settings.maxAgeDays}d`);
     return count;
 }
 
 // Delete every existing cookie that exceeds the limit. Returns the count removed.
 // These removals are user-requested, so they are counted like any other removal.
-async function deleteOverMaxAge(days) {
+async function deleteOverMaxAge() {
     const all    = await getAllCookies();
     const nowSec = Date.now() / 1000;
     const count  = await removeCookies(
-        all.filter(c => managed(c) && exceedsMaxAge(c, days, nowSec)), 'deleteOverMaxAge');
-    console.log(`Deleted ${count} cookies over ${days}d`);
+        all.filter(c => managed(c) && exceedsMaxAge(c, settings.maxAgeDays, nowSec)), 'deleteOverMaxAge');
+    console.log(`Deleted ${count} cookies over ${settings.maxAgeDays}d`);
     return count;
 }
 
@@ -222,30 +231,61 @@ async function clearSessionCookies(reason) {
     return count;
 }
 
-// Delete every cookie on a blocked domain. Returns the count removed.
-async function purgeBlocked(reason) {
-    if (settings.blockedDomains.length === 0) return 0;
-    const all   = await getAllCookies();
-    const count = await removeCookies(all.filter(blocked), reason);
-    if (count) console.log(`Purged ${count} cookies from blocked domains (${reason})`);
-    return count;
-}
+// --------------------------------------------------------------------------
+// Sweep: the full pass
+// --------------------------------------------------------------------------
+//
+// Everything the event handler enforces is enforced here as well, over the
+// whole jar. It runs at worker start, once a minute, when a setting changes
+// and when Firefox grants host access. The event handler is the fast path;
+// this is what makes the rules hold when an event never reached us: the
+// worker was down, the extension was reloaded, or a restored session set
+// fifty cookies at once while the worker was still starting.
 
-// Periodic sweep: purge blocked domains, reconcile lastSet and delete
-// session cookies that have gone unset for longer than the session max age.
-async function sweep() {
-    await purgeBlocked('sweep');
-    const all = await getAllCookies();
+async function sweep(reason) {
     const now = Date.now();
+    let all = await getAllCookies();
+
+    // Blocked domains hold no cookies.
+    if (settings.blockedDomains.length > 0) {
+        const purged = await removeCookies(all.filter(blocked), `${reason}: blocked`);
+        if (purged) console.log(`Purged ${purged} cookies from blocked domains (${reason})`);
+        all = all.filter(c => !blocked(c));
+    }
+
     reconcileLastSet(all, now);
 
+    // Persistent cookies expire no later than maxAgeDays after they were set.
+    // One that expires later than maxAgeDays past its stamp was set, or re-set,
+    // without the event reaching us (or the limit was lowered since), so now
+    // stands in for the set time.
+    let capped = 0;
+    for (const cookie of all) {
+        if (!cookie.expirationDate || !managed(cookie)) continue;
+        const stampSec = lastSet[cookieKey(cookie)] / 1000;
+        if (cookie.expirationDate <= stampSec + settings.maxAgeDays * 86400 + CAP_SLACK_SEC) continue;
+        if (await capFrom(cookie, now)) capped++;
+    }
+    if (capped) console.log(`Capped ${capped} cookies that outlived the limit (${reason})`);
+
+    // Session cookies die sessionMaxAgeHours after they were last set.
+    let expired = 0;
     if (settings.sessionMaxAgeEnabled) {
         const limitMs = settings.sessionMaxAgeHours * 3600 * 1000;
-        const count = await removeCookies(
-            all.filter(c => !c.expirationDate && managed(c) && now - lastSet[cookieKey(c)] >= limitMs), 'sweep');
-        if (count) console.log(`Sweep expired ${count} session cookies over ${settings.sessionMaxAgeHours}h`);
+        expired = await removeCookies(
+            all.filter(c => !c.expirationDate && managed(c) && now - lastSet[cookieKey(c)] >= limitMs), `${reason}: session`);
+        if (expired) console.log(`Expired ${expired} session cookies over ${settings.sessionMaxAgeHours}h (${reason})`);
     }
-    if (lastSetDirty) markLastSetDirty();
+
+    // Correct any drift in the active count. Removals also trigger a flush
+    // through their events, but a sweep that removed nothing would otherwise
+    // never write a corrected count.
+    const active = all.length - expired;
+    if (stats.active !== active) {
+        stats.active = active;
+        await chrome.storage.local.set({ stats });
+    }
+    await flushLastSet();
 }
 
 // --------------------------------------------------------------------------
@@ -268,7 +308,7 @@ async function onSweepAlarm() {
         console.log(`Sweep gap of ${Math.round((now - lastTickMs) / 60000)} min: machine was asleep`);
         if (settings.clearOnSleep) await clearSessionCookies('resume from sleep');
     }
-    await sweep();
+    await sweep('tick');
 }
 
 chrome.alarms.onAlarm.addListener((alarm) => {
@@ -304,8 +344,8 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         const days = Number.isFinite(msg.maxAgeDays) && msg.maxAgeDays >= 1 ? msg.maxAgeDays : settings.maxAgeDays;
         settings.maxAgeDays = days;
         const count = msg.type === 'capAll'
-            ? await capAllCookies(days)
-            : await deleteOverMaxAge(days);
+            ? await capAllCookies()
+            : await deleteOverMaxAge();
         sendResponse({ count });
     }).catch((e) => sendResponse({ error: String(e) }));
 
@@ -333,7 +373,7 @@ if (sidePanel) {
 // the user grants them, the cookie jar becomes visible: recount and stamp.
 chrome.permissions?.onAdded?.addListener(() => {
     whenReady('permission handler', async () => {
-        await recount();
+        await sweep('host permission granted');
         console.log('Host permission granted; active cookies:', stats.active);
     });
 });
@@ -389,39 +429,35 @@ async function flush() {
 // --------------------------------------------------------------------------
 
 function evictStale(map, ttl, now) {
-    for (const [k, ts] of map) {
-        if (now - ts > ttl) map.delete(k);
+    for (const [k, v] of map) {
+        if (now - v.ts > ttl) map.delete(k);
     }
 }
+
+// Browsers store expiry to the second; we write it to the millisecond.
+const sameExpiry = (a, b) => Math.abs(a - b) < 1;
 
 function handleCookieChange(details) {
     const { cause, removed, cookie } = details;
     const key = cookieKey(cookie);
     const now = Date.now();
 
-    evictStale(pendingOverwrites, OVERWRITE_TTL_MS, now);
     evictStale(selfSets, SELF_SET_TTL_MS, now);
 
-    // Our own expiry cap produces "overwrite+removed" then "explicit+added".
-    // Swallow both; the add is the final event, so clear the marker there.
-    // lastSet keeps the site's own set time.
-    if (selfSets.has(key)) {
-        if (cause === 'explicit' && !removed) selfSets.delete(key);
-        return;
-    }
-
-    if (cause === 'overwrite') {
-        // First half of an update: old cookie being displaced.
-        pendingOverwrites.set(key, now);
-        return; // nothing to persist yet
-    }
-
-    const bucket = getBucket();
-    domainLastModified[cookie.domain] = now;
+    // An "overwrite" event is the old cookie being displaced and is always
+    // followed by the "explicit" add of the new one, which carries everything
+    // we need. Pairing the two is unnecessary: lastSet already says whether
+    // the cookie existed, which is what makes an add an update.
+    if (cause === 'overwrite') return;
 
     if (!removed) {
-        // Either a new cookie or the second half of an update.
-        if (pendingOverwrites.delete(key)) {
+        const self = selfSets.get(key);
+        if (self && sameExpiry(cookie.expirationDate, self.expirationDate)) {
+            selfSets.delete(key);   // our own cap landing; the site's stamp stands
+            return;
+        }
+        const bucket = getBucket();
+        if (key in lastSet) {
             stats.updated++;
             bucket.updated++;
         } else {
@@ -430,16 +466,18 @@ function handleCookieChange(details) {
         }
         lastSet[key] = now;      // sliding clock: any set by the site restarts it
         if (blocked(cookie)) removeCookies([cookie], 'blocked');
-        else                 enforceMaxAge(cookie);
+        else                 enforceMaxAge(cookie, now);
     } else {
         // Removed by the site (explicit), by the browser (expired,
         // expired_overwrite) or to make room (evicted).
+        const bucket = getBucket();
         stats.removed++;
         bucket.removed++;
         if (cause.startsWith('expired')) stats.expired++;
         delete lastSet[key];
     }
 
+    domainLastModified[cookie.domain] = now;
     markLastSetDirty();
     scheduleFlush();
 }
