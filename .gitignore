@@ -60,3 +60,6 @@ com_crashlytics_export_strings.xml
 
 # Packaged extension zips from package.sh
 dist/
+
+# Python bytecode left by the test runner
+__pycache__/

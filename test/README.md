@@ -27,9 +27,11 @@ scratch directory lives under `~/snap/firefox/common/`.
   emits Chrome-style `onChanged` events (an overwrite carries the displaced
   cookie, then the explicit add carries the new one), storage areas that
   fire `onChanged`, alarms, idle, messaging, permissions, i18n from the
-  English messages, and the Firefox sidebar action. Test-only helpers:
-  `cookies.jar`, `cookies.siteSet()`, `storage.local.data`, `alarms.store`,
-  and `.listeners` / `.fire()` on every event.
+  English messages, and the Firefox sidebar action. As in the browser, one
+  `getAll()` reads one cookie store. Test-only helpers: `cookies.jar`,
+  `cookies.siteSet()`, `cookies.openStores`, `cookies.deletedStores`,
+  `storage.local.data`, `alarms.store`, and `.listeners` / `.fire()` on
+  every event.
 - `harness/assert.js` provides `T.check`, `T.eq`, `T.near`, `T.note`,
   `T.done`, `T.tick`, `T.$`, `T.$$`. Uncaught errors and unhandled
   rejections are reported as failures.
@@ -58,6 +60,11 @@ Every test must end with `T.done()`.
 | `layout` | delete button flush with the unit labels, footer version from the manifest |
 | `compact` | stat tiles as three significant digits with K/M suffix and exact tooltip |
 | `perf` | chart painted once when empty, no redraws or rebuilds while idle, capped animation during activity, one rebuild per changed jar, nothing while hidden |
-| `worker` | startup sweep, add/update/expired counting, capping on set without counting our own write, exemptions, Apply Now and Delete, lock clearing, blocked purge and on-sight deletion |
+| `worker` | startup sweep, add/update/expired counting, capping on set without counting our own write, exemptions, Apply Now and Delete, Apply Now leaving session clocks alone, lock clearing, blocked purge and on-sight deletion |
 | `sweep` | the safety net: unobserved cookies cut at startup, stale stamps cut rather than deleted, short cookies never extended, no drift across ticks, lowering and raising the limit, dropping an exemption, a refused write |
-| `race` | a site write landing between our cap request and its events is counted correctly and still capped; an empty jar keeps the stamps |
+| `race` | the site changing or deleting a cookie around our own write of it: set and deleted at once, re-set as a session cookie, deleted or re-set between our re-read and our write, re-set right behind it, an event handled late after a pass already cut the cookie, a cookie removed mid-pass; an empty jar keeps the stamps |
+| `burst` | counters and chart reach storage during sustained activity, at no more than twice a second |
+| `unreadable` | stored state that cannot be read: nothing is cut, expired or counted on default settings, and a panel action gets an error |
+| `containers` | Firefox container stores: cut and expired by the passes, cut on arrival, stamps kept, blocked purge, a deleted container, private windows left out |
+| `domains` | what can be typed into the Leave alone and Blocked fields (URLs, ports, wildcards, non-ASCII names, junk) and how entries match cookie domains |
+| `together` | worker and panel in one page: the list follows a cut made by a pass, a container's cookie is listed, one click rebuilds once, Apply Now through the real message path |

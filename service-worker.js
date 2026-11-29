@@ -24,8 +24,8 @@
 // --------------------------------------------------------------------------
 
 import {
-    getAllCookies, setCookieExpiry, removeCookies, exceedsMaxAge, cookieKey,
-    domainInList, DEFAULT_SETTINGS, loadSettings,
+    getAllCookies as getAllCookiesIn, storeIdsIn, storeIdOf, isPrivateStore, currentCookie,
+    setCookieExpiry, removeCookies, exceedsMaxAge, cookieKey, domainInList, DEFAULT_SETTINGS, loadSettings,
 } from './cookie-utils.js';
 
 // Firefox exposes the promise-returning API as `browser`; Chrome as `chrome`
@@ -59,16 +59,27 @@ let lastSet = {};
 let lastSetDirty = false;
 let lastSetTimer = null;
 
-// Cookies this extension re-set itself to cap their expiry. The "explicit"
-// add event that write produces is maintenance noise, not site activity, so
-// it is swallowed rather than counted. It is recognised by the exact expiry
-// we wrote, which a site write landing in the same window will not carry.
-// The TTL only guards against a leak if the event never comes.
-// key = cookieKey(), value = { ts, expirationDate }.
+// Our own writes that are still in flight: cookies this extension re-set
+// with a different expiry.
+// key = cookieKey(), value = [{ ts, value, expirationDate, landed }].
+//
+// The "explicit" add event such a write produces is maintenance noise, not
+// site activity, so it is swallowed rather than counted. It is recognised by
+// the exact expiry we wrote, which a site write landing in the same window
+// will not carry. `landed` resolves once the browser has applied the write.
+//
+// An entry stays until its event arrives. Events come in the order the jar
+// changed, so while a key is listed here, a site event handled for it
+// happened before our write landed. The TTL only guards against a leak if
+// the event never comes.
 const selfSets = new Map();
 const SELF_SET_TTL_MS = 30 * 1000;
 
-let debounceTimer = null;
+// Cookie keys we are removing ourselves to undo one of those writes (see
+// undoResurrection). Like the write, the removal is not site activity.
+const selfRemoves = new Set();
+
+let flushTimer = null;
 
 const SWEEP_ALARM      = 'sweep';
 const SWEEP_PERIOD_MIN = 1;
@@ -79,6 +90,9 @@ const SLEEP_GAP_MS     = 5 * 60 * 1000;
 // stamp, give or take the milliseconds between the two. Anything further
 // out than this was set without us seeing it.
 const CAP_SLACK_SEC    = 60;
+
+// The whole jar, including every Firefox container a cookie has been seen in.
+const getAllCookies = () => getAllCookiesIn(storeIdsIn(lastSet));
 
 // Cookies on "leave alone" domains are skipped by every automatic rule.
 const managed = (cookie) => !domainInList(cookie.domain, settings.exemptDomains);
@@ -97,8 +111,13 @@ async function init() {
     if (stored.lastSet)             lastSet = stored.lastSet;
     settings = await loadSettings();
 
-    await ensureSweepAlarm();
-    await sweep('startup');
+    // State is loaded; a first pass that fails is retried by the next tick.
+    try {
+        await ensureSweepAlarm();
+        await sweep('startup');
+    } catch (e) {
+        console.error('startup sweep failed:', e);
+    }
     console.log('Initialized:', stats, settings);
 }
 
@@ -106,11 +125,24 @@ async function init() {
 // first event always arrives while init() is still loading state. Every
 // handler waits on this promise so no event mutates the defaults and gets
 // clobbered when the stored values land.
-const ready = init().catch((e) => console.error('init failed:', e));
+//
+// If the stored state cannot be read the promise rejects and no handler
+// runs at all. Carrying on with defaults would cut and delete cookies on
+// domains the user has exempted, and write counters restarted from zero
+// over the stored ones. The next worker start tries again.
+const ready = init();
+ready.catch((e) => console.error('init failed; idle until the next start:', e));
 
 // Run `fn` once state is loaded, logging rather than dropping any failure.
+// Callbacks run in the order they were registered, so events stay in order.
 function whenReady(label, fn) {
-    ready.then(fn).catch((e) => console.error(`${label} failed:`, e));
+    ready.then(async () => {
+        try {
+            await fn();
+        } catch (e) {
+            console.error(`${label} failed:`, e);
+        }
+    }, () => { /* init failed: reported above */ });
 }
 
 // Keep settings in sync when the side panel changes them, and apply the
@@ -143,7 +175,13 @@ async function flushLastSet() {
     lastSetTimer = null;
     if (!lastSetDirty) return;
     lastSetDirty = false;
-    await chrome.storage.local.set({ lastSet });
+    // Cookies of a private window are stamped in memory, which the event
+    // path needs, but their names and domains are never written down.
+    const persisted = {};
+    for (const [key, ts] of Object.entries(lastSet)) {
+        if (!isPrivateStore(storeIdOf(key))) persisted[key] = ts;
+    }
+    await chrome.storage.local.set({ lastSet: persisted });
 }
 
 // Stamp unknown cookies and drop entries whose cookie is gone. An empty jar
@@ -166,45 +204,145 @@ function reconcileLastSet(all, now) {
 // Cookie age enforcement
 // --------------------------------------------------------------------------
 
-async function capCookie(cookie, maxExpirySec) {
-    const key = cookieKey(cookie);
-    selfSets.set(key, { ts: Date.now(), expirationDate: maxExpirySec });
-    try {
-        await setCookieExpiry(cookie, maxExpirySec);
-        return true;
-    } catch (e) {
-        selfSets.delete(key);
-        console.warn('capCookie failed for', cookie.name, 'on', cookie.domain, e);
-        return false;
+function trackSelfSet(key, entry) {
+    const list = selfSets.get(key);
+    if (list) list.push(entry);
+    else      selfSets.set(key, [entry]);
+}
+
+function dropSelfSet(key, entry) {
+    const list = selfSets.get(key);
+    const i    = list ? list.indexOf(entry) : -1;
+    if (i < 0) return;
+    list.splice(i, 1);
+    if (list.length === 0) selfSets.delete(key);
+}
+
+// Browsers store expiry to the second; we write it to the millisecond.
+// Two session cookies (no expiry at all) also count as the same.
+const sameExpiry = (a, b) => a === b || Math.abs(a - b) < 1;
+
+// If an add event carrying this expiry is one of our own writes landing,
+// retire that write and return true.
+function takeSelfSet(key, expirationDate) {
+    const entry = selfSets.get(key)?.find(s => sameExpiry(s.expirationDate, expirationDate));
+    if (entry) dropSelfSet(key, entry);
+    return Boolean(entry);
+}
+
+function evictStaleSelfSets(now) {
+    for (const [key, list] of selfSets) {
+        for (const entry of [...list]) {
+            if (now - entry.ts > SELF_SET_TTL_MS) dropSelfSet(key, entry);
+        }
     }
 }
 
-// Treat `nowMs` as the moment `cookie` was set: record it, and if the expiry
-// lies further out than maxAgeDays past it, cut it back. Never extends a
-// cookie. Returns true when a cut was made.
-async function capFrom(cookie, nowMs) {
-    const key = cookieKey(cookie);
-    if (lastSet[key] !== nowMs) { lastSet[key] = nowMs; markLastSetDirty(); }
-    if (!exceedsMaxAge(cookie, settings.maxAgeDays, nowMs / 1000)) return false;
-    return capCookie(cookie, nowMs / 1000 + settings.maxAgeDays * 86400);
+// Re-set `cookie` with the given expiry (none makes it a session cookie),
+// tracked as a write of ours. Resolves true once the browser has applied
+// it, false if the browser refused. Never rejects.
+function selfSet(cookie, expirationDate) {
+    const key   = cookieKey(cookie);
+    const entry = { ts: Date.now(), value: cookie.value, expirationDate };
+    trackSelfSet(key, entry);
+    entry.landed = setCookieExpiry(cookie, expirationDate).then(() => true, (e) => {
+        dropSelfSet(key, entry);
+        console.warn('write failed for', cookie.name, 'on', cookie.domain, e);
+        return false;
+    });
+    return entry.landed;
 }
 
-// Event path: a site just set this cookie.
-async function enforceMaxAge(cookie, nowMs) {
-    if (!managed(cookie)) return;
-    if (await capFrom(cookie, nowMs)) {
-        console.log(`Capped ${cookie.name} on ${cookie.domain} to ${settings.maxAgeDays}d`);
+// Waits for `writes` (entries of selfSets for this cookie) to land, then
+// returns the jar's copy of the cookie if it is one of them, else undefined.
+async function ourCopyInJar(writes, cookie) {
+    await Promise.all(writes.map(w => w.landed));
+    const live = await currentCookie(cookie);
+    const ours = live && writes.some(w => live.value === w.value && sameExpiry(live.expirationDate, w.expirationDate));
+    return ours ? live : undefined;
+}
+
+// Cut `cookie` back to expire maxAgeDays after `nowMs`, and record `nowMs`
+// as the moment it was set. Returns true when the cut was made.
+//
+// `cookie` is a snapshot: milliseconds old on the event path, seconds old
+// deep inside a pass or after a cold start. The browser offers no
+// compare-and-set, so writing a stale snapshot back would undo whatever the
+// site did in between: bring back a cookie it has deleted, or put an old
+// value over a newer one. So the jar is asked again first, and the cut is
+// dropped unless the cookie is still exactly as it was seen. That leaves the
+// moment between asking and writing, which the change handler covers.
+async function capCookie(cookie, nowMs) {
+    const key   = cookieKey(cookie);
+    const stamp = lastSet[key];
+    let live;
+    try {
+        live = await currentCookie(cookie);
+    } catch (e) {
+        // Asking failed, which is not the same as the cookie being gone.
+        // Leaving it uncut is the worse outcome, so go by the snapshot.
+        console.warn('could not re-read', cookie.name, 'on', cookie.domain, e);
+        live = cookie;
+    }
+    if (!live || live.value !== cookie.value || !sameExpiry(live.expirationDate, cookie.expirationDate)) return false;
+    // A site event for this cookie was handled while we were asking: it takes over.
+    if (lastSet[key] !== stamp) return false;
+    if (stamp !== nowMs) { lastSet[key] = nowMs; markLastSetDirty(); }
+    return selfSet(cookie, nowMs / 1000 + settings.maxAgeDays * 86400);
+}
+
+// Event path: a site just set this cookie, and the handler has stamped it
+// with `nowMs`. `overtook` lists the writes of ours that were still in
+// flight when the event was handled, if any.
+async function enforceMaxAge(cookie, nowMs, overtook) {
+    try {
+        const key     = cookieKey(cookie);
+        const exceeds = managed(cookie) && exceedsMaxAge(cookie, settings.maxAgeDays, nowMs / 1000);
+        let capped;
+        if (!overtook) {
+            capped = exceeds && await capCookie(cookie, nowMs);
+        } else {
+            // The site set this cookie before those writes landed, so they
+            // landed on top of it. If the jar now holds one of them, it holds
+            // what the cookie was before: put this newer one back, cut to the
+            // limit if it needs it and otherwise exactly as the site set it.
+            const ours = await ourCopyInJar(overtook, cookie);
+            if (!ours || lastSet[key] !== nowMs) return;          // nothing of ours on top, or a later event took over
+            if (ours.value === cookie.value && exceeds) return;   // our copy is this cookie, already cut
+            capped = await selfSet(cookie, exceeds ? nowMs / 1000 + settings.maxAgeDays * 86400 : cookie.expirationDate)
+                && exceeds;
+        }
+        if (capped) console.log(`Capped ${cookie.name} on ${cookie.domain} to ${settings.maxAgeDays}d`);
+    } catch (e) {
+        console.warn('enforceMaxAge failed for', cookie.name, 'on', cookie.domain, e);
+    }
+}
+
+// Event path: the site removed this cookie while `overtook`, writes of
+// ours, were in flight. They land after the removal and bring the cookie
+// back, so once they have landed our copy is taken out again.
+async function undoResurrection(cookie, overtook) {
+    const key = cookieKey(cookie);
+    try {
+        const ours = await ourCopyInJar(overtook, cookie);
+        if (!ours || key in lastSet) return;   // nothing of ours there, or the site has set it again
+        selfRemoves.add(key);
+        if (!await removeCookies([ours], 'removed under our write')) selfRemoves.delete(key);
+    } catch (e) {
+        console.warn('undoResurrection failed for', cookie.name, 'on', cookie.domain, e);
     }
 }
 
 // Apply Now: cut every cookie that outlives the limit as of now. Returns the
-// count cut.
+// count cut. Cookies already within the limit are not touched at all, so
+// their last-set times (and with them the session cookie clocks) stand.
 async function capAllCookies() {
     const all = await getAllCookies();
     const now = Date.now();
     let count = 0;
     for (const cookie of all) {
-        if (managed(cookie) && await capFrom(cookie, now)) count++;
+        if (managed(cookie) && exceedsMaxAge(cookie, settings.maxAgeDays, now / 1000)
+            && await capCookie(cookie, now)) count++;
     }
     await flushLastSet();
     console.log(`Capped ${count} cookies to ${settings.maxAgeDays}d`);
@@ -262,9 +400,19 @@ async function sweep(reason) {
     let capped = 0;
     for (const cookie of all) {
         if (!cookie.expirationDate || !managed(cookie)) continue;
-        const stampSec = lastSet[cookieKey(cookie)] / 1000;
-        if (cookie.expirationDate <= stampSec + settings.maxAgeDays * 86400 + CAP_SLACK_SEC) continue;
-        if (await capFrom(cookie, now)) capped++;
+        const key   = cookieKey(cookie);
+        const stamp = lastSet[key];
+        // No stamp any more: the cookie was removed while this pass was
+        // running. A write in flight: the event path is already on it.
+        if (stamp === undefined || selfSets.has(key)) continue;
+        if (cookie.expirationDate <= stamp / 1000 + settings.maxAgeDays * 86400 + CAP_SLACK_SEC) continue;
+        if (exceedsMaxAge(cookie, settings.maxAgeDays, now / 1000)) {
+            if (await capCookie(cookie, now)) capped++;
+        } else if (stamp < now) {
+            // Re-set unseen, but to an expiry within the limit: only the stamp was stale.
+            lastSet[key] = now;
+            lastSetDirty = true;
+        }
     }
     if (capped) console.log(`Capped ${capped} cookies that outlived the limit (${reason})`);
 
@@ -400,16 +548,18 @@ function pruneChartData() {
 }
 
 // --------------------------------------------------------------------------
-// Debounced storage flush
+// Storage flush, at most twice a second
 // --------------------------------------------------------------------------
 
+// Half a second after the first unsaved event, however many follow. (A timer
+// restarted by every event would never fire while a busy site kept setting
+// cookies, and the panel would show nothing until it stopped.)
 function scheduleFlush() {
-    if (debounceTimer) clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(flush, 500);
+    if (!flushTimer) flushTimer = setTimeout(flush, 500);
 }
 
 async function flush() {
-    debounceTimer = null;
+    flushTimer = null;
     pruneChartData();
     const all = await getAllCookies();
     stats.active = all.length;
@@ -428,21 +578,12 @@ async function flush() {
 // Cookie change listener
 // --------------------------------------------------------------------------
 
-function evictStale(map, ttl, now) {
-    for (const [k, v] of map) {
-        if (now - v.ts > ttl) map.delete(k);
-    }
-}
-
-// Browsers store expiry to the second; we write it to the millisecond.
-const sameExpiry = (a, b) => Math.abs(a - b) < 1;
-
 function handleCookieChange(details) {
     const { cause, removed, cookie } = details;
     const key = cookieKey(cookie);
     const now = Date.now();
 
-    evictStale(selfSets, SELF_SET_TTL_MS, now);
+    evictStaleSelfSets(now);
 
     // An "overwrite" event is the old cookie being displaced and is always
     // followed by the "explicit" add of the new one, which carries everything
@@ -451,11 +592,7 @@ function handleCookieChange(details) {
     if (cause === 'overwrite') return;
 
     if (!removed) {
-        const self = selfSets.get(key);
-        if (self && sameExpiry(cookie.expirationDate, self.expirationDate)) {
-            selfSets.delete(key);   // our own cap landing; the site's stamp stands
-            return;
-        }
+        if (takeSelfSet(key, cookie.expirationDate)) return;   // our own cap landing; the site's stamp stands
         const bucket = getBucket();
         if (key in lastSet) {
             stats.updated++;
@@ -466,8 +603,14 @@ function handleCookieChange(details) {
         }
         lastSet[key] = now;      // sliding clock: any set by the site restarts it
         if (blocked(cookie)) removeCookies([cookie], 'blocked');
-        else                 enforceMaxAge(cookie, now);
+        else                 enforceMaxAge(cookie, now, selfSets.get(key)?.slice());
     } else {
+        // Our own copy going again, unless the site has set the cookie anew
+        // in the meantime and this removal took that one with it.
+        if (selfRemoves.delete(key) && !(key in lastSet)) {
+            scheduleFlush();
+            return;
+        }
         // Removed by the site (explicit), by the browser (expired,
         // expired_overwrite) or to make room (evicted).
         const bucket = getBucket();
@@ -475,6 +618,7 @@ function handleCookieChange(details) {
         bucket.removed++;
         if (cause.startsWith('expired')) stats.expired++;
         delete lastSet[key];
+        if (selfSets.has(key)) undoResurrection(cookie, selfSets.get(key).slice());
     }
 
     domainLastModified[cookie.domain] = now;
@@ -483,6 +627,5 @@ function handleCookieChange(details) {
 }
 
 chrome.cookies.onChanged.addListener((details) => {
-    // Promise callbacks run in registration order, so event order is preserved.
-    ready.then(() => handleCookieChange(details));
+    whenReady('cookie event', () => handleCookieChange(details));
 });

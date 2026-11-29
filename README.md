@@ -34,8 +34,8 @@ Two buttons act on the cookies you already have:
 
 - **Apply Now** runs that cut immediately rather than within the minute,
   and reports how many cookies it touched.
-- **Delete Now** removes every existing cookie that outlives the limit
-  outright, after a confirmation. This is a quicker, more targeted purge
+- **Delete Long-Lasting Cookies** removes every existing cookie that
+  outlives the limit outright, after a confirmation. This is a quicker, more targeted purge
   than Chrome's _Clear browsing data_ dialog, which can only wipe
   everything.
 
@@ -58,7 +58,7 @@ Off by default because it logs you out of everything several times a day
 on a laptop.
 
 **Leave alone.** Domains listed here are never aged or cleared by any of
-the automatic rules above, and Apply Now and Delete Now skip them too.
+the automatic rules above, and the two buttons skip them too.
 Add a domain by typing it, or click the **∞** button on a domain in the
 _By Domain_ list. A listed domain covers all its subdomains. The ✕ button
 on a domain group still deletes its cookies when you ask. The list itself
@@ -135,6 +135,10 @@ Two Firefox differences: it has no screen-lock signal, so the
 clear-on-sleep setting fires only on wake from sleep and on browser
 start, and the sidebar is opened with the toolbar button or the View →
 Sidebar menu rather than a side panel.
+
+Cookies in Firefox container tabs are covered by every rule and listed
+with the rest. Cookies in private windows are cut when they are set, if
+the extension is allowed to run there, but are never listed or recorded.
 
 ## Tests
 

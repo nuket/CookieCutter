@@ -10,8 +10,11 @@
 // `globalThis.browser` exists at import time.
 //
 // Test helpers beyond the real API:
-//   browser.cookies.jar                      the live jar array
-//   browser.cookies.siteSet(name, domain, s) a site setting a cookie, s = seconds to expiry or 0 for session
+//   browser.cookies.jar                      the live jar array, every store in one list
+//   browser.cookies.siteSet(name, domain, s, storeId)
+//                                            a site setting a cookie, s = seconds to expiry or 0 for session
+//   browser.cookies.openStores               store ids getAllCookieStores() lists (those with a tab open)
+//   browser.cookies.deletedStores            store ids that no longer exist: asking for one is an error
 //   browser.storage.local.data               the backing object
 //   browser.alarms.store                     created alarms by name
 //   <event>.listeners / <event>.fire(...)    registered listeners, and a way to trigger them
@@ -92,18 +95,37 @@
     // Events arrive asynchronously, as in the browser.
     const fire = (cause, removed, cookie) =>
         setTimeout(() => cookiesOnChanged.fire({ cause, removed, cookie: structuredClone(cookie) }), 0);
-    const find = (name, domain, path) => jar.findIndex(c => c.name === name && c.domain === domain && c.path === path);
+    const DEFAULT_STORE = '0';
+    const find = (name, domain, path, storeId = DEFAULT_STORE) =>
+        jar.findIndex(c => c.name === name && c.domain === domain && c.path === path && c.storeId === storeId);
 
     const cookies = {
         onChanged: cookiesOnChanged,
-        async getAll(filter) {
-            if (filter?.partitionKey === undefined) throw new Error('stub expects the partitionKey form');
-            return structuredClone(jar);
+        // As in the browser, one call reads one store: the default unless told otherwise.
+        async getAll(filter = {}) {
+            const storeId = filter.storeId ?? DEFAULT_STORE;
+            if (cookies.deletedStores.includes(storeId)) throw new Error(`Invalid cookie store id: "${storeId}"`);
+            const inStore = jar.filter(c => c.storeId === storeId);
+            // A whole store is asked for with the partitionKey form; a lookup
+            // of one cookie names it, and then partitions must match.
+            if (filter.name === undefined) {
+                if (filter.partitionKey === undefined) throw new Error('stub expects the partitionKey form');
+                return structuredClone(inStore);
+            }
+            const site = (pk) => pk?.topLevelSite ?? '';
+            return structuredClone(inStore.filter(c =>
+                c.name === filter.name
+                && (filter.path === undefined || c.path === filter.path)
+                && (filter.domain === undefined || c.domain.replace(/^\./, '') === filter.domain || c.domain.endsWith('.' + filter.domain))
+                && site(c.partitionKey) === site(filter.partitionKey)));
         },
+        openStores: [DEFAULT_STORE],
+        deletedStores: [],
+        async getAllCookieStores() { return cookies.openStores.map(id => ({ id, tabIds: [] })); },
         async remove(d) {
             const host = new URL(d.url).hostname;
-            let i = find(d.name, host, '/');
-            if (i < 0) i = find(d.name, '.' + host, '/');
+            let i = find(d.name, host, '/', d.storeId);
+            if (i < 0) i = find(d.name, '.' + host, '/', d.storeId);
             if (i < 0) return null;   // already gone, as the browser reports it
             const [c] = jar.splice(i, 1);
             fire('explicit', true, c);
@@ -111,8 +133,9 @@
         },
         async set(d) {
             const domain = d.domain ?? new URL(d.url).hostname;
-            const i = find(d.name, domain, d.path);
-            const c = { ...(i >= 0 ? jar[i] : mk(d.name, domain)), value: d.value, expirationDate: d.expirationDate, session: !d.expirationDate };
+            const i = find(d.name, domain, d.path, d.storeId);
+            const c = { ...(i >= 0 ? jar[i] : mk(d.name, domain)), value: d.value, expirationDate: d.expirationDate, session: !d.expirationDate,
+                        storeId: d.storeId ?? DEFAULT_STORE };
             if (i >= 0) {
                 const old = jar[i];
                 jar[i] = c;
@@ -123,11 +146,11 @@
             fire('explicit', false, c);
             return c;
         },
-        siteSet(name, domain, seconds) {
+        siteSet(name, domain, seconds, storeId) {
             return cookies.set({
                 url: 'https://' + domain.replace(/^\./, '') + '/', name, value: 'new',
                 domain: domain.startsWith('.') ? domain : undefined, path: '/',
-                expirationDate: seconds ? Date.now() / 1000 + seconds : undefined,
+                expirationDate: seconds ? Date.now() / 1000 + seconds : undefined, storeId,
             });
         },
         jar,

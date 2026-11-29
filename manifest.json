@@ -1,6 +1,6 @@
 {
     "name": "CookieCutter",
-    "version": "1.7.5",
+    "version": "1.8.0",
     "description": "__MSG_extDescription__",
     "manifest_version": 3,
     "default_locale": "en",

@@ -46,8 +46,11 @@
     B.cookies.onChanged.fire({ cause: 'expired', removed: true, cookie: B.cookies.jar[0] }); await tick(600);
     T.eq('expiry event counts as removed and expired', [S().removed, S().expired], [2, 1]);   // 1 from the startup sweep
 
+    const stampOf = (name) => Object.entries(B.storage.local.data.lastSet).find(([k]) => k.startsWith(name + '||'))?.[1];
+    const cartStamp = stampOf('cart');
     const capped = await B.runtime.sendMessage({ type: 'capAll', maxAgeDays: 7 }); await tick(600);
     T.eq('Apply Now cuts to the requested limit', [capped, days('track'), days('fresh'), days('kept2')], [{ count: 2 }, 7, 7, 500]);
+    T.eq('Apply Now does not restart a session cookie\'s clock', stampOf('cart'), cartStamp);
     const deleted = await B.runtime.sendMessage({ type: 'deleteOverMaxAge', maxAgeDays: 1 }); await tick(600);
     T.eq('Delete removes everything over the limit, keeping exempt and session cookies', [deleted, jar()], [{ count: 3 }, ['kept', 'cart', 'kept2']]);
 

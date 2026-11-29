@@ -367,8 +367,6 @@ canvas {
 :root[dir="rtl"] .switch input:checked + .slider::before { transform: translateX(-14px); }
 .switch input:focus-visible + .slider { outline: 1px solid var(--accent); outline-offset: 1px; }
 
-/* Leave-alone list */
-
 /* Legend */
 
 .legend {
@@ -676,7 +674,8 @@ canvas {
     display: flex;
     align-items: baseline;
     gap: 8px;
-    padding: 4px 12px 4px 22px;
+    padding: 4px 12px;
+    padding-inline-start: 22px;
     border-bottom: 1px solid var(--border);
     min-width: 0;
 }

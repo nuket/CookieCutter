@@ -118,9 +118,15 @@ def run_test(server, work, name, size, firefox):
     cmd = [firefox, '--headless', '--no-remote', '--profile', profile, '--window-size=' + size.replace('x', ','),
            '--screenshot', os.path.join(work, name + '.png'),
            f'http://127.0.0.1:{server.port}/{name}.html']
+    # A throwaway browser must never put a crash dialog on the desktop: if
+    # it crashes, it should just die and fail the test.
+    env = {**os.environ, 'MOZ_CRASHREPORTER_DISABLE': '1'}
     started = time.monotonic()
     try:
-        subprocess.run(cmd, capture_output=True, timeout=HOLD_SECONDS + 60)
+        done = subprocess.run(cmd, capture_output=True, timeout=HOLD_SECONDS + 60, env=env)
+        if done.returncode != 0:
+            with server.lock:
+                server.lines.append(f'NOTE firefox exited with status {done.returncode}')
     except subprocess.TimeoutExpired:
         with server.lock:
             server.lines.append('FAIL firefox did not exit')

@@ -24,7 +24,7 @@
 // --------------------------------------------------------------------------
 
 import {
-    getAllCookies, removeCookies, exceedsMaxAge, cookieKey,
+    getAllCookies, storeIdsIn, removeCookies, exceedsMaxAge, cookieKey,
     domainInList, domainMatches, normalizeDomain, DEFAULT_SETTINGS, loadSettings,
 } from './cookie-utils.js';
 import { t, dayCount, localizeDocument, fillTemplate } from './i18n.js';
@@ -347,26 +347,38 @@ let exemptDomains = [];
 // Blocked domains: their cookies are deleted the moment they are set.
 let blockedDomains = [];
 
+// Relative times ("3d", "12m ago") are rewritten for every row once a
+// second, and there are only a few hundred distinct ones, so each is looked
+// up in the message catalogue once.
+const relCache = new Map();
+
+function rel(key, n) {
+    const id = n === undefined ? key : key + n;
+    let text = relCache.get(id);
+    if (text === undefined) relCache.set(id, text = t(key, n));
+    return text;
+}
+
 function timeAgo(ms) {
     const diff = Date.now() - ms;
-    if (diff < 10000)    return t('justNow');
-    if (diff < 60000)    return t('agoSeconds', Math.floor(diff / 1000));
-    if (diff < 3600000)  return t('agoMinutes', Math.floor(diff / 60000));
-    if (diff < 86400000) return t('agoHours',   Math.floor(diff / 3600000));
-    return t('agoDays', Math.floor(diff / 86400000));
+    if (diff < 10000)    return rel('justNow');
+    if (diff < 60000)    return rel('agoSeconds', Math.floor(diff / 1000));
+    if (diff < 3600000)  return rel('agoMinutes', Math.floor(diff / 60000));
+    if (diff < 86400000) return rel('agoHours',   Math.floor(diff / 3600000));
+    return rel('agoDays', Math.floor(diff / 86400000));
 }
 
 // Time until a cookie's expiry. Session cookies have none.
 function timeUntil(expirationSec) {
-    if (!expirationSec) return t('untilSession');
+    if (!expirationSec) return rel('untilSession');
     const diff = expirationSec * 1000 - Date.now();
-    if (diff <= 0)          return t('untilExpired');
-    if (diff < 60000)       return t('untilUnderMinute');
-    if (diff < 3600000)     return t('untilMinutes', Math.floor(diff / 60000));
-    if (diff < 172800000)   return t('untilHours',   Math.floor(diff / 3600000));    // < 2 days
-    if (diff < 5184000000)  return t('untilDays',    Math.floor(diff / 86400000));   // < 60 days
-    if (diff < 63072000000) return t('untilMonths',  Math.floor(diff / 2592000000)); // < 2 years
-    return t('untilYears', Math.floor(diff / 31536000000));
+    if (diff <= 0)          return rel('untilExpired');
+    if (diff < 60000)       return rel('untilUnderMinute');
+    if (diff < 3600000)     return rel('untilMinutes', Math.floor(diff / 60000));
+    if (diff < 172800000)   return rel('untilHours',   Math.floor(diff / 3600000));    // < 2 days
+    if (diff < 5184000000)  return rel('untilDays',    Math.floor(diff / 86400000));   // < 60 days
+    if (diff < 63072000000) return rel('untilMonths',  Math.floor(diff / 2592000000)); // < 2 years
+    return rel('untilYears', Math.floor(diff / 31536000000));
 }
 
 function lastSetOf(c) {
@@ -602,7 +614,7 @@ function computeSignature(cookies) {
 }
 
 async function loadCookies() {
-    lastCookies = await getAllCookies();
+    lastCookies = await getAllCookies(storeIdsIn(lastSet));
     const sig = computeSignature(lastCookies);
     if (sig === listSignature) return;
     listSignature = sig;
@@ -926,15 +938,21 @@ chrome.storage.onChanged.addListener((changes, area) => {
     if (changes.chartData)           chartData = changes.chartData.newValue ?? {};
     if (changes.domainLastModified)  domainLastModified = changes.domainLastModified.newValue ?? {};
     if (changes.lastSet)             lastSet = changes.lastSet.newValue ?? {};   // picked up by the ticker
-    if (changes.stats || changes.chartData) { wake(); scheduleReload(); }
+    if (changes.stats || changes.chartData) wake();
+    // The worker's own cuts are not counted as activity, so a pass that
+    // shortened cookies changes neither stats nor chart: the stamps it wrote
+    // are the only sign that the jar may look different now.
+    if (changes.stats || changes.chartData || changes.lastSet) scheduleReload();
 
-    // Settings changed (possibly from another side panel window).
+    // Settings changed, here or in another side panel window. A change to
+    // the domain lists made in this window was rendered when it was made.
     const changedSettings = {};
     for (const key of Object.keys(DEFAULT_SETTINGS)) {
         if (changes[key]) changedSettings[key] = changes[key].newValue ?? DEFAULT_SETTINGS[key];
     }
+    const listsBefore = JSON.stringify([exemptDomains, blockedDomains]);
     if (Object.keys(changedSettings).length) applySettingsToForm(changedSettings);
-    if (changedSettings.exemptDomains || changedSettings.blockedDomains) renderCookies(lastCookies);
+    if (JSON.stringify([exemptDomains, blockedDomains]) !== listsBefore) renderCookies(lastCookies);
 });
 
 // --------------------------------------------------------------------------
