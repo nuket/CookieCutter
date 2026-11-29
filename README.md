@@ -136,6 +136,18 @@ clear-on-sleep setting fires only on wake from sleep and on browser
 start, and the sidebar is opened with the toolbar button or the View →
 Sidebar menu rather than a side panel.
 
+## Tests
+
+```
+python3 test/run.py
+```
+
+A headless regression suite that needs only Python 3 and Firefox. It
+loads the real side panel and service worker against a stubbed browser
+API, drives them with cookie events, alarms and clicks, and checks the
+results. See [test/README.md](test/README.md) for how it works and what
+it covers.
+
 ## License
 
 CookieCutter is released under the MIT License; see [LICENSE](LICENSE).

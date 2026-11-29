@@ -1,0 +1,73 @@
+// @page panel
+// @window 520x2400
+// The side panel on its own against the stub's default jar; no worker. A
+// fake message listener stands in for it where an action needs an answer.
+import('./side-panel.js').then(async () => {
+    const { $, $$, tick } = T;
+    const B = browser;
+    await tick(150);
+
+    T.eq('document language and direction', [document.documentElement.lang, document.documentElement.dir], ['en-US', 'ltr']);
+    T.eq('hint carries the By Domain link', $('#hint #goto-by-domain')?.textContent, 'By Domain list');
+
+    const groups = () => $$('#cookie-list > .group').map(g => g.dataset.id + ':' + g.querySelector('.group-count').textContent);
+    T.eq('sections and counts', groups(), ['week:1', 'month:2', '2mo:1', '3mo:1', 'rest:3', 'session:2', 'unmodified:9', 'byDomain:6']);
+    T.eq('every cookie appears in three sections', $$('.cookie-item').length, 30);
+    T.eq('markup in a cookie name creates no elements', $$('.cookie-name b').length, 0);
+    T.check('markup in a cookie name is shown verbatim', $$('.cookie-name').some(e => e.textContent === '<b>x</b>&"'));
+    T.eq('By Domain roots', $$('.group[data-id="byDomain"] .domain-subgroup').map(g => g.dataset.id), [
+        'bydomain-embed.net', 'bydomain-example.com', 'bydomain-extremely-long-registrable-domain-name-example.com',
+        'bydomain-keep.me', 'bydomain-shop.co.uk', 'bydomain-weird.test']);
+    const expiry = $('.group[data-id="week"] .cookie-expiry');
+    T.eq('expiry cell rounds down to whole days', expiry.textContent, '2d');
+    T.check('expiry cell tooltip gives the date', expiry.title.startsWith('Expires '), expiry.title);
+
+    // Collapse and expand one section.
+    $('.group[data-id="byDomain"] > .group-header').click(); await tick();
+    T.eq('collapsed section hides its sub-groups',
+        [$$('.group[data-id="byDomain"] .domain-subgroup').length, $('.group[data-id="byDomain"] > .group-header').getAttribute('aria-expanded')], [0, 'false']);
+    $('.group[data-id="byDomain"] > .group-header').click(); await tick();
+    T.eq('expanded again', $$('.group[data-id="byDomain"] .domain-subgroup').length, 6);
+
+    // Leave alone from the list, undo from the section.
+    $('.domain-keep-btn[title*="shop.co.uk"]').click(); await tick(100);
+    T.eq('∞ stores the root domain', B.storage.local.data.exemptDomains, ['shop.co.uk']);
+    T.check('kept row is marked', $('.domain-subgroup[data-id="bydomain-shop.co.uk"]').classList.contains('kept'));
+    T.eq('∞ reads as pressed', $('.domain-subgroup.kept .domain-keep-btn').getAttribute('aria-pressed'), 'true');
+    T.eq('Left Alone section lists it with its cookie count',
+        $$('.group[data-id="leftAlone"] .domain-entry').map(r => [r.querySelector('.cookie-name').textContent, r.querySelector('.group-count').textContent]), [['shop.co.uk', '2']]);
+    $('.group[data-id="leftAlone"] .domain-entry .domain-keep-btn').click(); await tick(100);
+    T.eq('section ∞ removes the entry and the empty section', [B.storage.local.data.exemptDomains, $$('.group[data-id="leftAlone"]').length], [[], 0]);
+
+    // Add through the field, with junk around the name.
+    $('#exempt-input').value = ' https://Keep.Me/path?x=1 ';
+    $('#exempt-add').click(); await tick(100);
+    T.eq('field input is normalised to a bare host', B.storage.local.data.exemptDomains, ['keep.me']);
+    T.eq('field is cleared after adding', $('#exempt-input').value, '');
+
+    // ✕ deletes every cookie under a root domain.
+    const before = B.cookies.jar.length;
+    $('.group[data-id="byDomain"] .domain-delete-btn[title*="embed.net"]').click(); await tick(200);
+    T.eq('✕ removed the root domain\'s cookies', before - B.cookies.jar.length, 1);
+
+    // Hint link, expand all, collapse all.
+    $('#goto-by-domain').click(); await tick();
+    T.eq('hint link opens By Domain alone', $$('#cookie-list > .group > .group-header[aria-expanded="true"]').map(b => b.closest('.group').dataset.id), ['byDomain']);
+    T.eq('its sub-groups stay collapsed', $$('.group[data-id="byDomain"] .domain-subgroup .group-items').length, 0);
+    $('#expand-all').click(); await tick();
+    T.eq('expand all opens everything', $$('.group-header[aria-expanded="false"]').length, 0);
+    $('#collapse-all').click(); await tick();
+    T.eq('collapse all closes everything', $$('.group-header[aria-expanded="true"]').length, 0);
+
+    // Two-step delete with a max age typed but not blurred.
+    B.runtime.onMessage.addListener((msg, _sender, respond) => { respond({ count: 4 }); return true; });
+    $('#max-age').value = '30';
+    $('#max-age').dispatchEvent(new Event('input'));
+    T.eq('Apply tooltip quotes the typed value', $('#apply-max-age').title, "Shorten all cookies' max-age to 30 days, right now.");
+    $('#delete-over-max-age').click(); await tick();
+    T.eq('first click arms the button with the count', [$('#delete-over-max-age').textContent, $('#max-age-status').textContent], ['Delete 4?', 'Click again to confirm']);
+    $('#delete-over-max-age').click(); await tick(100);
+    T.eq('second click runs it and reports', $('#max-age-status').textContent, 'Deleted 4');
+    T.eq('typed max age was saved before the action', B.storage.local.data.maxAgeDays, 30);
+    T.done();
+});
