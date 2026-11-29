@@ -55,14 +55,18 @@ on a laptop.
 the automatic rules above, and Apply Now and Delete Now skip them too.
 Add a domain by typing it, or click the **∞** button on a domain in the
 _By Domain_ list. A listed domain covers all its subdomains. The ✕ button
-on a domain group still deletes its cookies when you ask.
+on a domain group still deletes its cookies when you ask. The list itself
+appears as a _Left Alone_ section at the bottom of the cookie list, with
+the number of cookies each entry covers; click an entry's **∞** button to
+start ageing its cookies again.
 
 **Blocked.** Domains listed here may not keep cookies at all: everything
 they have is deleted when you add them, and any cookie they set later is
 deleted the moment it appears. Add a domain by typing it, or click the
-**⊘** button on a domain in the _By Domain_ list. A domain is either left
-alone or blocked, never both; adding it to one list drops it from the
-other. Note that a blocked site can still read a cookie in the instant
+**⊘** button on a domain in the _By Domain_ list. The list appears as a
+_Blocked_ section at the bottom of the cookie list; click an entry's
+**⊘** button to unblock it. A domain is either left alone or blocked,
+never both; adding it to one list drops it from the other. Note that a blocked site can still read a cookie in the instant
 before the extension removes it, so this is a cleanup rule rather than a
 browser-level block.
 

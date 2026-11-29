@@ -146,6 +146,9 @@
   "byDomain": {
     "message": "Par domaine"
   },
+  "leftAlone": {
+    "message": "Non touchés"
+  },
   "noName": {
     "message": "(sans nom)"
   },
@@ -263,14 +266,6 @@
       }
     }
   },
-  "stopLeavingAloneTip": {
-    "message": "Ne plus protéger $DOMAIN$",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
-  },
   "blockedLabel": {
     "message": "Bloqués"
   },
@@ -287,14 +282,6 @@
   },
   "blockOnTip": {
     "message": "Bloqué : cliquez pour autoriser à nouveau ce domaine à définir des cookies"
-  },
-  "stopBlockingTip": {
-    "message": "Ne plus bloquer $DOMAIN$",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
   },
   "working": {
     "message": "En cours…"

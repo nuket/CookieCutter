@@ -369,40 +369,6 @@ canvas {
 
 /* Leave-alone list */
 
-.exempt-list {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 0 16px;
-}
-
-.exempt-list:empty { display: none; }
-
-.exempt-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 1px 4px 1px 8px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-size: 14px;
-    color: var(--text);
-}
-
-.exempt-remove {
-    background: none;
-    border: none;
-    color: var(--dim);
-    font-size: 13px;
-    cursor: pointer;
-    padding: 0 3px;
-    line-height: 1;
-}
-
-.exempt-remove:hover { color: var(--red); }
-
 /* Legend */
 
 .legend {
@@ -713,6 +679,56 @@ canvas {
     padding: 4px 12px 4px 22px;
     border-bottom: 1px solid var(--border);
     min-width: 0;
+}
+
+/* Rows in the Left Alone and Blocked sections: a domain from the list
+   and the button that takes it off the list again. */
+.domain-entry {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    padding-inline-start: 22px;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+}
+
+.domain-entry .cookie-name {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.domain-entry .group-count {
+    align-self: center;
+}
+
+.domain-entry .domain-keep-btn,
+.domain-entry .domain-block-btn {
+    border-bottom: none;
+}
+
+.domain-entry.kept .domain-keep-btn {
+    color: var(--green);
+    background: color-mix(in srgb, var(--green) 12%, var(--bg));
+}
+
+.domain-entry.blocked .domain-block-btn {
+    color: var(--red);
+    background: color-mix(in srgb, var(--red) 12%, var(--bg));
+}
+
+/* Hover previews the result: ageing resumes (red), cookies allowed (green). */
+.domain-entry.kept .domain-keep-btn:hover {
+    color: var(--red);
+    background: color-mix(in srgb, var(--red) 12%, var(--bg));
+}
+
+.domain-entry.blocked .domain-block-btn:hover {
+    color: var(--green);
+    background: color-mix(in srgb, var(--green) 14%, var(--bg));
 }
 
 .cookie-item:last-child {

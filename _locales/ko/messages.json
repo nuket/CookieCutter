@@ -146,6 +146,9 @@
   "byDomain": {
     "message": "도메인별"
   },
+  "leftAlone": {
+    "message": "그대로 둠"
+  },
   "noName": {
     "message": "(이름 없음)"
   },
@@ -263,14 +266,6 @@
       }
     }
   },
-  "stopLeavingAloneTip": {
-    "message": "$DOMAIN$ 보호 해제",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
-  },
   "blockedLabel": {
     "message": "차단됨"
   },
@@ -287,14 +282,6 @@
   },
   "blockOnTip": {
     "message": "차단됨: 클릭하면 이 도메인이 다시 쿠키를 설정할 수 있습니다"
-  },
-  "stopBlockingTip": {
-    "message": "$DOMAIN$ 차단 해제",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
   },
   "working": {
     "message": "처리 중…"

@@ -146,6 +146,9 @@
   "byDomain": {
     "message": "حسب النطاق"
   },
+  "leftAlone": {
+    "message": "متروكة"
+  },
   "noName": {
     "message": "(بلا اسم)"
   },
@@ -263,14 +266,6 @@
       }
     }
   },
-  "stopLeavingAloneTip": {
-    "message": "إيقاف حماية $DOMAIN$",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
-  },
   "blockedLabel": {
     "message": "محظور"
   },
@@ -287,14 +282,6 @@
   },
   "blockOnTip": {
     "message": "محظور: انقر للسماح لهذا النطاق بتعيين ملفات تعريف الارتباط مجددًا"
-  },
-  "stopBlockingTip": {
-    "message": "إيقاف حظر $DOMAIN$",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
   },
   "working": {
     "message": "جارٍ العمل…"

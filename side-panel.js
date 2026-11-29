@@ -548,6 +548,22 @@ function renderCookies(cookies) {
             }))));
     }
 
+    // Left Alone and Blocked: the domain lists themselves. Each entry shows
+    // how many cookies it currently covers and the button that undoes it.
+    const listSection = (id, label, domains, cls, btnClass, tip, icon, undo) => {
+        if (domains.length === 0) return;
+        sections.push(group(id, label, domains.length, () => el('ul', { className: 'group-items' },
+            ...domains.map(d => el('li', { className: 'domain-entry ' + cls },
+                el('span', { className: 'cookie-name', title: d }, d),
+                el('span', { className: 'group-count' }, String(cookies.filter(c => domainMatches(c.domain, d)).length)),
+                el('button', { className: btnClass, 'aria-pressed': true, title: tip, on: { click: () => undo(d) } }, icon()),
+            )))));
+    };
+    listSection('leftAlone', t('leftAlone'), exemptDomains, 'kept', 'domain-keep-btn', t('keepOnTip'),
+        () => '∞', removeExempt);
+    listSection('blocked', t('blockedLabel'), blockedDomains, 'blocked', 'domain-block-btn', t('blockOnTip'),
+        () => el('span', { className: 'block-icon' }), removeBlocked);
+
     cookieListEl.replaceChildren(...sections);
 }
 
@@ -602,7 +618,7 @@ document.getElementById('expand-all').addEventListener('click', () => {
 // rendered because their parent is collapsed.
 function collapseEverything() {
     for (const g of GROUPS) collapsedGroups.add(g.id);
-    for (const id of ['recent', 'unmodified', 'byDomain']) collapsedGroups.add(id);
+    for (const id of ['recent', 'unmodified', 'byDomain', 'leftAlone', 'blocked']) collapsedGroups.add(id);
     for (const c of lastCookies) {
         collapsedGroups.add('recent-' + c.domain);
         collapsedGroups.add('unmod-' + c.domain);
@@ -634,10 +650,8 @@ const deleteBtn    = document.getElementById('delete-over-max-age');
 const statusEl     = document.getElementById('max-age-status');
 const exemptInput   = document.getElementById('exempt-input');
 const exemptAddBtn  = document.getElementById('exempt-add');
-const exemptListEl  = document.getElementById('exempt-list');
 const blockedInput  = document.getElementById('blocked-input');
 const blockedAddBtn = document.getElementById('blocked-add');
-const blockedListEl = document.getElementById('blocked-list');
 let   statusTimer   = null;
 
 // Number and switch inputs bound 1:1 to a settings key in storage.local.
@@ -687,11 +701,8 @@ function applySettingsToForm(s) {
     for (const [key, input] of Object.entries(switchFields)) {
         if (s[key] !== undefined) input.checked = Boolean(s[key]);
     }
-    if (s.exemptDomains !== undefined || s.blockedDomains !== undefined) {
-        if (s.exemptDomains  !== undefined) exemptDomains  = s.exemptDomains;
-        if (s.blockedDomains !== undefined) blockedDomains = s.blockedDomains;
-        renderDomainLists();
-    }
+    if (s.exemptDomains  !== undefined) exemptDomains  = s.exemptDomains;
+    if (s.blockedDomains !== undefined) blockedDomains = s.blockedDomains;
 }
 
 loadSettings().then((s) => {
@@ -710,25 +721,13 @@ settingsEl.addEventListener('toggle', () => {
 
 // ---- Leave-alone and blocked domains ----
 
-function renderDomainChips(listEl, domains, tip, onRemove) {
-    listEl.replaceChildren(...domains.map(d =>
-        el('li', { className: 'exempt-chip' },
-            el('span', {}, d),
-            el('button', { className: 'exempt-remove', title: tip(d), on: { click: () => onRemove(d) } }, '✕'),
-        )));
-}
-
-function renderDomainLists() {
-    renderDomainChips(exemptListEl,  exemptDomains,  d => t('stopLeavingAloneTip', d), removeExempt);
-    renderDomainChips(blockedListEl, blockedDomains, d => t('stopBlockingTip', d),     removeBlocked);
-}
-
+// Both lists are shown as sections of the cookie list, so a change
+// re-renders it.
 function setDomainLists(next) {
     const clean = (list) => [...new Set(list)].sort();
     exemptDomains  = clean(next.exemptDomains  ?? exemptDomains);
     blockedDomains = clean(next.blockedDomains ?? blockedDomains);
     chrome.storage.local.set({ exemptDomains, blockedDomains });
-    renderDomainLists();
     renderCookies(lastCookies);
 }
 

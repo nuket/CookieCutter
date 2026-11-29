@@ -146,6 +146,9 @@
   "byDomain": {
     "message": "Verkkotunnuksittain"
   },
+  "leftAlone": {
+    "message": "Rauhaan jätetyt"
+  },
   "noName": {
     "message": "(ei nimeä)"
   },
@@ -263,14 +266,6 @@
       }
     }
   },
-  "stopLeavingAloneTip": {
-    "message": "Lopeta verkkotunnuksen $DOMAIN$ suojaaminen",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
-  },
   "blockedLabel": {
     "message": "Estetyt"
   },
@@ -287,14 +282,6 @@
   },
   "blockOnTip": {
     "message": "Estetty: napsauta, jos haluat sallia tämän verkkotunnuksen asettaa evästeitä uudelleen"
-  },
-  "stopBlockingTip": {
-    "message": "Lopeta verkkotunnuksen $DOMAIN$ estäminen",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
   },
   "working": {
     "message": "Työskennellään…"

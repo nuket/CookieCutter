@@ -146,6 +146,9 @@
   "byDomain": {
     "message": "По домену"
   },
+  "leftAlone": {
+    "message": "Нетронутые"
+  },
   "noName": {
     "message": "(без имени)"
   },
@@ -263,14 +266,6 @@
       }
     }
   },
-  "stopLeavingAloneTip": {
-    "message": "Перестать защищать $DOMAIN$",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
-  },
   "blockedLabel": {
     "message": "Заблокированные"
   },
@@ -287,14 +282,6 @@
   },
   "blockOnTip": {
     "message": "Заблокировано: нажмите, чтобы снова разрешить этому домену устанавливать cookie"
-  },
-  "stopBlockingTip": {
-    "message": "Перестать блокировать $DOMAIN$",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
   },
   "working": {
     "message": "Выполняется…"

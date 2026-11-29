@@ -146,6 +146,9 @@
   "byDomain": {
     "message": "Po domeni"
   },
+  "leftAlone": {
+    "message": "Nedirnuto"
+  },
   "noName": {
     "message": "(bez naziva)"
   },
@@ -263,14 +266,6 @@
       }
     }
   },
-  "stopLeavingAloneTip": {
-    "message": "Prestani štititi $DOMAIN$",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
-  },
   "blockedLabel": {
     "message": "Blokirano"
   },
@@ -287,14 +282,6 @@
   },
   "blockOnTip": {
     "message": "Blokirano: kliknite da ova domena opet smije postavljati kolačiće"
-  },
-  "stopBlockingTip": {
-    "message": "Prestani blokirati $DOMAIN$",
-    "placeholders": {
-      "domain": {
-        "content": "$1"
-      }
-    }
   },
   "working": {
     "message": "Radim…"
