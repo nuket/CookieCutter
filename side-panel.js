@@ -4,7 +4,7 @@
 // --------------------------------------------------------------------------
 
 import {
-    getAllCookies, removeCookie, exceedsMaxAge, cookieKey,
+    getAllCookies, removeCookies, exceedsMaxAge, cookieKey,
     isExempt, domainMatches, normalizeDomain, DEFAULT_SETTINGS, loadSettings,
 } from './cookie-utils.js';
 import { t, dayCount, localizeDocument, fillTemplate } from './i18n.js';
@@ -36,19 +36,33 @@ fillTemplate(document.getElementById('footer'), t('footer'), {
 });
 
 // --------------------------------------------------------------------------
+// DOM builder
+// --------------------------------------------------------------------------
+
+// el('span', { className, title, dataset: {...}, 'aria-x': v, on: { click } }, ...children)
+// Children are nodes or strings; null and undefined are skipped. Text only
+// ever lands via textContent / text nodes, never via innerHTML.
+function el(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+        if (k === 'dataset')       Object.assign(node.dataset, v);
+        else if (k === 'on')       for (const [ev, fn] of Object.entries(v)) node.addEventListener(ev, fn);
+        else if (k.includes('-'))  node.setAttribute(k, v);
+        else                       node[k] = v;
+    }
+    node.append(...children.filter(c => c != null));
+    return node;
+}
+
+// --------------------------------------------------------------------------
 // Stats counters
 // --------------------------------------------------------------------------
 
 const displayed = { active: 0, added: 0, updated: 0, removed: 0, expired: 0 };
 const target    = { active: 0, added: 0, updated: 0, removed: 0, expired: 0 };
 
-const valEls = {
-    active:  document.getElementById('val-active'),
-    added:   document.getElementById('val-added'),
-    updated: document.getElementById('val-updated'),
-    removed: document.getElementById('val-removed'),
-    expired: document.getElementById('val-expired'),
-};
+const valEls = Object.fromEntries(
+    Object.keys(displayed).map(key => [key, document.getElementById('val-' + key)]));
 
 function updateDOM() {
     for (const key of Object.keys(displayed)) {
@@ -132,13 +146,11 @@ function drawChart() {
     const W = canvasW;
     const H = canvasH;
 
-    // Clear to background colour.
     ctx.clearRect(0, 0, W, H);
 
     const nowMs    = Date.now();
     const nowSec   = Math.floor(nowMs / 1000);
     const fraction = (nowMs % 1000) / 1000;
-
 
     // Build visible bucket array: index 0 = newest, index 59 = oldest.
     const buckets = [];
@@ -150,8 +162,8 @@ function drawChart() {
     // Find the maximum combined value for y-scaling.
     let maxTotal = 0;
     for (const b of buckets) {
-        const t = b.added + b.updated + b.removed;
-        if (t > maxTotal) maxTotal = t;
+        const total = b.added + b.updated + b.removed;
+        if (total > maxTotal) maxTotal = total;
     }
     const { scale, tick } = niceScale(maxTotal);
 
@@ -296,15 +308,21 @@ function lastSetOf(c) {
     return lastSet[cookieKey(c)] ?? domainLastModified[c.domain];
 }
 
-function timeCell(c) {
-    const ts = lastSetOf(c);
-    return `<span class="cookie-time" data-key="${escapeHTML(cookieKey(c))}">${ts ? timeAgo(ts) : ''}</span>`;
-}
-
-function expiryCell(c) {
+// One list row. The time and expiry cells carry data attributes so the
+// ticker can refresh them in place each second.
+function cookieRow(c, { sub = false, domain = false, time = true } = {}) {
+    const ts  = lastSetOf(c);
     const exp = c.expirationDate ?? 0;
-    const tip = exp ? t('expiresAt', new Date(exp * 1000).toLocaleString()) : t('sessionNoExpiry');
-    return `<span class="cookie-expiry" data-exp="${exp}" title="${escapeHTML(tip)}">${timeUntil(exp)}</span>`;
+    return el('li', { className: sub ? 'cookie-item subitem' : 'cookie-item' },
+        el('span', { className: 'cookie-name' }, c.name || t('noName')),
+        domain ? el('span', { className: 'cookie-domain' }, c.domain || '') : null,
+        time   ? el('span', { className: 'cookie-time', dataset: { key: cookieKey(c) } }, ts ? timeAgo(ts) : '') : null,
+        el('span', {
+            className: 'cookie-expiry',
+            dataset:   { exp },
+            title:     exp ? t('expiresAt', new Date(exp * 1000).toLocaleString()) : t('sessionNoExpiry'),
+        }, timeUntil(exp)),
+    );
 }
 
 // Tracks which groups the user has collapsed.
@@ -313,12 +331,54 @@ const collapsedGroups = new Set();
 // Last fetched cookie list, cached so toggling groups doesn't re-fetch.
 let lastCookies = [];
 
-function escapeHTML(str) {
-    return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+function toggleGroup(id) {
+    if (!collapsedGroups.delete(id)) collapsedGroups.add(id);
+    renderCookies(lastCookies);
+}
+
+// A collapsible group: a header button (chevron, label, optional time,
+// count) plus the body when open. Sub-groups get extra buttons beside the
+// header. `body` is a function so a collapsed group builds nothing.
+function group(id, label, count, body, { sub = false, time = null, buttons = [] } = {}) {
+    const open   = !collapsedGroups.has(id);
+    const header = el('button', { className: 'group-header', 'aria-expanded': open, on: { click: () => toggleGroup(id) } },
+        el('span', { className: 'group-toggle' }),
+        el('span', { className: 'group-label' }, label),
+        time ? el('span', { className: 'group-time', dataset: { domain: time.domain } }, timeAgo(time.ts)) : null,
+        el('span', { className: 'group-count' }, String(count)),
+    );
+    return el('div', { className: sub ? 'group domain-subgroup' : 'group', dataset: { id } },
+        sub ? el('div', { className: 'domain-header-row' }, header, ...buttons) : header,
+        open ? body() : null,
+    );
+}
+
+const rowList   = (cookies, opts) => el('ul',  { className: 'group-items' },      ...cookies.map(c => cookieRow(c, opts)));
+const subgroups = (nodes)         => el('div', { className: 'domain-subgroups' }, ...nodes);
+
+function byName(a, b)       { return a.name.localeCompare(b.name); }
+function byDomainName(a, b) { return a.domain.localeCompare(b.domain) || byName(a, b); }
+
+// Collect cookies into { key: [cookies] } by the given key function.
+function groupBy(cookies, keyOf) {
+    const out = {};
+    for (const c of cookies) (out[keyOf(c)] ??= []).push(c);
+    return out;
+}
+
+// Delete button on a domain sub-group. The delete runs immediately; the
+// fade is purely cosmetic. A storage update may re-render the list
+// (replacing this element) before any transition finishes, so the delete
+// is never gated on transitionend.
+function deleteButton(label, cookiesOf) {
+    return el('button', {
+        className: 'domain-delete-btn',
+        title:     t('deleteDomainTip', label),
+        on: { click: (e) => {
+            e.currentTarget.closest('.domain-subgroup').classList.add('deleting');
+            removeCookies(cookiesOf(), 'side panel');
+        } },
+    }, '✕');
 }
 
 // Known two-part TLDs that need three labels to identify a registrable domain.
@@ -356,262 +416,86 @@ function rootDomain(domain) {
     return parts.slice(-take).join('.');
 }
 
-async function removeCookies(cookies) {
-    for (const cookie of cookies) {
-        try {
-            await removeCookie(cookie);
-        } catch (e) {
-            console.warn('removeCookies failed for', cookie.name, e);
-        }
-    }
-}
-
-async function deleteDomainCookies(domain) {
-    await removeCookies(lastCookies.filter(c => c.domain === domain));
-}
-
-async function deleteRootDomainCookies(root) {
-    await removeCookies(lastCookies.filter(c => rootDomain(c.domain) === root));
-}
-
 function renderCookies(cookies) {
-    const nowSec = Date.now() / 1000;
-
-    // Bucket cookies into groups.
-    const buckets = Object.fromEntries(GROUPS.map(g => [g.id, []]));
-
-    for (const c of cookies) {
-        if (!c.expirationDate) {
-            buckets['session'].push(c);
-            continue;
-        }
-        const days = (c.expirationDate - nowSec) / 86400;
-        for (const g of GROUPS) {
-            if (g.session) continue;
-            if (days >= g.minDays && days < g.maxDays) {
-                buckets[g.id].push(c);
-                break;
-            }
-        }
-    }
-
-    // Sort: expiring groups by soonest first; session by domain then name.
-    for (const g of GROUPS) {
-        if (g.session) {
-            buckets[g.id].sort((a, b) =>
-                a.domain.localeCompare(b.domain) || a.name.localeCompare(b.name));
-        } else {
-            buckets[g.id].sort((a, b) => (a.expirationDate ?? 0) - (b.expirationDate ?? 0));
-        }
-    }
+    const nowSec   = Date.now() / 1000;
+    const sections = [];
 
     // Recently modified: up to 50 cookies from the most recently active domains.
-    let recentHtml = '';
-    const modifiedDomains = Object.entries(domainLastModified)
-        .sort(([, a], [, b]) => b - a);   // newest first
-
-    if (modifiedDomains.length > 0) {
-        // Pre-bucket all cookies by domain.
-        const cookiesByDomain = {};
-        for (const c of cookies) {
-            (cookiesByDomain[c.domain] = cookiesByDomain[c.domain] ?? []).push(c);
-        }
-
-        const recentDomains = [];
-        let recentTotal = 0;
-        for (const [domain, ts] of modifiedDomains) {
-            if (recentTotal >= 50) break;
-            const items = (cookiesByDomain[domain] ?? [])
-                .sort((a, b) => a.name.localeCompare(b.name))
-                .slice(0, 50 - recentTotal);
-            if (items.length === 0) continue;
-            recentDomains.push({ domain, ts, items });
-            recentTotal += items.length;
-        }
-
-        if (recentDomains.length > 0) {
-            const outerOpen = !collapsedGroups.has('recent');
-            const subgroupsHtml = recentDomains.map(({ domain, ts, items }) => {
-                const domId   = 'recent-' + domain;
-                const domOpen = !collapsedGroups.has(domId);
-                const rows = items.map(c =>
-                    `<li class="cookie-item subitem">` +
-                    `<span class="cookie-name">${escapeHTML(c.name || t('noName'))}</span>` +
-                    timeCell(c) + expiryCell(c) +
-                    `</li>`
-                ).join('');
-                return `<div class="group domain-subgroup" data-id="${escapeHTML(domId)}">` +
-                    `<div class="domain-header-row">` +
-                        `<button class="group-header" aria-expanded="${domOpen}">` +
-                            `<span class="group-toggle"></span>` +
-                            `<span class="group-label">${escapeHTML(domain)}</span>` +
-                            `<span class="group-time" data-domain="${escapeHTML(domain)}">${timeAgo(ts)}</span>` +
-                            `<span class="group-count">${items.length}</span>` +
-                        `</button>` +
-                        `<button class="domain-delete-btn" data-domain="${escapeHTML(domain)}" title="${escapeHTML(t('deleteDomainTip', domain))}">✕</button>` +
-                    `</div>` +
-                    (domOpen ? `<ul class="group-items">${rows}</ul>` : '') +
-                    `</div>`;
-            }).join('');
-
-            recentHtml = `<div class="group" data-id="recent">` +
-                `<button class="group-header" aria-expanded="${outerOpen}">` +
-                    `<span class="group-toggle"></span>` +
-                    `<span class="group-label">${escapeHTML(t('recentlyModified'))}</span>` +
-                    `<span class="group-count">${recentTotal}</span>` +
-                `</button>` +
-                (outerOpen ? `<div class="domain-subgroups">${subgroupsHtml}</div>` : '') +
-                `</div>`;
-        }
+    const cookiesByDomain = groupBy(cookies, c => c.domain);
+    const recentDomains   = [];
+    let   recentTotal     = 0;
+    for (const [domain, ts] of Object.entries(domainLastModified).sort(([, a], [, b]) => b - a)) {
+        if (recentTotal >= 50) break;
+        const items = (cookiesByDomain[domain] ?? []).sort(byName).slice(0, 50 - recentTotal);
+        if (items.length === 0) continue;
+        recentDomains.push({ domain, ts, items });
+        recentTotal += items.length;
+    }
+    if (recentDomains.length > 0) {
+        sections.push(group('recent', t('recentlyModified'), recentTotal, () => subgroups(
+            recentDomains.map(({ domain, ts, items }) =>
+                group('recent-' + domain, domain, items.length, () => rowList(items, { sub: true }), {
+                    sub: true, time: { domain, ts },
+                    buttons: [deleteButton(domain, () => lastCookies.filter(c => c.domain === domain))],
+                })))));
     }
 
-    let html = GROUPS.map(g => {
+    // Expiry groups: soonest first; session cookies by domain then name.
+    const buckets = Object.fromEntries(GROUPS.map(g => [g.id, []]));
+    for (const c of cookies) {
+        const days = c.expirationDate ? (c.expirationDate - nowSec) / 86400 : null;
+        const g = GROUPS.find(g => days === null ? g.session : !g.session && days >= g.minDays && days < g.maxDays);
+        if (g) buckets[g.id].push(c);
+    }
+    for (const g of GROUPS) {
         const items = buckets[g.id];
-        if (items.length === 0) return '';
-
-        const open = !collapsedGroups.has(g.id);
-        const rows = items.map(c =>
-            `<li class="cookie-item">` +
-            `<span class="cookie-name">${escapeHTML(c.name || t('noName'))}</span>` +
-            `<span class="cookie-domain">${escapeHTML(c.domain || '')}</span>` +
-            timeCell(c) + expiryCell(c) +
-            `</li>`
-        ).join('');
-
-        return `<div class="group" data-id="${g.id}">` +
-            `<button class="group-header" aria-expanded="${open}">` +
-                `<span class="group-toggle"></span>` +
-                `<span class="group-label">${escapeHTML(g.label)}</span>` +
-                `<span class="group-count">${items.length}</span>` +
-            `</button>` +
-            (open ? `<ul class="group-items">${rows}</ul>` : '') +
-            `</div>`;
-    }).join('');
+        if (items.length === 0) continue;
+        items.sort(g.session ? byDomainName : (a, b) => a.expirationDate - b.expirationDate);
+        sections.push(group(g.id, g.label, items.length, () => rowList(items, { domain: true })));
+    }
 
     // No activity seen: cookies from domains the extension has never seen
     // set, change or remove anything. Their only "last set" time would be
     // when the extension first saw them, so no time is shown.
-    const unmodifiedCookies = cookies.filter(c => !domainLastModified[c.domain]);
-    if (unmodifiedCookies.length > 0) {
-        // Group by domain, sort domains alphabetically.
-        const byDomain = {};
-        for (const c of unmodifiedCookies) {
-            (byDomain[c.domain] = byDomain[c.domain] ?? []).push(c);
-        }
-        const domains = Object.keys(byDomain).sort();
-
-        const outerOpen = !collapsedGroups.has('unmodified');
-
-        const subgroupsHtml = domains.map(domain => {
-            const items = byDomain[domain].sort((a, b) => a.name.localeCompare(b.name));
-            const domId  = 'unmod-' + domain;
-            const domOpen = !collapsedGroups.has(domId);
-            const rows = items.map(c =>
-                `<li class="cookie-item subitem">` +
-                `<span class="cookie-name">${escapeHTML(c.name || t('noName'))}</span>` +
-                expiryCell(c) +
-                `</li>`
-            ).join('');
-            return `<div class="group domain-subgroup" data-id="${escapeHTML(domId)}">` +
-                `<button class="group-header" aria-expanded="${domOpen}">` +
-                    `<span class="group-toggle"></span>` +
-                    `<span class="group-label">${escapeHTML(domain)}</span>` +
-                    `<span class="group-count">${items.length}</span>` +
-                `</button>` +
-                (domOpen ? `<ul class="group-items">${rows}</ul>` : '') +
-                `</div>`;
-        }).join('');
-
-        html += `<div class="group" data-id="unmodified">` +
-            `<button class="group-header" aria-expanded="${outerOpen}">` +
-                `<span class="group-toggle"></span>` +
-                `<span class="group-label">${escapeHTML(t('noActivitySeen'))}</span>` +
-                `<span class="group-count">${domains.length}</span>` +
-            `</button>` +
-            (outerOpen ? `<div class="domain-subgroups">${subgroupsHtml}</div>` : '') +
-            `</div>`;
+    const unmodified = groupBy(cookies.filter(c => !domainLastModified[c.domain]), c => c.domain);
+    const unmodifiedDomains = Object.keys(unmodified).sort();
+    if (unmodifiedDomains.length > 0) {
+        sections.push(group('unmodified', t('noActivitySeen'), unmodifiedDomains.length, () => subgroups(
+            unmodifiedDomains.map(domain => {
+                const items = unmodified[domain].sort(byName);
+                return group('unmod-' + domain, domain, items.length,
+                    () => rowList(items, { sub: true, time: false }), { sub: true });
+            }))));
     }
 
-    // By Domain: all cookies grouped by root domain (last two labels).
-    const byRootMap = {};
-    for (const c of cookies) {
-        const root = rootDomain(c.domain);
-        (byRootMap[root] = byRootMap[root] ?? []).push(c);
-    }
-    const rootDomains = Object.keys(byRootMap).sort();
-
+    // By Domain: all cookies grouped by registrable domain, with the
+    // "leave alone" toggle and a delete button per domain.
+    const byRoot      = groupBy(cookies, c => rootDomain(c.domain));
+    const rootDomains = Object.keys(byRoot).sort();
     if (rootDomains.length > 0) {
-        const outerOpen = !collapsedGroups.has('byDomain');
-
-        const subgroupsHtml = rootDomains.map(root => {
-            const items = byRootMap[root].sort((a, b) =>
-                a.domain.localeCompare(b.domain) || a.name.localeCompare(b.name));
-            const domId   = 'bydomain-' + root;
-            const domOpen = !collapsedGroups.has(domId);
-            const kept    = isExempt(root, exemptDomains);
-            const rows = items.map(c =>
-                `<li class="cookie-item subitem">` +
-                `<span class="cookie-name">${escapeHTML(c.name || t('noName'))}</span>` +
-                `<span class="cookie-domain">${escapeHTML(c.domain)}</span>` +
-                timeCell(c) + expiryCell(c) +
-                `</li>`
-            ).join('');
-            return `<div class="group domain-subgroup${kept ? ' kept' : ''}" data-id="${escapeHTML(domId)}">` +
-                `<div class="domain-header-row">` +
-                    `<button class="group-header" aria-expanded="${domOpen}">` +
-                        `<span class="group-toggle"></span>` +
-                        `<span class="group-label">${escapeHTML(root)}</span>` +
-                        `<span class="group-count">${items.length}</span>` +
-                    `</button>` +
-                    `<button class="domain-keep-btn" data-root-domain="${escapeHTML(root)}" aria-pressed="${kept}" ` +
-                        `title="${escapeHTML(kept ? t('keepOnTip') : t('keepOffTip', root))}">∞</button>` +
-                    `<button class="domain-delete-btn" data-root-domain="${escapeHTML(root)}" title="${escapeHTML(t('deleteDomainTip', root))}">✕</button>` +
-                `</div>` +
-                (domOpen ? `<ul class="group-items">${rows}</ul>` : '') +
-                `</div>`;
-        }).join('');
-
-        html += `<div class="group" data-id="byDomain">` +
-            `<button class="group-header" aria-expanded="${outerOpen}">` +
-                `<span class="group-toggle"></span>` +
-                `<span class="group-label">${escapeHTML(t('byDomain'))}</span>` +
-                `<span class="group-count">${rootDomains.length}</span>` +
-            `</button>` +
-            (outerOpen ? `<div class="domain-subgroups">${subgroupsHtml}</div>` : '') +
-            `</div>`;
+        sections.push(group('byDomain', t('byDomain'), rootDomains.length, () => subgroups(
+            rootDomains.map(root => {
+                const items = byRoot[root].sort(byDomainName);
+                const kept  = isExempt(root, exemptDomains);
+                const node  = group('bydomain-' + root, root, items.length,
+                    () => rowList(items, { sub: true, domain: true }), {
+                        sub: true,
+                        buttons: [
+                            el('button', {
+                                className:    'domain-keep-btn',
+                                'aria-pressed': kept,
+                                title:        kept ? t('keepOnTip') : t('keepOffTip', root),
+                                on:           { click: () => toggleExempt(root) },
+                            }, '∞'),
+                            deleteButton(root, () => lastCookies.filter(c => rootDomain(c.domain) === root)),
+                        ],
+                    });
+                node.classList.toggle('kept', kept);
+                return node;
+            }))));
     }
 
-    cookieListEl.innerHTML = recentHtml + html;
-
-    for (const btn of cookieListEl.querySelectorAll('.group-header')) {
-        btn.addEventListener('click', () => {
-            const id = btn.closest('.group').dataset.id;
-            if (collapsedGroups.has(id)) {
-                collapsedGroups.delete(id);
-            } else {
-                collapsedGroups.add(id);
-            }
-            renderCookies(lastCookies);
-        });
-    }
-
-    for (const btn of cookieListEl.querySelectorAll('.domain-keep-btn')) {
-        btn.addEventListener('click', () => toggleExempt(btn.dataset.rootDomain));
-    }
-
-    for (const btn of cookieListEl.querySelectorAll('.domain-delete-btn')) {
-        btn.addEventListener('click', () => {
-            // Delete immediately; the fade is purely cosmetic. A storage update
-            // may re-render the list (replacing this element) before any
-            // transition finishes, so never gate the delete on transitionend.
-            btn.closest('.domain-subgroup').classList.add('deleting');
-            if (btn.dataset.rootDomain !== undefined) {
-                deleteRootDomainCookies(btn.dataset.rootDomain);
-            } else {
-                deleteDomainCookies(btn.dataset.domain);
-            }
-        });
-    }
+    cookieListEl.replaceChildren(...sections);
 }
 
 async function loadCookies() {
@@ -733,15 +617,11 @@ settingsEl.addEventListener('toggle', () => {
 // ---- Leave-alone domains ----
 
 function renderExemptList() {
-    exemptListEl.innerHTML = exemptDomains.map(d =>
-        `<li class="exempt-chip">` +
-        `<span>${escapeHTML(d)}</span>` +
-        `<button class="exempt-remove" data-domain="${escapeHTML(d)}" title="${escapeHTML(t('stopLeavingAloneTip', d))}">✕</button>` +
-        `</li>`
-    ).join('');
-    for (const btn of exemptListEl.querySelectorAll('.exempt-remove')) {
-        btn.addEventListener('click', () => removeExempt(btn.dataset.domain));
-    }
+    exemptListEl.replaceChildren(...exemptDomains.map(d =>
+        el('li', { className: 'exempt-chip' },
+            el('span', {}, d),
+            el('button', { className: 'exempt-remove', title: t('stopLeavingAloneTip', d), on: { click: () => removeExempt(d) } }, '✕'),
+        )));
 }
 
 function saveExempt(list) {
@@ -793,6 +673,7 @@ function showStatus(text, isError = false) {
 // place and its own writes can be excluded from the activity counters.
 async function requestMaxAgeAction(type, doneKey) {
     const maxAgeDays = currentMaxAgeDays();
+    chrome.storage.local.set({ maxAgeDays });   // a typed value may not have blurred yet
     applyBtn.disabled = deleteBtn.disabled = true;
     showStatus(t('working'));
     try {

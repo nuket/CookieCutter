@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# Bundle the extension into a zip suitable for the Chrome Web Store
-# dashboard (and for addons.mozilla.org, which accepts the same layout).
-# Only the files the extension loads at runtime are included, with
-# manifest.json at the root of the archive as the stores require.
+# Bundle the extension into one zip for the Chrome Web Store and one for
+# addons.mozilla.org. Only the files the extension loads at runtime are
+# included, with manifest.json at the root of the archive as the stores
+# require.
+#
+# The checked-in manifest.json carries the keys for both browsers so an
+# unpacked load works in either. Each store's linter warns about the other
+# browser's keys, so the zips get a manifest trimmed to their own browser.
 #
 # Before zipping it checks that the manifest and every locale file parse,
 # that each file the manifest references exists, and that every string key
@@ -63,11 +67,7 @@ print(m['version'])
 PY
 )
 
-name="cookiecutter-${version}.zip"
-out="dist/${name}"
-
 files=(
-    manifest.json
     service-worker.js
     cookie-utils.js
     i18n.js
@@ -86,17 +86,17 @@ for f in "${files[@]}"; do
 done
 
 mkdir -p dist
-rm -f "$out"
+rm -f dist/cookiecutter-"${version}"-*.zip
 
 # Every entry gets the same timestamp: the HEAD commit time (SOURCE_DATE_EPOCH
 # convention), or the current time outside a git checkout. Entries are added
 # in sorted order with fixed permissions, so one commit always yields a
 # byte-identical zip.
 stamp=$(git log -1 --format=%ct 2>/dev/null || date +%s)
-SOURCE_DATE_EPOCH="$stamp" python3 - "$out" "${files[@]}" <<'PY'
-import os, sys, time, zipfile
+SOURCE_DATE_EPOCH="$stamp" python3 - "dist/cookiecutter-${version}" "${files[@]}" <<'PY'
+import copy, json, os, sys, time, zipfile
 
-out, *roots = sys.argv[1:]
+prefix, *roots = sys.argv[1:]
 epoch = int(os.environ['SOURCE_DATE_EPOCH'])
 # Zip stores local time with 2-second resolution and no zone; use UTC and
 # clamp to the format's 1980 floor.
@@ -111,16 +111,35 @@ for r in roots:
     else:
         paths.append(r)
 
-with zipfile.ZipFile(out, 'w') as z:
-    for p in sorted(paths):
-        info = zipfile.ZipInfo(p.replace(os.sep, '/'), date_time=stamp)
-        info.compress_type = zipfile.ZIP_DEFLATED
-        info.external_attr = 0o644 << 16
-        with open(p, 'rb') as fh:
-            z.writestr(info, fh.read(), compresslevel=9)
-print(f"{len(paths)} files stamped {time.strftime('%Y-%m-%d %H:%M:%S UTC', t)}")
+# Per-browser manifests: Chrome runs the service worker and uses the side
+# panel; Firefox runs background.scripts and uses sidebar_action.
+manifest = json.load(open('manifest.json', encoding='utf-8'))
+
+chrome = copy.deepcopy(manifest)
+del chrome['background']['scripts']
+del chrome['sidebar_action']
+del chrome['browser_specific_settings']
+
+firefox = copy.deepcopy(manifest)
+del firefox['background']['service_worker']
+del firefox['side_panel']
+firefox['permissions'] = [p for p in firefox['permissions'] if p != 'sidePanel']
+
+def add(z, name, data):
+    info = zipfile.ZipInfo(name, date_time=stamp)
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.external_attr = 0o644 << 16
+    z.writestr(info, data, compresslevel=9)
+
+for target, m in (('chrome', chrome), ('firefox', firefox)):
+    out = f"{prefix}-{target}.zip"
+    with zipfile.ZipFile(out, 'w') as z:
+        add(z, 'manifest.json', json.dumps(m, indent=4, ensure_ascii=False).encode('utf-8') + b'\n')
+        for p in sorted(paths):
+            with open(p, 'rb') as fh:
+                add(z, p.replace(os.sep, '/'), fh.read())
+    print(f"Wrote {out}  ({len(paths) + 1} files, {os.path.getsize(out) // 1024} KB)")
+print(f"Version {manifest['version']}, entries stamped {time.strftime('%Y-%m-%d %H:%M:%S UTC', t)}")
 PY
 
-size=$(du -h "$out" | cut -f1)
-echo "Wrote $out  (version $version, $size)"
 echo "Locales: $(ls _locales | tr '\n' ' ')"

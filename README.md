@@ -71,14 +71,21 @@ Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian,
 Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese (Brazil and
 Portugal), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish
 (Spain and Latin America), Swedish, Thai, Turkish, Ukrainian, Urdu and
-Vietnamese. Arabic, Hebrew, Persian and Urdu lay the panel out right-to-left. Strings live in `_locales/<lang>/messages.json`; English
-is the fallback. The translations were machine-assisted, so corrections
+Vietnamese. Arabic, Hebrew, Persian and Urdu lay the panel out right-to-left.
+
+Strings live in `_locales/<lang>/messages.json`; English
+is the fallback.
+
+The translations were machine-assisted, so corrections
 from native speakers are very welcome.
 
 ## Installation
 
 CookieCutter is not published to any extension store, so it must be loaded
 from the repository folder. One manifest serves Chrome, Edge, and Firefox.
+`./package.sh` builds the store uploads in `dist/`: one zip for the Chrome
+Web Store and one for addons.mozilla.org, each with a manifest trimmed to
+that browser's keys.
 
 ### Chrome / Edge
 
@@ -92,7 +99,7 @@ To update after pulling new changes, click the **Reload** button on the
 extension card in `chrome://extensions`. Chrome may show warnings about
 the Firefox-only manifest keys; they are harmless.
 
-### Firefox (121 or newer)
+### Firefox (140 or newer)
 
 1. Navigate to `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…** and select `manifest.json` in the

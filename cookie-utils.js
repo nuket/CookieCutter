@@ -37,6 +37,20 @@ export function removeCookie(cookie) {
     return chrome.cookies.remove(details);
 }
 
+// Remove each cookie in turn, logging failures. Returns the count removed.
+export async function removeCookies(cookies, reason) {
+    let count = 0;
+    for (const cookie of cookies) {
+        try {
+            await removeCookie(cookie);
+            count++;
+        } catch (e) {
+            console.warn(`${reason}: remove failed for`, cookie.name, 'on', cookie.domain, e);
+        }
+    }
+    return count;
+}
+
 // Re-set a cookie with every attribute preserved except its expiry.
 export function setCookieExpiry(cookie, expirationDate) {
     const details = {

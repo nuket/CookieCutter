@@ -4,7 +4,7 @@
 // --------------------------------------------------------------------------
 
 import {
-    getAllCookies, setCookieExpiry, removeCookie, exceedsMaxAge, cookieKey,
+    getAllCookies, setCookieExpiry, removeCookies, exceedsMaxAge, cookieKey,
     isExempt, DEFAULT_SETTINGS, loadSettings,
 } from './cookie-utils.js';
 
@@ -32,9 +32,9 @@ let domainLastModified = {};
 // lastSet: { [cookieKey]: timestampMs }
 // When each cookie was last set by its site, recorded out of band. This is
 // how session cookies get a lifetime without touching their attributes: a
-// session cookie stays a true session cookie in Chrome, and the sweep below
-// deletes it once the time since it was last set passes the limit. The
-// clock slides: every re-set by the site restarts it.
+// session cookie stays a true session cookie in the browser, and the sweep
+// below deletes it once the time since it was last set passes the limit.
+// The clock slides: every re-set by the site restarts it.
 let lastSet = {};
 let lastSetDirty = false;
 let lastSetTimer = null;
@@ -58,6 +58,9 @@ const SWEEP_PERIOD_MIN = 1;
 // browser was closed) in between.
 const SLEEP_GAP_MS     = 5 * 60 * 1000;
 
+// Cookies on "leave alone" domains are skipped by every automatic rule.
+const managed = (cookie) => !isExempt(cookie.domain, settings.exemptDomains);
+
 // --------------------------------------------------------------------------
 // Startup: restore persisted state
 // --------------------------------------------------------------------------
@@ -67,18 +70,10 @@ async function init() {
     if (stored.stats)               Object.assign(stats, stored.stats);
     if (stored.chartData)           chartData = stored.chartData;
     if (stored.domainLastModified)  domainLastModified = stored.domainLastModified;
-    if (stored.lastSet)              lastSet = stored.lastSet;
+    if (stored.lastSet)             lastSet = stored.lastSet;
     settings = await loadSettings();
 
-    // Recount active cookies to correct any drift, and stamp any cookie not
-    // yet in lastSet (pre-install cookies, or events missed at startup).
-    const all = await getAllCookies();
-    stats.active = all.length;
-    reconcileLastSet(all, Date.now());
-    await chrome.storage.local.set({ stats, chartData, domainLastModified, lastSet });
-    lastSetDirty = false;
-    chrome.storage.local.remove('ledger'); // key used by an earlier build
-
+    await recount();
     await ensureSweepAlarm();
     console.log('Initialized:', stats, settings);
 }
@@ -88,6 +83,21 @@ async function init() {
 // handler waits on this promise so no event mutates the defaults and gets
 // clobbered when the stored values land.
 const ready = init().catch((e) => console.error('init failed:', e));
+
+// Run `fn` once state is loaded, logging rather than dropping any failure.
+function whenReady(label, fn) {
+    ready.then(fn).catch((e) => console.error(`${label} failed:`, e));
+}
+
+// Recount active cookies to correct any drift, and stamp any cookie not yet
+// in lastSet (pre-install cookies, or events missed while the worker slept).
+async function recount() {
+    const all = await getAllCookies();
+    stats.active = all.length;
+    reconcileLastSet(all, Date.now());
+    await chrome.storage.local.set({ stats, lastSet });
+    lastSetDirty = false;
+}
 
 // Keep settings in sync when the side panel changes them.
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -148,8 +158,7 @@ async function capCookie(cookie, maxExpirySec) {
 }
 
 async function enforceMaxAge(cookie) {
-    if (isExempt(cookie.domain, settings.exemptDomains)) return;
-    if (!exceedsMaxAge(cookie, settings.maxAgeDays)) return;
+    if (!managed(cookie) || !exceedsMaxAge(cookie, settings.maxAgeDays)) return;
     const maxExpirySec = Date.now() / 1000 + settings.maxAgeDays * 86400;
     if (await capCookie(cookie, maxExpirySec)) {
         console.log(`Capped ${cookie.name} on ${cookie.domain} to ${settings.maxAgeDays}d`);
@@ -163,8 +172,7 @@ async function capAllCookies(days) {
     const maxExpirySec = nowSec + days * 86400;
     let count = 0;
     for (const cookie of all) {
-        if (isExempt(cookie.domain, settings.exemptDomains)) continue;
-        if (!exceedsMaxAge(cookie, days, nowSec)) continue;
+        if (!managed(cookie) || !exceedsMaxAge(cookie, days, nowSec)) continue;
         if (await capCookie(cookie, maxExpirySec)) count++;
     }
     console.log(`Capped ${count} cookies to ${days}d`);
@@ -176,17 +184,8 @@ async function capAllCookies(days) {
 async function deleteOverMaxAge(days) {
     const all    = await getAllCookies();
     const nowSec = Date.now() / 1000;
-    let count = 0;
-    for (const cookie of all) {
-        if (isExempt(cookie.domain, settings.exemptDomains)) continue;
-        if (!exceedsMaxAge(cookie, days, nowSec)) continue;
-        try {
-            await removeCookie(cookie);
-            count++;
-        } catch (e) {
-            console.warn('deleteOverMaxAge failed for', cookie.name, 'on', cookie.domain, e);
-        }
-    }
+    const count  = await removeCookies(
+        all.filter(c => managed(c) && exceedsMaxAge(c, days, nowSec)), 'deleteOverMaxAge');
     console.log(`Deleted ${count} cookies over ${days}d`);
     return count;
 }
@@ -194,18 +193,8 @@ async function deleteOverMaxAge(days) {
 // Delete every session cookie (no expiry) on a non-exempt domain. This is
 // what closing the browser was supposed to do. Returns the count removed.
 async function clearSessionCookies(reason) {
-    const all = await getAllCookies();
-    let count = 0;
-    for (const cookie of all) {
-        if (cookie.expirationDate) continue;
-        if (isExempt(cookie.domain, settings.exemptDomains)) continue;
-        try {
-            await removeCookie(cookie);
-            count++;
-        } catch (e) {
-            console.warn('clearSessionCookies failed for', cookie.name, 'on', cookie.domain, e);
-        }
-    }
+    const all   = await getAllCookies();
+    const count = await removeCookies(all.filter(c => !c.expirationDate && managed(c)), reason);
     console.log(`Cleared ${count} session cookies (${reason})`);
     return count;
 }
@@ -217,22 +206,12 @@ async function sweep() {
     const now = Date.now();
     reconcileLastSet(all, now);
 
-    let count = 0;
     if (settings.sessionMaxAgeEnabled) {
         const limitMs = settings.sessionMaxAgeHours * 3600 * 1000;
-        for (const cookie of all) {
-            if (cookie.expirationDate) continue;
-            if (isExempt(cookie.domain, settings.exemptDomains)) continue;
-            if (now - lastSet[cookieKey(cookie)] < limitMs) continue;
-            try {
-                await removeCookie(cookie);
-                count++;
-            } catch (e) {
-                console.warn('sweep failed for', cookie.name, 'on', cookie.domain, e);
-            }
-        }
+        const count = await removeCookies(
+            all.filter(c => !c.expirationDate && managed(c) && now - lastSet[cookieKey(c)] >= limitMs), 'sweep');
+        if (count) console.log(`Sweep expired ${count} session cookies over ${settings.sessionMaxAgeHours}h`);
     }
-    if (count) console.log(`Sweep expired ${count} session cookies over ${settings.sessionMaxAgeHours}h`);
     if (lastSetDirty) markLastSetDirty();
 }
 
@@ -260,26 +239,25 @@ async function onSweepAlarm() {
 }
 
 chrome.alarms.onAlarm.addListener((alarm) => {
-    if (alarm.name !== SWEEP_ALARM) return;
-    ready.then(onSweepAlarm).catch((e) => console.error('sweep failed:', e));
+    if (alarm.name === SWEEP_ALARM) whenReady('sweep', onSweepAlarm);
 });
 
-// Screen lock is the closest signal Chrome offers for a laptop going to sleep.
+// Screen lock is the closest signal the browser offers for a laptop going to sleep.
 chrome.idle.onStateChanged.addListener((state) => {
-    ready.then(async () => {
+    whenReady('idle handler', async () => {
         if (state === 'locked' && settings.clearOnSleep) await clearSessionCookies('screen lock');
-    }).catch((e) => console.error('idle handler failed:', e));
+    });
 });
 
 // Browser start: defeats "Continue where you left off" restoring session cookies.
 chrome.runtime.onStartup.addListener(() => {
-    ready.then(async () => {
+    whenReady('startup handler', async () => {
         if (settings.clearOnSleep) await clearSessionCookies('browser start');
-    }).catch((e) => console.error('startup handler failed:', e));
+    });
 });
 
 chrome.runtime.onInstalled.addListener(() => {
-    ready.then(ensureSweepAlarm);
+    whenReady('install handler', ensureSweepAlarm);
 });
 
 // --------------------------------------------------------------------------
@@ -305,29 +283,26 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 // Side panel behavior
 // --------------------------------------------------------------------------
 
-if (chrome.sidePanel) {
+// Chrome has sidePanel, Firefox has sidebarAction; each branch only runs
+// where its API exists.
+const { sidePanel, sidebarAction } = chrome;
+if (sidePanel) {
     // Chrome: the toolbar button opens the side panel.
-    chrome.sidePanel
-        .setPanelBehavior({ openPanelOnActionClick: true })
-        .catch((error) => console.error(error));
-} else if (chrome.sidebarAction) {
+    sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch((error) => console.error(error));
+} else if (sidebarAction) {
     // Firefox: toggle the sidebar from the button click (a user gesture).
     chrome.action.onClicked.addListener(() => {
-        chrome.sidebarAction.toggle().catch((error) => console.error(error));
+        sidebarAction.toggle().catch((error) => console.error(error));
     });
 }
 
 // Firefox grants host permissions on request rather than at install. Once
 // the user grants them, the cookie jar becomes visible: recount and stamp.
 chrome.permissions?.onAdded?.addListener(() => {
-    ready.then(async () => {
-        const all = await getAllCookies();
-        stats.active = all.length;
-        reconcileLastSet(all, Date.now());
-        await chrome.storage.local.set({ stats, lastSet });
-        lastSetDirty = false;
+    whenReady('permission handler', async () => {
+        await recount();
         console.log('Host permission granted; active cookies:', stats.active);
-    }).catch((e) => console.error('permission handler failed:', e));
+    });
 });
 
 // --------------------------------------------------------------------------
@@ -398,59 +373,40 @@ function handleCookieChange(details) {
     // Swallow both; the add is the final event, so clear the marker there.
     // lastSet keeps the site's own set time.
     if (selfSets.has(key)) {
-        if (cause === 'explicit' && removed === false) selfSets.delete(key);
+        if (cause === 'explicit' && !removed) selfSets.delete(key);
         return;
     }
 
-    if (cause === 'overwrite' && removed === true) {
+    if (cause === 'overwrite') {
         // First half of an update: old cookie being displaced.
         pendingOverwrites.set(key, now);
         return; // nothing to persist yet
     }
 
     const bucket = getBucket();
+    domainLastModified[cookie.domain] = now;
 
-    if (cause === 'explicit' && removed === false) {
+    if (!removed) {
         // Either a new cookie or the second half of an update.
-        if (pendingOverwrites.has(key)) {
-            pendingOverwrites.delete(key);
+        if (pendingOverwrites.delete(key)) {
             stats.updated++;
             bucket.updated++;
         } else {
             stats.added++;
             bucket.added++;
         }
-        domainLastModified[cookie.domain] = now;
         lastSet[key] = now;      // sliding clock: any set by the site restarts it
-        markLastSetDirty();
         enforceMaxAge(cookie);
-    }
-    else if (cause === 'explicit' && removed === true) {
+    } else {
+        // Removed by the site (explicit), by the browser (expired,
+        // expired_overwrite) or to make room (evicted).
         stats.removed++;
         bucket.removed++;
-        domainLastModified[cookie.domain] = now;
+        if (cause.startsWith('expired')) stats.expired++;
         delete lastSet[key];
-        markLastSetDirty();
-    }
-    else if (cause === 'expired' || cause === 'expired_overwrite') {
-        stats.removed++;
-        stats.expired++;
-        bucket.removed++;
-        domainLastModified[cookie.domain] = now;
-        delete lastSet[key];
-        markLastSetDirty();
-    }
-    else if (cause === 'evicted') {
-        stats.removed++;
-        bucket.removed++;
-        domainLastModified[cookie.domain] = now;
-        delete lastSet[key];
-        markLastSetDirty();
-    }
-    else {
-        console.log('Unhandled cookie change:', details);
     }
 
+    markLastSetDirty();
     scheduleFlush();
 }
 
