@@ -779,12 +779,18 @@ canvas {
 /* Footer */
 
 .author {
-    padding: 6px 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 10px;   /* flush with the Expand all / Collapse all buttons */
     font-size: 13px;
     color: var(--dim);
-    text-align: center;
     border-top: 1px solid var(--border);
     flex-shrink: 0;
+}
+
+.version {
+    font-variant-numeric: tabular-nums;
 }
 
 .author a {

@@ -56,6 +56,10 @@ fillTemplate(document.getElementById('footer'), t('footer'), {
         { href: 'https://claude.ai', target: '_blank', textContent: 'Claude Code' }),
 });
 
+// Version from the manifest, so the footer can never disagree with it.
+const version = chrome.runtime.getManifest?.()?.version;
+if (version) document.getElementById('version').textContent = 'v' + version;
+
 // --------------------------------------------------------------------------
 // DOM builder
 // --------------------------------------------------------------------------
