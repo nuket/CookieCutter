@@ -119,6 +119,8 @@ Sidebar menu rather than a side panel.
 
 ## License
 
+CookieCutter is released under the MIT License; see [LICENSE](LICENSE).
+
 This extension is vibe coded so feel free to take and modify it yourself
 using whatever agent you want. In this case, the bulk of the code here
 was written by Claude Sonnet 4.6, with later fixes by Claude Fable 5.1.
