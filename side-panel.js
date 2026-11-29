@@ -153,12 +153,45 @@ function niceScale(maxValue) {
 }
 
 syncColors();
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncColors);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { syncColors(); wake(); });
 
 const canvas  = document.getElementById('chart');
 const ctx     = canvas.getContext('2d');
 let canvasW   = 0;
 let canvasH   = 0;
+
+const EMPTY_BUCKET = Object.freeze({ added: 0, updated: 0, removed: 0 });
+const buckets      = new Array(CHART_BARS);   // reused each frame: 0 = newest
+
+// True when any bucket inside the visible window has activity.
+function chartHasData() {
+    const cutoff = Math.floor(Date.now() / 1000) - CHART_BARS;
+    for (const [key, b] of Object.entries(chartData)) {
+        if (Number(key) > cutoff && b.added + b.updated + b.removed > 0) return true;
+    }
+    return false;
+}
+
+// Plot geometry depends only on the canvas size, pixel ratio and the width
+// of the largest tick label, so it is measured once per distinct scale
+// rather than on every frame.
+let geomKey = '';
+let geom    = null;
+
+function chartGeometry(scale) {
+    const key = `${canvasW}x${canvasH}@${dpr}/${scale}`;
+    if (key === geomKey) return geom;
+    const fontPx = Math.round(12 * dpr);
+    const pad    = Math.round(4 * dpr);
+    ctx.font     = `${fontPx}px system-ui, -apple-system, sans-serif`;
+    const left   = Math.round(pad + ctx.measureText(String(scale)).width + pad);
+    const top    = fontPx + pad;
+    const plotW  = canvasW - left;
+    const plotH  = canvasH - top;
+    geomKey = key;
+    geom = { pad, left, top, plotW, plotH, bw: (plotW - BAR_GAP * (CHART_BARS - 1)) / CHART_BARS };
+    return geom;
+}
 
 function drawChart() {
     if (canvasW === 0 || canvasH === 0) return;
@@ -172,16 +205,11 @@ function drawChart() {
     const nowSec   = Math.floor(nowMs / 1000);
     const fraction = (nowMs % 1000) / 1000;
 
-    // Build visible bucket array: index 0 = newest, index 59 = oldest.
-    const buckets = [];
-    for (let i = 0; i < CHART_BARS; i++) {
-        const key = String(nowSec - i);
-        buckets.push(chartData[key] ?? { added: 0, updated: 0, removed: 0 });
-    }
-
-    // Find the maximum combined value for y-scaling.
+    // Fill the visible window and find the maximum combined value for y-scaling.
     let maxTotal = 0;
-    for (const b of buckets) {
+    for (let i = 0; i < CHART_BARS; i++) {
+        const b = chartData[String(nowSec - i)] ?? EMPTY_BUCKET;
+        buckets[i] = b;
         const total = b.added + b.updated + b.removed;
         if (total > maxTotal) maxTotal = total;
     }
@@ -191,17 +219,8 @@ function drawChart() {
     // and a band at the top that holds the caption and the upper half of the
     // topmost tick label. Bars and grid lines stay inside the plot area, so
     // no line ever crosses text.
-    const fontPx = Math.round(12 * dpr);
-    const pad    = Math.round(4 * dpr);
-    ctx.font     = `${fontPx}px system-ui, -apple-system, sans-serif`;
-    const left   = Math.round(pad + ctx.measureText(String(scale)).width + pad);
-    const top    = fontPx + pad;
-    const plotW  = W - left;
-    const plotH  = H - top;
-    const yFor   = (v) => Math.round(top + plotH * (1 - v / scale));
-
-    // Bar width distributes evenly across the plot area.
-    const bw = (plotW - BAR_GAP * (CHART_BARS - 1)) / CHART_BARS;
+    const { pad, left, top, plotW, plotH, bw } = chartGeometry(scale);
+    const yFor = (v) => Math.round(top + plotH * (1 - v / scale));
 
     // Grid lines at every tick, including the top of the scale.
     ctx.strokeStyle = COLORS.grid;
@@ -518,9 +537,46 @@ function renderCookies(cookies) {
     cookieListEl.replaceChildren(...sections);
 }
 
+// What the list looks like depends on the set of cookies, their expiry
+// dates, and the order domains were last touched in. Anything else (the
+// "ago" and "until" texts) is refreshed in place by the ticker, so a reload
+// that leaves this signature unchanged skips the rebuild. Expiry is taken
+// to the minute: a site re-setting the same cookie every few seconds moves
+// its expiry by seconds, which no displayed value can show.
+let listSignature = '';
+
+function computeSignature(cookies) {
+    const keys = cookies.map(c => cookieKey(c) + '@' + Math.floor((c.expirationDate ?? 0) / 60)).sort();
+    const recent = Object.entries(domainLastModified).sort(([, a], [, b]) => b - a).map(([d]) => d);
+    return keys.join('\n') + '\n--\n' + recent.join('\n');
+}
+
 async function loadCookies() {
     lastCookies = await getAllCookies();
+    const sig = computeSignature(lastCookies);
+    if (sig === listSignature) return;
+    listSignature = sig;
     renderCookies(lastCookies);
+}
+
+// Storage updates arrive on every cookie event a site produces, twice a
+// second on a busy page. Coalesce them: reload at once if the last reload
+// is old, otherwise once the burst has settled. Hidden panels only mark
+// themselves stale and reload when shown again.
+const RELOAD_MIN_MS = 1500;
+let reloadTimer = null;
+let reloadStale = false;
+let lastReloadMs = 0;
+
+function scheduleReload() {
+    if (document.hidden) { reloadStale = true; return; }
+    if (reloadTimer) return;
+    const wait = Math.max(0, lastReloadMs + RELOAD_MIN_MS - Date.now());
+    reloadTimer = setTimeout(() => {
+        reloadTimer = null;
+        lastReloadMs = Date.now();
+        loadCookies();
+    }, wait);
 }
 
 document.getElementById('expand-all').addEventListener('click', () => {
@@ -804,7 +860,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
     if (changes.chartData)           chartData = changes.chartData.newValue ?? {};
     if (changes.domainLastModified)  domainLastModified = changes.domainLastModified.newValue ?? {};
     if (changes.lastSet)             lastSet = changes.lastSet.newValue ?? {};   // picked up by the ticker
-    if (changes.stats || changes.chartData) loadCookies();
+    if (changes.stats || changes.chartData) { wake(); scheduleReload(); }
 
     // Settings changed (possibly from another side panel window).
     const changedSettings = {};
@@ -829,6 +885,7 @@ function resizeCanvas() {
     canvasH = Math.round(cssH * dpr);
     canvas.width  = canvasW;
     canvas.height = canvasH;
+    wake();
 }
 
 new ResizeObserver(resizeCanvas).observe(canvas);
@@ -836,8 +893,19 @@ new ResizeObserver(resizeCanvas).observe(canvas);
 // --------------------------------------------------------------------------
 // Animation loop
 // --------------------------------------------------------------------------
+//
+// The panel only animates while there is something to animate: counters
+// stepping toward a new value, or bars sliding across the chart. An idle
+// chart is drawn once and then left alone, and a hidden panel does
+// nothing at all. Relative times in the list are refreshed once a second
+// by a timer, not by the frame loop.
 
+const FRAME_MIN_MS = 50;   // bars move ~7px/s, so 20 fps is already smooth
+
+let rafId        = null;
+let lastDrawMs   = 0;
 let lastTimeTick = 0;
+let chartWasEmpty = false;
 
 function setText(el, text) {
     if (el.textContent !== text) el.textContent = text;
@@ -860,13 +928,47 @@ function tickTimeElements() {
     }
 }
 
-function rafLoop() {
+function frame() {
+    rafId = null;
+    if (document.hidden) return;
+
+    const now = performance.now();
+    if (now - lastDrawMs < FRAME_MIN_MS) { rafId = requestAnimationFrame(frame); return; }
+    lastDrawMs = now;
+
     // Re-rasterize if the window moved to a display with a different pixel ratio.
     if ((window.devicePixelRatio || 1) !== dpr) resizeCanvas();
-    if (stepCounters()) updateDOM();
-    tickTimeElements();
-    drawChart();
-    requestAnimationFrame(rafLoop);
+
+    const counting = stepCounters();
+    if (counting) updateDOM();
+
+    // Draw while bars are in the window, plus one more frame after the
+    // last bar leaves so the canvas is cleared.
+    const hasData = chartHasData();
+    if (hasData || !chartWasEmpty) drawChart();
+    chartWasEmpty = !hasData;
+
+    if (counting || hasData) rafId = requestAnimationFrame(frame);
 }
 
-requestAnimationFrame(rafLoop);
+// Request a frame unless one is already pending.
+function wake() {
+    if (rafId === null && !document.hidden) rafId = requestAnimationFrame(frame);
+}
+
+// Once a second: refresh relative times, and give the chart a chance to
+// redraw (a no-op when it is idle).
+setInterval(() => {
+    if (document.hidden) return;
+    tickTimeElements();
+    wake();
+}, 1000);
+
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    tickTimeElements();
+    if (reloadStale) { reloadStale = false; scheduleReload(); }
+    wake();
+});
+
+wake();
