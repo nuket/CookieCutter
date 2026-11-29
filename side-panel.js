@@ -89,9 +89,25 @@ const target    = { active: 0, added: 0, updated: 0, removed: 0, expired: 0 };
 const valEls = Object.fromEntries(
     Object.keys(displayed).map(key => [key, document.getElementById('val-' + key)]));
 
+// Counters reach the millions on a long-lived profile, so the tiles show
+// three significant digits with a suffix (60.1K, 16.0M) and keep the exact
+// count in the tooltip. The decimal separator follows the UI locale.
+const COMPACT_UNITS = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+
+function compactNumber(n) {
+    for (const [div, suffix] of COMPACT_UNITS) {
+        if (Math.abs(n) < div * 0.9995) continue;   // would not round up to 1.00 of this unit
+        const v      = n / div;
+        const digits = Math.abs(v) >= 99.95 ? 0 : Math.abs(v) >= 9.995 ? 1 : 2;
+        return v.toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits }) + suffix;
+    }
+    return n.toLocaleString();
+}
+
 function updateDOM() {
     for (const key of Object.keys(displayed)) {
-        valEls[key].textContent = displayed[key].toLocaleString();
+        valEls[key].textContent = compactNumber(displayed[key]);
+        valEls[key].title       = displayed[key].toLocaleString();
     }
 }
 
