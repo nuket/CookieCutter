@@ -25,7 +25,7 @@
 
 import {
     getAllCookies, removeCookies, exceedsMaxAge, cookieKey,
-    isExempt, domainMatches, normalizeDomain, DEFAULT_SETTINGS, loadSettings,
+    domainInList, domainMatches, normalizeDomain, DEFAULT_SETTINGS, loadSettings,
 } from './cookie-utils.js';
 import { t, dayCount, localizeDocument, fillTemplate } from './i18n.js';
 
@@ -43,7 +43,8 @@ console.log('Run side-panel.js');
 localizeDocument();
 
 fillTemplate(document.getElementById('hint'), t('hint'), {
-    inf: () => Object.assign(document.createElement('span'), { className: 'hint-infinity', textContent: '∞' }),
+    inf:   () => Object.assign(document.createElement('span'), { className: 'hint-infinity', textContent: '∞' }),
+    block: () => Object.assign(document.createElement('span'), { className: 'block-icon hint-block' }),
     link: () => Object.assign(document.createElement('button'),
         { type: 'button', className: 'link', id: 'goto-by-domain', textContent: t('hintLink') }),
 });
@@ -153,7 +154,7 @@ function niceScale(maxValue) {
 }
 
 syncColors();
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { syncColors(); wake(); });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { syncColors(); repaintChart(); });
 
 const canvas  = document.getElementById('chart');
 const ctx     = canvas.getContext('2d');
@@ -193,8 +194,9 @@ function chartGeometry(scale) {
     return geom;
 }
 
+// Returns false when the canvas has no size yet (before the first layout).
 function drawChart() {
-    if (canvasW === 0 || canvasH === 0) return;
+    if (canvasW === 0 || canvasH === 0) return false;
 
     const W = canvasW;
     const H = canvasH;
@@ -293,6 +295,7 @@ function drawChart() {
     ctx.textAlign    = 'right';
     ctx.textBaseline = 'bottom';
     ctx.fillText(CHART_CAPTION, W - pad - 2, top - 2);
+    return true;
 }
 
 // --------------------------------------------------------------------------
@@ -320,6 +323,9 @@ let lastSet = {};
 
 // "Leave alone" domains: never aged or cleared automatically.
 let exemptDomains = [];
+
+// Blocked domains: their cookies are deleted the moment they are set.
+let blockedDomains = [];
 
 function timeAgo(ms) {
     const diff = Date.now() - ms;
@@ -382,7 +388,7 @@ function group(id, label, count, body, { sub = false, time = null, buttons = [] 
     const open   = !collapsedGroups.has(id);
     const header = el('button', { className: 'group-header', 'aria-expanded': open, on: { click: () => toggleGroup(id) } },
         el('span', { className: 'group-toggle' }),
-        el('span', { className: 'group-label' }, label),
+        el('span', { className: 'group-label', title: label }, label),
         time ? el('span', { className: 'group-time', dataset: { domain: time.domain } }, timeAgo(time.ts)) : null,
         el('span', { className: 'group-count' }, String(count)),
     );
@@ -514,22 +520,30 @@ function renderCookies(cookies) {
     if (rootDomains.length > 0) {
         sections.push(group('byDomain', t('byDomain'), rootDomains.length, () => subgroups(
             rootDomains.map(root => {
-                const items = byRoot[root].sort(byDomainName);
-                const kept  = isExempt(root, exemptDomains);
-                const node  = group('bydomain-' + root, root, items.length,
+                const items   = byRoot[root].sort(byDomainName);
+                const kept    = domainInList(root, exemptDomains);
+                const blocked = domainInList(root, blockedDomains);
+                const node    = group('bydomain-' + root, root, items.length,
                     () => rowList(items, { sub: true, domain: true }), {
                         sub: true,
                         buttons: [
                             el('button', {
-                                className:    'domain-keep-btn',
+                                className:      'domain-keep-btn',
                                 'aria-pressed': kept,
-                                title:        kept ? t('keepOnTip') : t('keepOffTip', root),
-                                on:           { click: () => toggleExempt(root) },
+                                title:          kept ? t('keepOnTip') : t('keepOffTip', root),
+                                on:             { click: () => toggleExempt(root) },
                             }, '∞'),
+                            el('button', {
+                                className:      'domain-block-btn',
+                                'aria-pressed': blocked,
+                                title:          blocked ? t('blockOnTip') : t('blockOffTip', root),
+                                on:             { click: () => toggleBlocked(root) },
+                            }, el('span', { className: 'block-icon' })),
                             deleteButton(root, () => lastCookies.filter(c => rootDomain(c.domain) === root)),
                         ],
                     });
                 node.classList.toggle('kept', kept);
+                node.classList.toggle('blocked', blocked);
                 return node;
             }))));
     }
@@ -618,10 +632,13 @@ const maxAgeInput  = document.getElementById('max-age');
 const applyBtn     = document.getElementById('apply-max-age');
 const deleteBtn    = document.getElementById('delete-over-max-age');
 const statusEl     = document.getElementById('max-age-status');
-const exemptInput  = document.getElementById('exempt-input');
-const exemptAddBtn = document.getElementById('exempt-add');
-const exemptListEl = document.getElementById('exempt-list');
-let   statusTimer  = null;
+const exemptInput   = document.getElementById('exempt-input');
+const exemptAddBtn  = document.getElementById('exempt-add');
+const exemptListEl  = document.getElementById('exempt-list');
+const blockedInput  = document.getElementById('blocked-input');
+const blockedAddBtn = document.getElementById('blocked-add');
+const blockedListEl = document.getElementById('blocked-list');
+let   statusTimer   = null;
 
 // Number and switch inputs bound 1:1 to a settings key in storage.local.
 const numberFields = {
@@ -670,9 +687,10 @@ function applySettingsToForm(s) {
     for (const [key, input] of Object.entries(switchFields)) {
         if (s[key] !== undefined) input.checked = Boolean(s[key]);
     }
-    if (s.exemptDomains !== undefined) {
-        exemptDomains = s.exemptDomains;
-        renderExemptList();
+    if (s.exemptDomains !== undefined || s.blockedDomains !== undefined) {
+        if (s.exemptDomains  !== undefined) exemptDomains  = s.exemptDomains;
+        if (s.blockedDomains !== undefined) blockedDomains = s.blockedDomains;
+        renderDomainLists();
     }
 }
 
@@ -690,51 +708,80 @@ settingsEl.addEventListener('toggle', () => {
     try { localStorage.setItem('settingsOpen', settingsEl.open ? '1' : '0'); } catch { /* ignore */ }
 });
 
-// ---- Leave-alone domains ----
+// ---- Leave-alone and blocked domains ----
 
-function renderExemptList() {
-    exemptListEl.replaceChildren(...exemptDomains.map(d =>
+function renderDomainChips(listEl, domains, tip, onRemove) {
+    listEl.replaceChildren(...domains.map(d =>
         el('li', { className: 'exempt-chip' },
             el('span', {}, d),
-            el('button', { className: 'exempt-remove', title: t('stopLeavingAloneTip', d), on: { click: () => removeExempt(d) } }, '✕'),
+            el('button', { className: 'exempt-remove', title: tip(d), on: { click: () => onRemove(d) } }, '✕'),
         )));
 }
 
-function saveExempt(list) {
-    exemptDomains = [...new Set(list)].sort();
-    chrome.storage.local.set({ exemptDomains });
-    renderExemptList();
+function renderDomainLists() {
+    renderDomainChips(exemptListEl,  exemptDomains,  d => t('stopLeavingAloneTip', d), removeExempt);
+    renderDomainChips(blockedListEl, blockedDomains, d => t('stopBlockingTip', d),     removeBlocked);
+}
+
+function setDomainLists(next) {
+    const clean = (list) => [...new Set(list)].sort();
+    exemptDomains  = clean(next.exemptDomains  ?? exemptDomains);
+    blockedDomains = clean(next.blockedDomains ?? blockedDomains);
+    chrome.storage.local.set({ exemptDomains, blockedDomains });
+    renderDomainLists();
     renderCookies(lastCookies);
 }
 
+// Entries that cover `d`.
+const covering  = (list, d) => list.filter(e => domainMatches(d, e));
+// Entries unrelated to `d`: neither covering it nor covered by it.
+const unrelated = (list, d) => list.filter(e => !domainMatches(d, e) && !domainMatches(e, d));
+
+// The two lists are exclusive: a domain is left alone or blocked, never
+// both, so adding to one drops any related entry from the other.
 function addExempt(raw) {
     const d = normalizeDomain(raw);
-    if (!d) return;
-    saveExempt([...exemptDomains, d]);
+    if (d) setDomainLists({ exemptDomains: [...exemptDomains, d], blockedDomains: unrelated(blockedDomains, d) });
 }
 
-function removeExempt(d) {
-    saveExempt(exemptDomains.filter(e => e !== d));
+function addBlocked(raw) {
+    const d = normalizeDomain(raw);
+    if (d) setDomainLists({ blockedDomains: [...blockedDomains, d], exemptDomains: unrelated(exemptDomains, d) });
 }
 
-// Toggle from the By Domain list: add the root, or drop every entry that
-// currently makes it exempt.
+function removeExempt(d)  { setDomainLists({ exemptDomains:  exemptDomains.filter(e => e !== d) }); }
+function removeBlocked(d) { setDomainLists({ blockedDomains: blockedDomains.filter(e => e !== d) }); }
+
+// Toggles from the By Domain list: add the root, or drop every entry that
+// currently covers it.
 function toggleExempt(root) {
-    if (isExempt(root, exemptDomains)) {
-        saveExempt(exemptDomains.filter(e => !domainMatches(root, e)));
+    if (domainInList(root, exemptDomains)) {
+        setDomainLists({ exemptDomains: exemptDomains.filter(e => !covering([e], root).length) });
     } else {
         addExempt(root);
     }
 }
 
-exemptAddBtn.addEventListener('click', () => {
-    addExempt(exemptInput.value);
-    exemptInput.value = '';
-    exemptInput.focus();
-});
-exemptInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); exemptAddBtn.click(); }
-});
+function toggleBlocked(root) {
+    if (domainInList(root, blockedDomains)) {
+        setDomainLists({ blockedDomains: blockedDomains.filter(e => !covering([e], root).length) });
+    } else {
+        addBlocked(root);
+    }
+}
+
+function bindAddField(input, button, add) {
+    button.addEventListener('click', () => {
+        add(input.value);
+        input.value = '';
+        input.focus();
+    });
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); button.click(); }
+    });
+}
+bindAddField(exemptInput,  exemptAddBtn,  addExempt);
+bindAddField(blockedInput, blockedAddBtn, addBlocked);
 
 // ---- Max age actions ----
 
@@ -788,7 +835,7 @@ deleteBtn.addEventListener('click', () => {
     }
     const days  = currentMaxAgeDays();
     const count = lastCookies.filter(c =>
-        exceedsMaxAge(c, days) && !isExempt(c.domain, exemptDomains)).length;
+        exceedsMaxAge(c, days) && !domainInList(c.domain, exemptDomains)).length;
     if (count === 0) {
         showStatus(t('nothingToDelete'));
         return;
@@ -868,7 +915,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
         if (changes[key]) changedSettings[key] = changes[key].newValue ?? DEFAULT_SETTINGS[key];
     }
     if (Object.keys(changedSettings).length) applySettingsToForm(changedSettings);
-    if (changedSettings.exemptDomains) renderCookies(lastCookies);
+    if (changedSettings.exemptDomains || changedSettings.blockedDomains) renderCookies(lastCookies);
 });
 
 // --------------------------------------------------------------------------
@@ -885,7 +932,7 @@ function resizeCanvas() {
     canvasH = Math.round(cssH * dpr);
     canvas.width  = canvasW;
     canvas.height = canvasH;
-    wake();
+    repaintChart();
 }
 
 new ResizeObserver(resizeCanvas).observe(canvas);
@@ -905,7 +952,7 @@ const FRAME_MIN_MS = 50;   // bars move ~7px/s, so 20 fps is already smooth
 let rafId        = null;
 let lastDrawMs   = 0;
 let lastTimeTick = 0;
-let chartWasEmpty = false;
+let chartDirty   = true;   // the canvas needs a draw even with no data in view
 
 function setText(el, text) {
     if (el.textContent !== text) el.textContent = text;
@@ -942,11 +989,13 @@ function frame() {
     const counting = stepCounters();
     if (counting) updateDOM();
 
-    // Draw while bars are in the window, plus one more frame after the
-    // last bar leaves so the canvas is cleared.
+    // Draw while bars are in the window. A frame with data leaves the
+    // chart dirty so one more draw clears it after the last bar leaves;
+    // a draw that could not happen (no layout yet) keeps it dirty too.
     const hasData = chartHasData();
-    if (hasData || !chartWasEmpty) drawChart();
-    chartWasEmpty = !hasData;
+    if (hasData || chartDirty) {
+        if (drawChart()) chartDirty = hasData;
+    }
 
     if (counting || hasData) rafId = requestAnimationFrame(frame);
 }
@@ -954,6 +1003,12 @@ function frame() {
 // Request a frame unless one is already pending.
 function wake() {
     if (rafId === null && !document.hidden) rafId = requestAnimationFrame(frame);
+}
+
+// Force a redraw: the canvas was resized (which blanks it) or recoloured.
+function repaintChart() {
+    chartDirty = true;
+    wake();
 }
 
 // Once a second: refresh relative times, and give the chart a chance to

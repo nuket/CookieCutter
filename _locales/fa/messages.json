@@ -105,7 +105,7 @@
     "message": "افزودن"
   },
   "hint": {
-    "message": "همچنین می‌توانید دامنه‌ای را با دکمه {inf} آن در {link} پایین به‌عنوان «دست نزن» علامت بزنید."
+    "message": "همچنین می‌توانید دامنه‌ای را با دکمه {inf} آن به‌عنوان «دست نزن» علامت بزنید، یا با دکمه {block} آن مسدود کنید، در {link} پایین."
   },
   "hintLink": {
     "message": "فهرست «بر اساس دامنه»"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "توقف محافظت از $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "مسدود"
+  },
+  "blockedTip": {
+    "message": "کوکی‌های این دامنه‌ها به‌محض تنظیم شدن حذف می‌شوند"
+  },
+  "blockOffTip": {
+    "message": "جلوگیری از تنظیم کوکی توسط $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "مسدود: کلیک کنید تا این دامنه دوباره بتواند کوکی تنظیم کند"
+  },
+  "stopBlockingTip": {
+    "message": "رفع مسدودیت $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

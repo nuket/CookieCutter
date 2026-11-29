@@ -105,7 +105,7 @@
     "message": "Додати"
   },
   "hint": {
-    "message": "Домен також можна позначити як недоторканий кнопкою {inf} у {link} нижче."
+    "message": "Домен також можна позначити як недоторканий кнопкою {inf} або заблокувати кнопкою {block} у {link} нижче."
   },
   "hintLink": {
     "message": "списку «За доменом»"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Припинити захищати $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Заблоковані"
+  },
+  "blockedTip": {
+    "message": "Cookie цих доменів видаляються в момент встановлення"
+  },
+  "blockOffTip": {
+    "message": "Заборонити $DOMAIN$ встановлювати cookie",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Заблоковано: натисніть, щоб знову дозволити цьому домену встановлювати cookie"
+  },
+  "stopBlockingTip": {
+    "message": "Перестати блокувати $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

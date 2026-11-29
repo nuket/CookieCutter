@@ -105,7 +105,7 @@
     "message": "Dodaj"
   },
   "hint": {
-    "message": "Domeno lahko označite, naj ostane pri miru, tudi z njenim gumbom {inf} na {link} spodaj."
+    "message": "Domeno lahko označite, naj ostane pri miru, z njenim gumbom {inf} ali jo blokirate z gumbom {block} na {link} spodaj."
   },
   "hintLink": {
     "message": "seznamu Po domeni"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Nehaj ščititi $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Blokirane"
+  },
+  "blockedTip": {
+    "message": "Piškotki s teh domen se izbrišejo takoj, ko so nastavljeni"
+  },
+  "blockOffTip": {
+    "message": "Domeni $DOMAIN$ prepreči nastavljanje piškotkov",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Blokirano: kliknite, da ta domena spet lahko nastavlja piškotke"
+  },
+  "stopBlockingTip": {
+    "message": "Nehaj blokirati $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

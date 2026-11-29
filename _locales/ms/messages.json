@@ -105,7 +105,7 @@
     "message": "Tambah"
   },
   "hint": {
-    "message": "Anda juga boleh menandakan domain untuk dibiarkan dengan butang {inf} dalam {link} di bawah."
+    "message": "Anda juga boleh menandakan domain untuk dibiarkan dengan butang {inf}, atau menyekatnya dengan butang {block}, dalam {link} di bawah."
   },
   "hintLink": {
     "message": "senarai Mengikut domain"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Berhenti melindungi $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Disekat"
+  },
+  "blockedTip": {
+    "message": "Kuki daripada domain ini dipadamkan sebaik sahaja ditetapkan"
+  },
+  "blockOffTip": {
+    "message": "Sekat $DOMAIN$ daripada menetapkan kuki",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Disekat: klik untuk membenarkan domain ini menetapkan kuki semula"
+  },
+  "stopBlockingTip": {
+    "message": "Berhenti menyekat $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

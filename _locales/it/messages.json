@@ -105,7 +105,7 @@
     "message": "Aggiungi"
   },
   "hint": {
-    "message": "Puoi anche contrassegnare un dominio da non toccare con il suo pulsante {inf} nell'{link} qui sotto."
+    "message": "Puoi anche contrassegnare un dominio da non toccare con il suo pulsante {inf}, o bloccarlo con il suo pulsante {block}, nell'{link} qui sotto."
   },
   "hintLink": {
     "message": "elenco Per dominio"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Smetti di proteggere $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Bloccati"
+  },
+  "blockedTip": {
+    "message": "I cookie di questi domini vengono eliminati nel momento in cui vengono impostati"
+  },
+  "blockOffTip": {
+    "message": "Impedisci a $DOMAIN$ di impostare cookie",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Bloccato: fai clic per consentire di nuovo a questo dominio di impostare cookie"
+  },
+  "stopBlockingTip": {
+    "message": "Smetti di bloccare $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

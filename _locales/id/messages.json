@@ -105,7 +105,7 @@
     "message": "Tambah"
   },
   "hint": {
-    "message": "Anda juga bisa menandai domain agar dibiarkan dengan tombol {inf} di {link} di bawah."
+    "message": "Anda juga bisa menandai domain agar dibiarkan dengan tombol {inf}, atau memblokirnya dengan tombol {block}, di {link} di bawah."
   },
   "hintLink": {
     "message": "daftar Per domain"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Berhenti melindungi $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Diblokir"
+  },
+  "blockedTip": {
+    "message": "Cookie dari domain ini dihapus begitu disetel"
+  },
+  "blockOffTip": {
+    "message": "Blokir $DOMAIN$ agar tidak menyetel cookie",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Diblokir: klik agar domain ini bisa menyetel cookie lagi"
+  },
+  "stopBlockingTip": {
+    "message": "Berhenti memblokir $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

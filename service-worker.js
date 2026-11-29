@@ -25,7 +25,7 @@
 
 import {
     getAllCookies, setCookieExpiry, removeCookies, exceedsMaxAge, cookieKey,
-    isExempt, DEFAULT_SETTINGS, loadSettings,
+    domainInList, DEFAULT_SETTINGS, loadSettings,
 } from './cookie-utils.js';
 
 // Firefox exposes the promise-returning API as `browser`; Chrome as `chrome`
@@ -79,7 +79,9 @@ const SWEEP_PERIOD_MIN = 1;
 const SLEEP_GAP_MS     = 5 * 60 * 1000;
 
 // Cookies on "leave alone" domains are skipped by every automatic rule.
-const managed = (cookie) => !isExempt(cookie.domain, settings.exemptDomains);
+const managed = (cookie) => !domainInList(cookie.domain, settings.exemptDomains);
+// Cookies on blocked domains are deleted the moment they appear.
+const blocked = (cookie) => domainInList(cookie.domain, settings.blockedDomains);
 
 // --------------------------------------------------------------------------
 // Startup: restore persisted state
@@ -128,6 +130,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
             console.log(`setting ${key} =`, settings[key]);
         }
     }
+    if (changes.blockedDomains) whenReady('purge', () => purgeBlocked('domain blocked'));
 });
 
 // --------------------------------------------------------------------------
@@ -219,9 +222,19 @@ async function clearSessionCookies(reason) {
     return count;
 }
 
-// Periodic sweep: reconcile lastSet and delete session cookies that have
-// gone unset for longer than the session max age.
+// Delete every cookie on a blocked domain. Returns the count removed.
+async function purgeBlocked(reason) {
+    if (settings.blockedDomains.length === 0) return 0;
+    const all   = await getAllCookies();
+    const count = await removeCookies(all.filter(blocked), reason);
+    if (count) console.log(`Purged ${count} cookies from blocked domains (${reason})`);
+    return count;
+}
+
+// Periodic sweep: purge blocked domains, reconcile lastSet and delete
+// session cookies that have gone unset for longer than the session max age.
 async function sweep() {
+    await purgeBlocked('sweep');
     const all = await getAllCookies();
     const now = Date.now();
     reconcileLastSet(all, now);
@@ -416,7 +429,8 @@ function handleCookieChange(details) {
             bucket.added++;
         }
         lastSet[key] = now;      // sliding clock: any set by the site restarts it
-        enforceMaxAge(cookie);
+        if (blocked(cookie)) removeCookies([cookie], 'blocked');
+        else                 enforceMaxAge(cookie);
     } else {
         // Removed by the site (explicit), by the browser (expired,
         // expired_overwrite) or to make room (evicted).

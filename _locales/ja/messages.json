@@ -105,7 +105,7 @@
     "message": "追加"
   },
   "hint": {
-    "message": "下の{link}にある {inf} ボタンでも、ドメインをそのままにする指定ができます。"
+    "message": "下の{link}にある {inf} ボタンでドメインをそのままにしたり、{block} ボタンでブロックしたりすることもできます。"
   },
   "hintLink": {
     "message": "「ドメイン別」リスト"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "$DOMAIN$ の保護を解除",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "ブロック中"
+  },
+  "blockedTip": {
+    "message": "これらのドメインの Cookie は、設定された瞬間に削除されます"
+  },
+  "blockOffTip": {
+    "message": "$DOMAIN$ の Cookie 設定をブロック",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "ブロック中: クリックするとこのドメインは再び Cookie を設定できます"
+  },
+  "stopBlockingTip": {
+    "message": "$DOMAIN$ のブロックを解除",
     "placeholders": {
       "domain": {
         "content": "$1"

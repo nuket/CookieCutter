@@ -105,7 +105,7 @@
     "message": "Lisa"
   },
   "hint": {
-    "message": "Domeeni saab rahule jätta ka selle nupuga {inf} allolevas {link}."
+    "message": "Domeeni saab rahule jätta ka selle nupuga {inf} või blokeerida nupuga {block} allolevas {link}."
   },
   "hintLink": {
     "message": "loendis „Domeeni järgi“"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Lõpeta domeeni $DOMAIN$ kaitsmine",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Blokeeritud"
+  },
+  "blockedTip": {
+    "message": "Nende domeenide küpsised kustutatakse kohe, kui need seatakse"
+  },
+  "blockOffTip": {
+    "message": "Keela domeenil $DOMAIN$ küpsiste seadmine",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Blokeeritud: klõpsa, et lubada sellel domeenil taas küpsiseid seada"
+  },
+  "stopBlockingTip": {
+    "message": "Lõpeta domeeni $DOMAIN$ blokeerimine",
     "placeholders": {
       "domain": {
         "content": "$1"

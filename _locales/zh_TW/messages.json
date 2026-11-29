@@ -105,7 +105,7 @@
     "message": "新增"
   },
   "hint": {
-    "message": "你也可以在下方的{link}中用 {inf} 按鈕將網域標記為不處理。"
+    "message": "你也可以在下方的{link}中用 {inf} 按鈕將網域標記為不處理，或用 {block} 按鈕封鎖它。"
   },
   "hintLink": {
     "message": "「依網域」清單"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "停止保護 $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "已封鎖"
+  },
+  "blockedTip": {
+    "message": "這些網域的 Cookie 一經設定即被刪除"
+  },
+  "blockOffTip": {
+    "message": "禁止 $DOMAIN$ 設定 Cookie",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "已封鎖：點擊可讓此網域重新設定 Cookie"
+  },
+  "stopBlockingTip": {
+    "message": "停止封鎖 $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

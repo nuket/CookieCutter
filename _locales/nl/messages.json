@@ -105,7 +105,7 @@
     "message": "Toevoegen"
   },
   "hint": {
-    "message": "Je kunt een domein ook met rust laten via de {inf}-knop in de {link} hieronder."
+    "message": "Je kunt een domein ook met rust laten via de {inf}-knop, of blokkeren via de {block}-knop, in de {link} hieronder."
   },
   "hintLink": {
     "message": "lijst Per domein"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "$DOMAIN$ niet langer met rust laten",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Geblokkeerd"
+  },
+  "blockedTip": {
+    "message": "Cookies van deze domeinen worden verwijderd zodra ze worden gezet"
+  },
+  "blockOffTip": {
+    "message": "$DOMAIN$ geen cookies laten zetten",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Geblokkeerd: klik om dit domein weer cookies te laten zetten"
+  },
+  "stopBlockingTip": {
+    "message": "$DOMAIN$ niet meer blokkeren",
     "placeholders": {
       "domain": {
         "content": "$1"

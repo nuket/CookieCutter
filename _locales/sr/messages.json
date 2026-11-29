@@ -105,7 +105,7 @@
     "message": "Додај"
   },
   "hint": {
-    "message": "Домен можете означити као недирнут и његовим дугметом {inf} на {link} испод."
+    "message": "Домен можете означити као недирнут његовим дугметом {inf} или га блокирати дугметом {block} на {link} испод."
   },
   "hintLink": {
     "message": "листи „По домену“"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Престани да штитиш $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Блокирани"
+  },
+  "blockedTip": {
+    "message": "Колачићи са ових домена бришу се чим се поставе"
+  },
+  "blockOffTip": {
+    "message": "Забрани домену $DOMAIN$ постављање колачића",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Блокирано: кликните да овај домен поново сме да поставља колачиће"
+  },
+  "stopBlockingTip": {
+    "message": "Престани блокирати $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

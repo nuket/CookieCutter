@@ -105,7 +105,7 @@
     "message": "जोड़ें"
   },
   "hint": {
-    "message": "आप नीचे {link} में {inf} बटन से भी किसी डोमेन को छोड़ देने के लिए चिह्नित कर सकते हैं।"
+    "message": "आप नीचे {link} में {inf} बटन से किसी डोमेन को छोड़ देने के लिए, या {block} बटन से उसे अवरुद्ध करने के लिए भी चिह्नित कर सकते हैं।"
   },
   "hintLink": {
     "message": "“डोमेन के अनुसार” सूची"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "$DOMAIN$ की सुरक्षा हटाएँ",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "अवरुद्ध"
+  },
+  "blockedTip": {
+    "message": "इन डोमेन की कुकीज़ सेट होते ही हटा दी जाती हैं"
+  },
+  "blockOffTip": {
+    "message": "$DOMAIN$ को कुकीज़ सेट करने से रोकें",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "अवरुद्ध: इस डोमेन को फिर से कुकीज़ सेट करने देने के लिए क्लिक करें"
+  },
+  "stopBlockingTip": {
+    "message": "$DOMAIN$ को अवरुद्ध करना बंद करें",
     "placeholders": {
       "domain": {
         "content": "$1"

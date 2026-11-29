@@ -517,8 +517,14 @@ canvas {
 
 /* .group-toggle is styled with the shared chevron rule above. */
 
+/* Long domain names are cut with an ellipsis so the buttons beside the
+   header always stay in view; the full name is in the tooltip. */
 .group-label {
     flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .group-count {
@@ -572,14 +578,13 @@ canvas {
 /* The row is the sticky element, not the button inside it. */
 .domain-header-row .group-header {
     position: static;
-}
-
-.domain-header-row .group-header {
     flex: 1;
+    min-width: 0;
 }
 
 .domain-delete-btn,
-.domain-keep-btn {
+.domain-keep-btn,
+.domain-block-btn {
     flex-shrink: 0;
     padding: 0 10px;
     background: var(--bg);
@@ -612,10 +617,71 @@ canvas {
     background: color-mix(in srgb, var(--green) 14%, var(--bg));
 }
 
+/* Prohibition sign drawn from borders: a ring with a diagonal bar
+   running from bottom left to top right. */
+.block-icon {
+    position: relative;
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    vertical-align: middle;
+}
+
+.block-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+.block-icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: 11px;
+    background: currentColor;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.hint-block {
+    width: 10px;
+    height: 10px;
+    color: var(--red);
+    vertical-align: -1px;
+}
+
+.hint-block::after {
+    height: 8px;
+}
+
+.domain-block-btn:hover {
+    color: var(--red);
+    background: color-mix(in srgb, var(--red) 10%, var(--bg));
+}
+
+/* Blocked domain: the row is tinted red and the name and sign turn red.
+   It normally vanishes with its cookies a moment later. */
+.domain-subgroup.blocked .domain-header-row .group-header,
+.domain-subgroup.blocked .domain-keep-btn,
+.domain-subgroup.blocked .domain-block-btn,
+.domain-subgroup.blocked .domain-delete-btn {
+    background: color-mix(in srgb, var(--red) 12%, var(--bg));
+}
+
+.domain-subgroup.blocked .group-label,
+.domain-subgroup.blocked .domain-block-btn {
+    color: var(--red);
+}
+
 /* Domain being left alone: the whole header row, including the ∞ and ✕
    cells, is tinted green and the domain name and ∞ turn green. */
 .domain-subgroup.kept .domain-header-row .group-header,
 .domain-subgroup.kept .domain-keep-btn,
+.domain-subgroup.kept .domain-block-btn,
 .domain-subgroup.kept .domain-delete-btn {
     background: color-mix(in srgb, var(--green) 12%, var(--bg));
 }
@@ -626,6 +692,7 @@ canvas {
 }
 
 .domain-subgroup.kept .domain-keep-btn:hover,
+.domain-subgroup.kept .domain-block-btn:hover,
 .domain-subgroup.kept .domain-delete-btn:hover {
     background: color-mix(in srgb, var(--green) 22%, var(--bg));
 }

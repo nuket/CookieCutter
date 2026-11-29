@@ -105,7 +105,7 @@
     "message": "추가"
   },
   "hint": {
-    "message": "아래 {link}에서 {inf} 버튼으로도 도메인을 그대로 두도록 표시할 수 있습니다."
+    "message": "아래 {link}에서 {inf} 버튼으로 도메인을 그대로 두거나 {block} 버튼으로 차단할 수도 있습니다."
   },
   "hintLink": {
     "message": "'도메인별' 목록"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "$DOMAIN$ 보호 해제",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "차단됨"
+  },
+  "blockedTip": {
+    "message": "이 도메인의 쿠키는 설정되는 즉시 삭제됩니다"
+  },
+  "blockOffTip": {
+    "message": "$DOMAIN$의 쿠키 설정 차단",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "차단됨: 클릭하면 이 도메인이 다시 쿠키를 설정할 수 있습니다"
+  },
+  "stopBlockingTip": {
+    "message": "$DOMAIN$ 차단 해제",
     "placeholders": {
       "domain": {
         "content": "$1"

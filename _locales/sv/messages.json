@@ -105,7 +105,7 @@
     "message": "Lägg till"
   },
   "hint": {
-    "message": "Du kan också markera en domän att lämna i fred med dess {inf}-knapp i {link} nedan."
+    "message": "Du kan också markera en domän att lämna i fred med dess {inf}-knapp, eller blockera den med dess {block}-knapp, i {link} nedan."
   },
   "hintLink": {
     "message": "listan Per domän"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Sluta skydda $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Blockerade"
+  },
+  "blockedTip": {
+    "message": "Kakor från dessa domäner raderas i samma stund som de sätts"
+  },
+  "blockOffTip": {
+    "message": "Blockera $DOMAIN$ från att sätta kakor",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Blockerad: klicka för att låta domänen sätta kakor igen"
+  },
+  "stopBlockingTip": {
+    "message": "Sluta blockera $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

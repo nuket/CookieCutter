@@ -105,7 +105,7 @@
     "message": "添加"
   },
   "hint": {
-    "message": "你也可以在下方的{link}中用 {inf} 按钮把域名标记为不处理。"
+    "message": "你也可以在下方的{link}中用 {inf} 按钮把域名标记为不处理，或用 {block} 按钮屏蔽它。"
   },
   "hintLink": {
     "message": "“按域名”列表"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "停止保护 $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "已屏蔽"
+  },
+  "blockedTip": {
+    "message": "这些域名的 Cookie 一经设置即被删除"
+  },
+  "blockOffTip": {
+    "message": "禁止 $DOMAIN$ 设置 Cookie",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "已屏蔽：点击可让此域名重新设置 Cookie"
+  },
+  "stopBlockingTip": {
+    "message": "停止屏蔽 $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

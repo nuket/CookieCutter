@@ -105,7 +105,7 @@
     "message": "شامل کریں"
   },
   "hint": {
-    "message": "آپ نیچے {link} میں {inf} بٹن سے بھی کسی ڈومین کو چھوڑ دینے کے لیے نشان زد کر سکتے ہیں۔"
+    "message": "آپ نیچے {link} میں {inf} بٹن سے کسی ڈومین کو چھوڑ دینے کے لیے، یا {block} بٹن سے اسے مسدود کرنے کے لیے بھی نشان زد کر سکتے ہیں۔"
   },
   "hintLink": {
     "message": "«ڈومین کے لحاظ سے» فہرست"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "$DOMAIN$ کا تحفظ ختم کریں",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "مسدود"
+  },
+  "blockedTip": {
+    "message": "ان ڈومینز کی کوکیز سیٹ ہوتے ہی حذف کر دی جاتی ہیں"
+  },
+  "blockOffTip": {
+    "message": "$DOMAIN$ کو کوکیز سیٹ کرنے سے روکیں",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "مسدود: اس ڈومین کو دوبارہ کوکیز سیٹ کرنے دینے کے لیے کلک کریں"
+  },
+  "stopBlockingTip": {
+    "message": "$DOMAIN$ کو مسدود کرنا بند کریں",
     "placeholders": {
       "domain": {
         "content": "$1"

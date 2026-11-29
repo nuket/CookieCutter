@@ -105,7 +105,7 @@
     "message": "Hozzáadás"
   },
   "hint": {
-    "message": "Egy domaint a lenti {link} {inf} gombjával is békén hagyhat."
+    "message": "Egy domaint a lenti {link} {inf} gombjával békén hagyhat, vagy a {block} gombjával letilthat."
   },
   "hintLink": {
     "message": "Domain szerinti lista"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "$DOMAIN$ védelmének megszüntetése",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Letiltva"
+  },
+  "blockedTip": {
+    "message": "Ezeknek a domaineknek a sütijei a beállításuk pillanatában törlődnek"
+  },
+  "blockOffTip": {
+    "message": "$DOMAIN$ ne állíthasson be sütiket",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Letiltva: kattintson, hogy ez a domain újra beállíthasson sütiket"
+  },
+  "stopBlockingTip": {
+    "message": "$DOMAIN$ letiltásának megszüntetése",
     "placeholders": {
       "domain": {
         "content": "$1"

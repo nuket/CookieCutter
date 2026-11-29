@@ -111,6 +111,7 @@ export const DEFAULT_SETTINGS = {
     sessionMaxAgeEnabled: true,
     clearOnSleep:         false,  // delete session cookies on sleep / lock / browser start
     exemptDomains:        [],     // "leave alone" domains: never aged or cleared automatically
+    blockedDomains:       [],     // domains whose cookies are deleted the moment they are set
 };
 
 export async function loadSettings() {
@@ -123,7 +124,7 @@ export async function loadSettings() {
 }
 
 // --------------------------------------------------------------------------
-// Exempt ("leave alone") domains
+// Domain lists ("leave alone" and "blocked")
 // --------------------------------------------------------------------------
 
 // Reduce user input or a cookie domain to a bare lowercase host:
@@ -142,6 +143,7 @@ export function domainMatches(cookieDomain, entry) {
     return d === entry || d.endsWith('.' + entry);
 }
 
-export function isExempt(cookieDomain, exemptDomains) {
-    return exemptDomains.some(e => domainMatches(cookieDomain, e));
+// True when cookieDomain is covered by any entry in the list.
+export function domainInList(cookieDomain, list) {
+    return list.some(e => domainMatches(cookieDomain, e));
 }

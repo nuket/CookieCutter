@@ -105,7 +105,7 @@
     "message": "Dodaj"
   },
   "hint": {
-    "message": "Domenę możesz też oznaczyć jako nieruszaną przyciskiem {inf} na {link} poniżej."
+    "message": "Domenę możesz też oznaczyć jako nieruszaną przyciskiem {inf} lub zablokować przyciskiem {block} na {link} poniżej."
   },
   "hintLink": {
     "message": "liście Według domeny"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Przestań chronić $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Zablokowane"
+  },
+  "blockedTip": {
+    "message": "Ciasteczka z tych domen są usuwane w chwili ustawienia"
+  },
+  "blockOffTip": {
+    "message": "Zablokuj ustawianie ciasteczek przez $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Zablokowane: kliknij, aby ta domena znów mogła ustawiać ciasteczka"
+  },
+  "stopBlockingTip": {
+    "message": "Przestań blokować $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

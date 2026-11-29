@@ -105,7 +105,7 @@
     "message": "เพิ่ม"
   },
   "hint": {
-    "message": "คุณยังสามารถทำเครื่องหมายโดเมนให้ไม่ยุ่งได้ด้วยปุ่ม {inf} ของโดเมนนั้นใน{link}ด้านล่าง"
+    "message": "คุณยังสามารถทำเครื่องหมายโดเมนให้ไม่ยุ่งด้วยปุ่ม {inf} หรือบล็อกด้วยปุ่ม {block} ของโดเมนนั้นใน{link}ด้านล่าง"
   },
   "hintLink": {
     "message": "รายการตามโดเมน"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "เลิกปกป้อง $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "ถูกบล็อก"
+  },
+  "blockedTip": {
+    "message": "คุกกี้จากโดเมนเหล่านี้จะถูกลบทันทีที่ถูกตั้งค่า"
+  },
+  "blockOffTip": {
+    "message": "บล็อกไม่ให้ $DOMAIN$ ตั้งค่าคุกกี้",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "ถูกบล็อก: คลิกเพื่อให้โดเมนนี้ตั้งค่าคุกกี้ได้อีกครั้ง"
+  },
+  "stopBlockingTip": {
+    "message": "เลิกบล็อก $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

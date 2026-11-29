@@ -105,7 +105,7 @@
     "message": "Adaugă"
   },
   "hint": {
-    "message": "Poți marca un domeniu ca lăsat în pace și cu butonul său {inf} din {link} de mai jos."
+    "message": "Poți marca un domeniu ca lăsat în pace cu butonul său {inf}, sau îl poți bloca cu butonul său {block}, din {link} de mai jos."
   },
   "hintLink": {
     "message": "lista După domeniu"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Nu mai proteja $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Blocate"
+  },
+  "blockedTip": {
+    "message": "Cookie-urile de la aceste domenii sunt șterse în momentul în care sunt setate"
+  },
+  "blockOffTip": {
+    "message": "Împiedică $DOMAIN$ să seteze cookie-uri",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Blocat: dă clic pentru a lăsa acest domeniu să seteze din nou cookie-uri"
+  },
+  "stopBlockingTip": {
+    "message": "Nu mai bloca $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

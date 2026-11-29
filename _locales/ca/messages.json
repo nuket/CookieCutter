@@ -105,7 +105,7 @@
     "message": "Afegeix"
   },
   "hint": {
-    "message": "També pots marcar un domini perquè no es toqui amb el seu botó {inf} a la {link} de sota."
+    "message": "També pots marcar un domini perquè no es toqui amb el seu botó {inf}, o bloquejar-lo amb el seu botó {block}, a la {link} de sota."
   },
   "hintLink": {
     "message": "llista Per domini"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Deixa de protegir $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Bloquejats"
+  },
+  "blockedTip": {
+    "message": "Les galetes d'aquests dominis s'esborren en el moment en què s'estableixen"
+  },
+  "blockOffTip": {
+    "message": "Bloqueja $DOMAIN$ perquè no estableixi galetes",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Bloquejat: fes clic perquè aquest domini torni a poder establir galetes"
+  },
+  "stopBlockingTip": {
+    "message": "Deixa de bloquejar $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

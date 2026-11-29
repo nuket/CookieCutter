@@ -105,7 +105,7 @@
     "message": "הוספה"
   },
   "hint": {
-    "message": "אפשר גם לסמן דומיין להנחה באמצעות הכפתור {inf} שלו ב{link} למטה."
+    "message": "אפשר גם לסמן דומיין להנחה באמצעות הכפתור {inf} שלו, או לחסום אותו באמצעות הכפתור {block} שלו, ב{link} למטה."
   },
   "hintLink": {
     "message": "רשימה לפי דומיין"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "הפסקת ההגנה על $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "חסומים"
+  },
+  "blockedTip": {
+    "message": "עוגיות מהדומיינים האלה נמחקות ברגע שהן נקבעות"
+  },
+  "blockOffTip": {
+    "message": "לחסום את $DOMAIN$ מלקבוע עוגיות",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "חסום: לחיצה תאפשר לדומיין הזה לקבוע עוגיות שוב"
+  },
+  "stopBlockingTip": {
+    "message": "להפסיק לחסום את $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

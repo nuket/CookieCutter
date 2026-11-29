@@ -105,7 +105,7 @@
     "message": "إضافة"
   },
   "hint": {
-    "message": "يمكنك أيضًا وضع علامة «اتركه» على نطاق عبر زر {inf} الخاص به في {link} أدناه."
+    "message": "يمكنك أيضًا وضع علامة «اتركه» على نطاق عبر زر {inf} الخاص به، أو حظره عبر زر {block} الخاص به، في {link} أدناه."
   },
   "hintLink": {
     "message": "قائمة «حسب النطاق»"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "إيقاف حماية $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "محظور"
+  },
+  "blockedTip": {
+    "message": "تُحذف ملفات تعريف الارتباط من هذه النطاقات فور تعيينها"
+  },
+  "blockOffTip": {
+    "message": "منع $DOMAIN$ من تعيين ملفات تعريف الارتباط",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "محظور: انقر للسماح لهذا النطاق بتعيين ملفات تعريف الارتباط مجددًا"
+  },
+  "stopBlockingTip": {
+    "message": "إيقاف حظر $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

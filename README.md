@@ -57,6 +57,15 @@ Add a domain by typing it, or click the **∞** button on a domain in the
 _By Domain_ list. A listed domain covers all its subdomains. The ✕ button
 on a domain group still deletes its cookies when you ask.
 
+**Blocked.** Domains listed here may not keep cookies at all: everything
+they have is deleted when you add them, and any cookie they set later is
+deleted the moment it appears. Add a domain by typing it, or click the
+**⊘** button on a domain in the _By Domain_ list. A domain is either left
+alone or blocked, never both; adding it to one list drops it from the
+other. Note that a blocked site can still read a cookie in the instant
+before the extension removes it, so this is a cleanup rule rather than a
+browser-level block.
+
 You can see the `max-age` enforcement in the service worker console log.
 
 ![Service Worker Console Log](ui-console.png)

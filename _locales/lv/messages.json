@@ -105,7 +105,7 @@
     "message": "Pievienot"
   },
   "hint": {
-    "message": "Domēnu var atzīmēt kā neaiztiekamu arī ar tā pogu {inf} {link} zemāk."
+    "message": "Domēnu var atzīmēt kā neaiztiekamu ar tā pogu {inf} vai bloķēt ar pogu {block} {link} zemāk."
   },
   "hintLink": {
     "message": "sarakstā “Pēc domēna”"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Pārtraukt aizsargāt $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Bloķēti"
+  },
+  "blockedTip": {
+    "message": "Šo domēnu sīkdatnes tiek dzēstas tūlīt pēc to iestatīšanas"
+  },
+  "blockOffTip": {
+    "message": "Neļaut $DOMAIN$ iestatīt sīkdatnes",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Bloķēts: noklikšķiniet, lai šis domēns atkal varētu iestatīt sīkdatnes"
+  },
+  "stopBlockingTip": {
+    "message": "Pārtraukt bloķēt $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

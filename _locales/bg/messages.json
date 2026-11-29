@@ -105,7 +105,7 @@
     "message": "Добави"
   },
   "hint": {
-    "message": "Можете да отбележите домейн като непипан и с бутона му {inf} в {link} по-долу."
+    "message": "Можете да отбележите домейн като непипан с бутона му {inf} или да го блокирате с бутона му {block} в {link} по-долу."
   },
   "hintLink": {
     "message": "списъка „По домейн“"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Спри да защитаваш $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Блокирани"
+  },
+  "blockedTip": {
+    "message": "Бисквитките от тези домейни се изтриват в момента на задаването им"
+  },
+  "blockOffTip": {
+    "message": "Блокирай $DOMAIN$ да задава бисквитки",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Блокиран: щракнете, за да може този домейн отново да задава бисквитки"
+  },
+  "stopBlockingTip": {
+    "message": "Спри блокирането на $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

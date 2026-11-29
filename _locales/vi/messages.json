@@ -105,7 +105,7 @@
     "message": "Thêm"
   },
   "hint": {
-    "message": "Bạn cũng có thể đánh dấu để yên một tên miền bằng nút {inf} của nó trong {link} bên dưới."
+    "message": "Bạn cũng có thể đánh dấu để yên một tên miền bằng nút {inf} của nó, hoặc chặn nó bằng nút {block} của nó, trong {link} bên dưới."
   },
   "hintLink": {
     "message": "danh sách Theo tên miền"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Ngừng bảo vệ $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Đã chặn"
+  },
+  "blockedTip": {
+    "message": "Cookie từ các tên miền này bị xóa ngay khi được đặt"
+  },
+  "blockOffTip": {
+    "message": "Chặn $DOMAIN$ đặt cookie",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Đã chặn: nhấp để cho phép tên miền này đặt cookie trở lại"
+  },
+  "stopBlockingTip": {
+    "message": "Ngừng chặn $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

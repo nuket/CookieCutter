@@ -105,7 +105,7 @@
     "message": "Legg til"
   },
   "hint": {
-    "message": "Du kan også merke et domene som skal la være, med {inf}-knappen i {link} nedenfor."
+    "message": "Du kan også merke et domene som skal la være, med {inf}-knappen, eller blokkere det med {block}-knappen, i {link} nedenfor."
   },
   "hintLink": {
     "message": "listen Etter domene"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Slutt å beskytte $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Blokkert"
+  },
+  "blockedTip": {
+    "message": "Informasjonskapsler fra disse domenene slettes i det øyeblikket de settes"
+  },
+  "blockOffTip": {
+    "message": "Blokker $DOMAIN$ fra å sette informasjonskapsler",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Blokkert: klikk for å la dette domenet sette informasjonskapsler igjen"
+  },
+  "stopBlockingTip": {
+    "message": "Slutt å blokkere $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

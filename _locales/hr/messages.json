@@ -105,7 +105,7 @@
     "message": "Dodaj"
   },
   "hint": {
-    "message": "Domenu možete označiti kao nedirnutu i njezinim gumbom {inf} na {link} ispod."
+    "message": "Domenu možete označiti kao nedirnutu njezinim gumbom {inf} ili je blokirati gumbom {block} na {link} ispod."
   },
   "hintLink": {
     "message": "popisu Po domeni"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Prestani štititi $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Blokirano"
+  },
+  "blockedTip": {
+    "message": "Kolačići s ovih domena brišu se čim se postave"
+  },
+  "blockOffTip": {
+    "message": "Zabrani domeni $DOMAIN$ postavljanje kolačića",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Blokirano: kliknite da ova domena opet smije postavljati kolačiće"
+  },
+  "stopBlockingTip": {
+    "message": "Prestani blokirati $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"

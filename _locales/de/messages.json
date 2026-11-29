@@ -105,7 +105,7 @@
     "message": "Hinzufügen"
   },
   "hint": {
-    "message": "Eine Domain lässt sich auch über ihre {inf}-Schaltfläche in der {link} unten in Ruhe lassen."
+    "message": "Eine Domain lässt sich auch über ihre {inf}-Schaltfläche in Ruhe lassen oder über ihre {block}-Schaltfläche blockieren, in der {link} unten."
   },
   "hintLink": {
     "message": "Liste „Nach Domain“"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "$DOMAIN$ nicht mehr in Ruhe lassen",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Blockiert"
+  },
+  "blockedTip": {
+    "message": "Cookies dieser Domains werden gelöscht, sobald sie gesetzt werden"
+  },
+  "blockOffTip": {
+    "message": "$DOMAIN$ das Setzen von Cookies verbieten",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Blockiert: Klicken, damit diese Domain wieder Cookies setzen darf"
+  },
+  "stopBlockingTip": {
+    "message": "$DOMAIN$ nicht mehr blockieren",
     "placeholders": {
       "domain": {
         "content": "$1"

@@ -105,7 +105,7 @@
     "message": "Pridėti"
   },
   "hint": {
-    "message": "Domeną neliesti galite pažymėti ir jo mygtuku {inf} {link} žemiau."
+    "message": "Domeną neliesti galite pažymėti jo mygtuku {inf} arba blokuoti mygtuku {block} {link} žemiau."
   },
   "hintLink": {
     "message": "sąraše „Pagal domeną“"
@@ -265,6 +265,31 @@
   },
   "stopLeavingAloneTip": {
     "message": "Nebesaugoti $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedLabel": {
+    "message": "Blokuojami"
+  },
+  "blockedTip": {
+    "message": "Šių domenų slapukai ištrinami vos tik nustatyti"
+  },
+  "blockOffTip": {
+    "message": "Neleisti $DOMAIN$ nustatyti slapukų",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockOnTip": {
+    "message": "Blokuojama: spustelėkite, kad šis domenas vėl galėtų nustatyti slapukus"
+  },
+  "stopBlockingTip": {
+    "message": "Nustoti blokuoti $DOMAIN$",
     "placeholders": {
       "domain": {
         "content": "$1"
