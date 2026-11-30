@@ -421,10 +421,21 @@ canvas {
     border-color: var(--accent);
 }
 
+/* "days" and "hours" differ in width, in every language differently. So
+   that the two number boxes still line up, each unit label also holds an
+   invisible copy of the other one's word in the same grid cell, which makes
+   both labels as wide as the longer word. The visible word sits against
+   its box; any spare room is on the far side. */
 .unit {
+    display: inline-grid;
+    justify-items: start;
     font-size: 14px;
     color: var(--dim);
 }
+
+.unit > * { grid-area: 1 / 1; }
+
+.unit-other { visibility: hidden; }
 
 .btn {
     padding: 3px 10px;
