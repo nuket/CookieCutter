@@ -1,0 +1,60 @@
+CookieCutter changes, 1.7.5 to 1.9.0
+====================================
+
+1.9.0
+-----
+
+Asks before changing cookies you already have
+- A new installation changes nothing until you click Start. It opens its
+  panel in a tab, puts a "!" on the toolbar button, and shows how many
+  cookies the settings would shorten and how many session cookies would
+  go on the timer. Each line has a "change this" link to its setting.
+- Installations updated from an earlier version carry on without asking.
+- Lowering the max age, or switching on or lowering the session limit,
+  now shows how many cookies it would shorten or delete and waits for
+  Apply or Cancel. Changes that touch no cookie save as before.
+
+Tutorial
+- Eight steps through each setting, the By Domain list and its three
+  buttons. Opens from the first-run card or the Tutorial link in Settings.
+
+Removed
+- Apply Now: the once-a-minute sweep already does it.
+- Delete Long-Lasting Cookies: lowering the max age covers it. The X
+  button on a domain still deletes that domain's cookies.
+
+Panel
+- Works as an ordinary tab: at most 640 px wide, and it scrolls as a
+  whole when the window is too short.
+- Firefox for Android: the toolbar entry opens the panel in a tab.
+- The days and hours boxes line up.
+- Settings tooltips show anywhere in a row, not only over the label.
+- All new text is translated into the other 43 languages.
+
+1.8.0
+-----
+
+Fixed
+- A cookie that a site set and deleted straight away could come back for
+  the full max age.
+- A cookie re-set with a new value, or as a session cookie, could be
+  overwritten with its old value.
+- The extension's own writes were counted as site updates when a site
+  rewrote a cookie in a tight loop.
+- Counters and chart stopped updating while cookie activity was constant.
+- The cookie list did not refresh after the sweep shortened cookies.
+- Typed domains: non-ASCII names, "*.example.com", ports and IPv6 are
+  now understood; junk is refused.
+
+Firefox
+- Cookies in container tabs are covered by every rule and listed.
+- Names of private-window cookies are no longer written to storage.
+
+Safety
+- If stored settings cannot be read, the extension does nothing until
+  they can, rather than applying the default rules.
+
+Development
+-----------
+- Headless regression suite: python3 test/run.py (18 tests, 239 checks).
+- Check against a real Firefox: python3 test/real_firefox.py.
