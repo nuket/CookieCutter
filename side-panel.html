@@ -78,13 +78,14 @@
     <details class="settings" id="settings" open>
         <summary data-i18n="settings">Settings</summary>
 
-        <div class="setting-row">
-            <label for="max-age" data-i18n="maxAgeLabel" data-i18n-title="maxAgeTip" title="Cookies with an expiry date are cut down to expire this many days after being set.">Persistent cookie max age</label>
+        <!-- Each row's tooltip is on the row itself, so it shows wherever in the row the pointer rests. -->
+        <div class="setting-row" data-i18n-title="maxAgeTip" title="Cookies with an expiry date are cut down to expire this many days after being set.">
+            <label for="max-age" data-i18n="maxAgeLabel">Persistent cookie max age</label>
             <input type="number" id="max-age" min="1" step="1" value="14">
             <span class="unit"><span data-i18n="unitDays">days</span><span class="unit-other" data-i18n="unitHours" aria-hidden="true">hours</span></span>
         </div>
-        <div class="setting-row">
-            <label class="switch" data-i18n-title="sessionMaxAgeTip" title="Delete session cookies this long after the site last set them">
+        <div class="setting-row" data-i18n-title="sessionMaxAgeTip" title="Delete session cookies this long after the site last set them">
+            <label class="switch">
                 <input type="checkbox" id="session-max-age-enabled" checked>
                 <span class="slider"></span>
             </label>
@@ -102,22 +103,22 @@
             </div>
         </div>
 
-        <div class="setting-row">
-            <label class="switch" data-i18n-title="clearOnSleepTip" title="Delete all session cookies when the screen locks, the machine wakes from sleep, or the browser starts">
+        <div class="setting-row" data-i18n-title="clearOnSleepTip" title="Delete all session cookies when the screen locks, the machine wakes from sleep, or the browser starts">
+            <label class="switch">
                 <input type="checkbox" id="clear-on-sleep">
                 <span class="slider"></span>
             </label>
             <label for="clear-on-sleep" data-i18n="clearOnSleepLabel">Clear session cookies on sleep, lock or browser start</label>
         </div>
 
-        <div class="setting-row">
-            <label for="exempt-input" data-i18n="leaveAloneLabel" data-i18n-title="leaveAloneTip" title="Cookies on these domains are never aged or cleared automatically">Leave alone</label>
+        <div class="setting-row" data-i18n-title="leaveAloneTip" title="Cookies on these domains are never aged or cleared automatically">
+            <label for="exempt-input" data-i18n="leaveAloneLabel">Leave alone</label>
             <input type="text" id="exempt-input" placeholder="example.com" data-i18n-placeholder="leaveAlonePlaceholder" spellcheck="false" autocomplete="off">
             <button id="exempt-add" class="btn" data-i18n="add">Add</button>
         </div>
 
-        <div class="setting-row">
-            <label for="blocked-input" data-i18n="blockedLabel" data-i18n-title="blockedTip" title="Cookies from these domains are deleted the moment they are set">Blocked</label>
+        <div class="setting-row" data-i18n-title="blockedTip" title="Cookies from these domains are deleted the moment they are set">
+            <label for="blocked-input" data-i18n="blockedLabel">Blocked</label>
             <input type="text" id="blocked-input" placeholder="example.com" data-i18n-placeholder="leaveAlonePlaceholder" spellcheck="false" autocomplete="off">
             <button id="blocked-add" class="btn" data-i18n="add">Add</button>
         </div>

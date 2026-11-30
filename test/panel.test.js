@@ -63,5 +63,27 @@ import('./side-panel.js').then(async () => {
         ['max-age', 'session-max-age', 'clear-on-sleep', 'exempt-input', 'blocked-input']);
     T.eq('the only buttons in Settings add a domain, answer a held limit or follow the hint',
         $$('#settings button').map(b => b.id), ['confirm-cancel', 'confirm-apply', 'exempt-add', 'blocked-add', 'goto-by-domain']);
+
+    // Tooltips belong to the row, so they show wherever in it the pointer rests.
+    T.eq('every Settings row has its tooltip', $$('#settings .setting-row').map(r => r.title), [
+        'Cookies with an expiry date are cut down to expire this many days after being set.',
+        'Delete session cookies this long after the site last set them',
+        'Delete all session cookies when the screen locks, the machine wakes from sleep, or the browser starts',
+        'Cookies on these domains are never aged or cleared automatically',
+        'Cookies from these domains are deleted the moment they are set',
+    ]);
+    // Walk the pointer across each row: whatever it is over, the tooltip that would show is the row's.
+    const strays = [];
+    let probed = 0;
+    for (const row of $$('#settings .setting-row')) {
+        const r = row.getBoundingClientRect();
+        for (let x = r.left + 2; x < r.right - 1; x += 6) {
+            const hit = document.elementFromPoint(x, r.top + r.height / 2);
+            probed++;
+            if (hit?.closest('[title]') !== row) strays.push(`${row.title.slice(0, 24)}… at x=${Math.round(x)}: ${hit?.tagName}`);
+        }
+    }
+    T.check('and shows it across its whole width, over label, switch, box, unit and button alike', probed > 300 && strays.length === 0,
+        `${probed} points, ${strays.slice(0, 5).join('; ')}`);
     T.done();
 });

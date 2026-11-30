@@ -58,9 +58,9 @@ Every test must end with `T.done()`.
 
 | Test | Covers |
 |---|---|
-| `panel` | rendering of every section, markup in cookie names shown as text, group collapse and expand, leave-alone from the list, the section and the field, ✕ deletion, hint link, expand and collapse all, what Settings holds |
+| `panel` | rendering of every section, markup in cookie names shown as text, group collapse and expand, leave-alone from the list, the section and the field, ✕ deletion, hint link, expand and collapse all, what Settings holds, a tooltip across the whole of each Settings row |
 | `block` | block button, exclusivity with leave-alone in both directions and across parent domains, the Blocked section, long domain names ellipsized with buttons in view |
-| `layout` | unit labels and Add buttons ending on one line, footer version from the manifest |
+| `layout` | the days and hours boxes lined up with each unit word beside its box, unit labels and Add buttons ending on one line, footer version from the manifest |
 | `compact` | stat tiles as three significant digits with K/M suffix and exact tooltip |
 | `perf` | chart painted once when empty, no redraws or rebuilds while idle, capped animation during activity, one rebuild per changed jar, nothing while hidden |
 | `worker` | startup sweep, add/update/expired counting, capping on set without counting our own write, exemptions, a lowered limit cutting without restarting session clocks, lock clearing, blocked purge and on-sight deletion |
