@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "uur"
   },
-  "applyNow": {
-    "message": "Nu toepassen"
-  },
-  "applyTip": {
-    "message": "De maximale leeftijd van alle cookies nu inkorten tot $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Langlevende cookies verwijderen"
-  },
-  "deleteTip": {
-    "message": "Alle cookies die pas over meer dan $DAYS$ verlopen nu verwijderen.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 dag"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Geblokkeerd: klik om dit domein weer cookies te laten zetten"
   },
-  "working": {
-    "message": "Bezig…"
+  "hourOne": {
+    "message": "1 uur"
   },
-  "capped": {
-    "message": "$N$ ingekort",
+  "hourOther": {
+    "message": "$N$ uur",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ verwijderd",
+  "tutorial": {
+    "message": "Rondleiding"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter is nog niet gestart"
+  },
+  "firstRunBody": {
+    "message": "Er is nog geen cookie gewijzigd. Bij het starten worden de instellingen hieronder toegepast op de cookies die al in deze browser staan. Pas ze eerst aan als je wilt, of geef aan welke sites je met rust wilt laten."
+  },
+  "impactShorten": {
+    "message": "Permanente cookies waarvan de vervaltijd wordt ingekort tot $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Mislukt"
+  "impactBlocked": {
+    "message": "Cookies van geblokkeerde domeinen die worden verwijderd"
   },
-  "nothingToDelete": {
-    "message": "Niets te verwijderen"
-  },
-  "clickToConfirm": {
-    "message": "Klik nogmaals om te bevestigen"
-  },
-  "deleteConfirm": {
-    "message": "$N$ verwijderen?",
+  "impactSessionTimer": {
+    "message": "Sessiecookies die worden verwijderd $HOURS$ nadat ze voor het laatst zijn gezet",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Sessiecookies die nu worden verwijderd"
+  },
+  "changeThis": {
+    "message": "wijzigen"
+  },
+  "start": {
+    "message": "Starten"
+  },
+  "confirmIntro": {
+    "message": "Dit wijzigt cookies die al in de browser staan en kan niet ongedaan worden gemaakt:"
+  },
+  "apply": {
+    "message": "Toepassen"
+  },
+  "cancel": {
+    "message": "Annuleren"
+  },
+  "tourBack": {
+    "message": "Terug"
+  },
+  "tourNext": {
+    "message": "Volgende"
+  },
+  "tourDone": {
+    "message": "Klaar"
+  },
+  "tourClose": {
+    "message": "Rondleiding sluiten"
+  },
+  "tourIntroTitle": {
+    "message": "Zo werkt CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Websites zetten cookies die jaren kunnen blijven bestaan. CookieCutter kort dat in: een site die je niet meer bezoekt, vergeet je binnen enkele dagen, terwijl een site die je blijft gebruiken zijn cookies meestal gewoon opnieuw zet. De volgende stappen lopen elke instelling langs."
+  },
+  "tourMaxAge": {
+    "message": "Een cookie met een vervaldatum mag hooguit dit aantal dagen blijven bestaan, gerekend vanaf het moment dat de site het heeft gezet. Telkens als de site het cookie opnieuw zet, begint de telling opnieuw. Verlaag je het getal, dan worden ook cookies ingekort die je al hebt: je ziet eerst hoeveel en moet het bevestigen."
+  },
+  "tourSession": {
+    "message": "Sessiecookies hebben geen vervaldatum en horen te verdwijnen wanneer de browser sluit. Browsers die je tabbladen herstellen, bewaren ze, waardoor ze maanden kunnen blijven bestaan. Staat dit aan, dan wordt een sessiecookie verwijderd dit aantal uur nadat de site het voor het laatst heeft gezet."
+  },
+  "tourSleep": {
+    "message": "Staat dit aan, dan worden alle sessiecookies ook verwijderd wanneer het scherm vergrendelt, de computer uit de slaapstand komt en de browser start. Sites die je met een sessiecookie ingelogd houden, vragen je dan telkens opnieuw in te loggen."
+  },
+  "tourLeaveAlone": {
+    "message": "Cookies van de domeinen in deze lijst worden door deze regels nooit ingekort of verwijderd. Gebruik de lijst voor sites waar je ingelogd wilt blijven. Een domein in de lijst geldt ook voor zijn subdomeinen."
+  },
+  "tourBlocked": {
+    "message": "Domeinen in deze lijst mogen geen cookies bewaren: de cookies die ze hebben worden verwijderd, en elk nieuw cookie wordt verwijderd zodra het wordt gezet. Zo'n site vergeet je bij elk bezoek en werkt mogelijk niet goed."
+  },
+  "tourByDomain": {
+    "message": "Het gedeelte Per domein toont elke site die cookies in deze browser heeft. Klik op een domein om de cookies te zien, wanneer elk cookie voor het laatst is gezet en wanneer het verloopt."
+  },
+  "tourButtonsTitle": {
+    "message": "Domeinknoppen"
+  },
+  "tourButtons": {
+    "message": "{inf} laat het domein met rust. {block} blokkeert het en verwijdert de cookies ervan. {x} verwijdert de cookies één keer; de site kan ze opnieuw zetten. Domeinen die je markeert, staan onder Met rust gelaten en Geblokkeerd aan het einde van de lijst, waar dezelfde knop het ongedaan maakt."
   }
 }

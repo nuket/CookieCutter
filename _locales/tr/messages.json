@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "saat"
   },
-  "applyNow": {
-    "message": "Şimdi uygula"
-  },
-  "applyTip": {
-    "message": "Tüm çerezlerin azami yaşını hemen $DAYS$ olarak kısalt.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Uzun ömürlü çerezleri sil"
-  },
-  "deleteTip": {
-    "message": "Süresi $DAYS$ sonra dolacak tüm çerezleri hemen sil.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 gün"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Engellendi: bu alan adının yeniden çerez ayarlamasına izin vermek için tıklayın"
   },
-  "working": {
-    "message": "Çalışıyor…"
+  "hourOne": {
+    "message": "1 saat"
   },
-  "capped": {
-    "message": "$N$ kısaltıldı",
+  "hourOther": {
+    "message": "$N$ saat",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ silindi",
+  "tutorial": {
+    "message": "Rehber"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter henüz başlatılmadı"
+  },
+  "firstRunBody": {
+    "message": "Hiçbir çerez değiştirilmedi. Başlattığınızda aşağıdaki ayarlar bu tarayıcıda zaten bulunan çerezlere uygulanır. İsterseniz önce ayarları değiştirin veya siteleri dokunulmaz olarak işaretleyin."
+  },
+  "impactShorten": {
+    "message": "Süresi $DAYS$ olarak kısaltılacak kalıcı çerezler",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Başarısız"
+  "impactBlocked": {
+    "message": "Silinecek engellenen alan adı çerezleri"
   },
-  "nothingToDelete": {
-    "message": "Silinecek bir şey yok"
-  },
-  "clickToConfirm": {
-    "message": "Onaylamak için tekrar tıklayın"
-  },
-  "deleteConfirm": {
-    "message": "$N$ silinsin mi?",
+  "impactSessionTimer": {
+    "message": "En son ayarlandıktan $HOURS$ sonra silinecek oturum çerezleri",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Şimdi silinecek oturum çerezleri"
+  },
+  "changeThis": {
+    "message": "değiştir"
+  },
+  "start": {
+    "message": "Başlat"
+  },
+  "confirmIntro": {
+    "message": "Bu işlem tarayıcıda zaten bulunan çerezleri değiştirir ve geri alınamaz:"
+  },
+  "apply": {
+    "message": "Uygula"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "tourBack": {
+    "message": "Geri"
+  },
+  "tourNext": {
+    "message": "İleri"
+  },
+  "tourDone": {
+    "message": "Bitir"
+  },
+  "tourClose": {
+    "message": "Rehberi kapat"
+  },
+  "tourIntroTitle": {
+    "message": "CookieCutter nasıl çalışır"
+  },
+  "tourIntro": {
+    "message": "Web siteleri yıllarca kalabilen çerezler ayarlar. CookieCutter bu süreyi kısaltır: ziyaret etmeyi bıraktığınız bir site sizi birkaç gün içinde unutur, kullanmayı sürdürdüğünüz bir site ise genellikle çerezlerini yeniden ayarlar. Sonraki adımlar her ayarı tek tek açıklar."
+  },
+  "tourMaxAge": {
+    "message": "Son kullanma tarihi olan bir çerez, sitesi onu ayarladıktan sonra en fazla bu kadar gün kalabilir. Site çerezi her yeniden ayarladığında sayım baştan başlar. Sayıyı düşürmek mevcut çerezlerinizi de kısaltır: önce kaç çerezin etkileneceği gösterilir ve onayınız istenir."
+  },
+  "tourSession": {
+    "message": "Oturum çerezlerinin son kullanma tarihi yoktur; tarayıcı kapanınca yok olmaları beklenir. Sekmelerinizi geri yükleyen tarayıcılar onları saklar, bu yüzden aylarca yaşayabilirler. Bu açıkken bir oturum çerezi, sitesi onu en son ayarladıktan bu kadar saat sonra silinir."
+  },
+  "tourSleep": {
+    "message": "Bu açıkken tüm oturum çerezleri ekran kilitlendiğinde, bilgisayar uykudan uyandığında ve tarayıcı başladığında da silinir. Oturumunuzu bir oturum çereziyle açık tutan siteler her seferinde yeniden oturum açmanızı ister."
+  },
+  "tourLeaveAlone": {
+    "message": "Burada listelenen alan adlarının çerezleri bu kurallarla hiçbir zaman kısaltılmaz veya silinmez. Bu listeyi, oturumunuzun açık kalmasını istediğiniz siteler için kullanın. Her kayıt alt alan adlarını da kapsar."
+  },
+  "tourBlocked": {
+    "message": "Burada listelenen alan adları çerez tutamaz: mevcut çerezleri silinir, yeni çerezler de ayarlandıkları anda silinir. Böyle bir site her ziyarette sizi unutur ve düzgün çalışmayabilir."
+  },
+  "tourByDomain": {
+    "message": "“Alan adına göre” bölümü, bu tarayıcıda çerezi olan her siteyi listeler. Çerezlerini, her birinin en son ne zaman ayarlandığını ve ne zaman dolacağını görmek için bir alan adına tıklayın."
+  },
+  "tourButtonsTitle": {
+    "message": "Alan adı düğmeleri"
+  },
+  "tourButtons": {
+    "message": "{inf} alan adını dokunulmaz olarak işaretler. {block} alan adını engeller ve çerezlerini siler. {x} çerezlerini bir kez siler; site onları yeniden ayarlayabilir. İşaretlediğiniz alan adları listenin sonunda “Dokunulmayanlar” ve “Engellenenler” altında yer alır; aynı düğme orada işareti kaldırır."
   }
 }

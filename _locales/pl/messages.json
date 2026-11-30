@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "godz."
   },
-  "applyNow": {
-    "message": "Zastosuj teraz"
-  },
-  "applyTip": {
-    "message": "Skróć teraz maksymalny wiek wszystkich ciasteczek do $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Usuń długotrwałe ciasteczka"
-  },
-  "deleteTip": {
-    "message": "Usuń teraz wszystkie ciasteczka, które wygasają za więcej niż $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 dzień"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Zablokowane: kliknij, aby ta domena znów mogła ustawiać ciasteczka"
   },
-  "working": {
-    "message": "Pracuję…"
+  "hourOne": {
+    "message": "1 godz."
   },
-  "capped": {
-    "message": "Skrócono: $N$",
+  "hourOther": {
+    "message": "$N$ godz.",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "Usunięto: $N$",
+  "tutorial": {
+    "message": "Samouczek"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter nie został jeszcze uruchomiony"
+  },
+  "firstRunBody": {
+    "message": "Żadne ciasteczko nie zostało zmienione. Uruchomienie zastosuje poniższe ustawienia do ciasteczek, które już są w tej przeglądarce. Jeśli chcesz, najpierw dostosuj ustawienia albo oznacz witryny jako nieruszane."
+  },
+  "impactShorten": {
+    "message": "Trwałe ciasteczka, których ważność zostanie skrócona do $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Niepowodzenie"
+  "impactBlocked": {
+    "message": "Ciasteczka z zablokowanych domen do usunięcia"
   },
-  "nothingToDelete": {
-    "message": "Nie ma czego usuwać"
-  },
-  "clickToConfirm": {
-    "message": "Kliknij ponownie, aby potwierdzić"
-  },
-  "deleteConfirm": {
-    "message": "Usunąć $N$?",
+  "impactSessionTimer": {
+    "message": "Ciasteczka sesyjne do usunięcia $HOURS$ po ostatnim ustawieniu",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Ciasteczka sesyjne do usunięcia teraz"
+  },
+  "changeThis": {
+    "message": "zmień"
+  },
+  "start": {
+    "message": "Uruchom"
+  },
+  "confirmIntro": {
+    "message": "Ta operacja zmieni ciasteczka, które już są w przeglądarce, i nie można jej cofnąć:"
+  },
+  "apply": {
+    "message": "Zastosuj"
+  },
+  "cancel": {
+    "message": "Anuluj"
+  },
+  "tourBack": {
+    "message": "Wstecz"
+  },
+  "tourNext": {
+    "message": "Dalej"
+  },
+  "tourDone": {
+    "message": "Gotowe"
+  },
+  "tourClose": {
+    "message": "Zamknij samouczek"
+  },
+  "tourIntroTitle": {
+    "message": "Jak działa CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Witryny ustawiają ciasteczka, które mogą istnieć latami. CookieCutter skraca ten czas: witryna, którą przestajesz odwiedzać, zapomina o tobie w ciągu kilku dni, a witryna, z której nadal korzystasz, zwykle po prostu ustawia swoje ciasteczka ponownie. Kolejne kroki omawiają każde ustawienie."
+  },
+  "tourMaxAge": {
+    "message": "Ciasteczko z datą wygaśnięcia może istnieć najwyżej tyle dni od chwili, gdy ustawiła je witryna. Za każdym razem, gdy witryna ustawia ciasteczko ponownie, odliczanie zaczyna się od nowa. Zmniejszenie tej liczby skraca ciasteczka, które już masz: najpierw zobaczysz, ile ich jest, i prośbę o potwierdzenie."
+  },
+  "tourSession": {
+    "message": "Ciasteczka sesyjne nie mają daty wygaśnięcia i powinny znikać po zamknięciu przeglądarki. Przeglądarki, które przywracają karty, zachowują je, więc mogą istnieć miesiącami. Gdy ta opcja jest włączona, ciasteczko sesyjne jest usuwane po tylu godzinach od ostatniego ustawienia przez witrynę."
+  },
+  "tourSleep": {
+    "message": "Gdy ta opcja jest włączona, wszystkie ciasteczka sesyjne są usuwane także wtedy, gdy ekran się blokuje, komputer budzi się z uśpienia i przeglądarka startuje. Witryny, które utrzymują logowanie dzięki ciasteczku sesyjnemu, za każdym razem poproszą o ponowne zalogowanie."
+  },
+  "tourLeaveAlone": {
+    "message": "Ciasteczka domen z tej listy nigdy nie są skracane ani usuwane przez te reguły. Używaj jej dla witryn, w których nie chcesz logować się ponownie. Wpis obejmuje też subdomeny."
+  },
+  "tourBlocked": {
+    "message": "Domeny z tej listy nie mogą przechowywać ciasteczek: te, które mają, są usuwane, a każde nowe jest usuwane w chwili ustawienia. Taka witryna zapomina o tobie przy każdej wizycie i może nie działać poprawnie."
+  },
+  "tourByDomain": {
+    "message": "Sekcja Według domeny zawiera wszystkie witryny, które mają ciasteczka w tej przeglądarce. Kliknij domenę, aby zobaczyć jej ciasteczka oraz to, kiedy każde zostało ostatnio ustawione i kiedy wygasa."
+  },
+  "tourButtonsTitle": {
+    "message": "Przyciski domen"
+  },
+  "tourButtons": {
+    "message": "{inf} oznacza domenę jako nieruszaną. {block} blokuje ją i usuwa jej ciasteczka. {x} usuwa jej ciasteczka jednorazowo; witryna może ustawić je ponownie. Oznaczone domeny znajdziesz na końcu listy w sekcjach Nieruszane i Zablokowane, gdzie ten sam przycisk cofa oznaczenie."
   }
 }

@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "時間"
   },
-  "applyNow": {
-    "message": "今すぐ適用"
-  },
-  "applyTip": {
-    "message": "すべての Cookie の最長有効期間を今すぐ $DAYS$ に短縮します。",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "長期 Cookie を削除"
-  },
-  "deleteTip": {
-    "message": "有効期限が $DAYS$ より先のすべての Cookie を今すぐ削除します。",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 日"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "ブロック中: クリックするとこのドメインは再び Cookie を設定できます"
   },
-  "working": {
-    "message": "処理中…"
+  "hourOne": {
+    "message": "1 時間"
   },
-  "capped": {
-    "message": "$N$ 件を短縮",
+  "hourOther": {
+    "message": "$N$ 時間",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ 件を削除",
+  "tutorial": {
+    "message": "チュートリアル"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter はまだ開始されていません"
+  },
+  "firstRunBody": {
+    "message": "まだ Cookie は 1 つも変更されていません。開始すると、下の設定がこのブラウザーに既にある Cookie に適用されます。必要に応じて先に設定を調整するか、そのままにするサイトを指定してください。"
+  },
+  "impactShorten": {
+    "message": "有効期限を $DAYS$ に短縮する永続 Cookie",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "失敗"
+  "impactBlocked": {
+    "message": "削除するブロック中ドメインの Cookie"
   },
-  "nothingToDelete": {
-    "message": "削除対象なし"
-  },
-  "clickToConfirm": {
-    "message": "もう一度クリックして確定"
-  },
-  "deleteConfirm": {
-    "message": "$N$ 件を削除しますか?",
+  "impactSessionTimer": {
+    "message": "最後に設定されてから $HOURS$ 後に削除するセッション Cookie",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "今すぐ削除するセッション Cookie"
+  },
+  "changeThis": {
+    "message": "変更"
+  },
+  "start": {
+    "message": "開始"
+  },
+  "confirmIntro": {
+    "message": "この操作はブラウザーに既にある Cookie を変更し、元に戻せません:"
+  },
+  "apply": {
+    "message": "適用"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "tourBack": {
+    "message": "戻る"
+  },
+  "tourNext": {
+    "message": "次へ"
+  },
+  "tourDone": {
+    "message": "完了"
+  },
+  "tourClose": {
+    "message": "チュートリアルを閉じる"
+  },
+  "tourIntroTitle": {
+    "message": "CookieCutter の仕組み"
+  },
+  "tourIntro": {
+    "message": "サイトが設定する Cookie は、何年も残ることがあります。CookieCutter はその期間を短縮します。訪れなくなったサイトは数日であなたのことを忘れ、使い続けているサイトはたいてい Cookie を設定し直すだけです。以降のステップで各設定を順に説明します。"
+  },
+  "tourMaxAge": {
+    "message": "有効期限付きの Cookie は、サイトが設定してから最長でこの日数だけ残ります。サイトが Cookie を設定し直すたびに、日数は最初から数え直されます。数値を小さくすると、既にある Cookie も短縮されます。その前に件数が表示され、確認を求められます。"
+  },
+  "tourSession": {
+    "message": "セッション Cookie には有効期限がなく、本来はブラウザーを閉じると消えます。しかし、タブを復元するブラウザーでは保持されるため、何か月も残ることがあります。これをオンにすると、セッション Cookie はサイトが最後に設定してからこの時間が経過すると削除されます。"
+  },
+  "tourSleep": {
+    "message": "これをオンにすると、画面のロック時、スリープからの復帰時、ブラウザーの起動時にも、すべてのセッション Cookie が削除されます。セッション Cookie でログイン状態を保つサイトでは、そのたびに再ログインが必要になります。"
+  },
+  "tourLeaveAlone": {
+    "message": "ここに追加したドメインの Cookie は、これらのルールで短縮も削除もされません。ログインしたままにしたいサイトに使ってください。追加したドメインのサブドメインにも適用されます。"
+  },
+  "tourBlocked": {
+    "message": "ここに追加したドメインは Cookie を保持できません。既にある Cookie は削除され、新しい Cookie も設定された瞬間に削除されます。そのようなサイトは訪れるたびにあなたのことを忘れ、正しく動作しない場合があります。"
+  },
+  "tourByDomain": {
+    "message": "「ドメイン別」セクションには、このブラウザーに Cookie があるすべてのサイトが表示されます。ドメインをクリックすると、その Cookie と、それぞれが最後に設定された時刻、有効期限を確認できます。"
+  },
+  "tourButtonsTitle": {
+    "message": "ドメインのボタン"
+  },
+  "tourButtons": {
+    "message": "{inf} はドメインをそのままにします。{block} はドメインをブロックし、その Cookie を削除します。{x} は Cookie を 1 回だけ削除します。サイトは再び設定できます。設定したドメインはリスト末尾の「そのまま」と「ブロック中」に表示され、同じボタンで元に戻せます。"
   }
 }

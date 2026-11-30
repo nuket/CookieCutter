@@ -23,10 +23,18 @@
     let rebuilds = 0;
     new MutationObserver(() => rebuilds++).observe($('#cookie-list'), { childList: true });
 
-    // Lowering the limit: the worker cuts the jar, which counts as no activity.
-    $('#max-age').value = '7';
-    $('#max-age').dispatchEvent(new Event('change'));
+    // Lowering the limit: nothing happens until it is confirmed, then the
+    // worker cuts the jar, which counts as no activity.
+    const type = (value) => { $('#max-age').value = value; $('#max-age').dispatchEvent(new Event('input')); $('#max-age').dispatchEvent(new Event('change')); };
+    const asked = () => $('#confirm').hidden ? null : $$('#confirm-impact li').map(li => li.textContent);
+    const over  = (days) => B.cookies.jar.filter(c => c.expirationDate > Date.now() / 1000 + days * 86400).length;
+    const over7 = over(7);
+    type('7'); await tick(1500);
+    T.eq('a lower limit says how many cookies it shortens', asked(), ['Persistent cookies to shorten expiry to 7 days' + over7]);
+    T.eq('and is not saved, nor is any cookie touched', [B.storage.local.data.maxAgeDays, over(7)], [undefined, over7]);
+    $('#confirm-apply').click();
     await tick(3000);
+    T.eq('confirming saves it', [B.storage.local.data.maxAgeDays, asked()], [7, null]);
     T.near('worker cut the jar to the new limit', inJar(), 7, 0.1);
     T.near('and the list follows', listed(), 7, 0.1);
     T.eq('groups that emptied are gone', $$('#cookie-list > .group').map(g => g.dataset.id).filter(id => ['month', '2mo', '3mo', 'rest'].includes(id)), []);
@@ -36,11 +44,16 @@
     $('.domain-keep-btn[title*="shop.co.uk"]').click(); await tick(400);
     T.eq('one click, one rebuild', rebuilds, 1);
 
-    // Apply Now through the real message path.
-    $('#max-age').value = '3';
-    $('#apply-max-age').click(); await tick(2500);
-    T.near('Apply Now with a typed limit cuts the jar', longest(B.cookies.jar.filter(c => !c.domain.endsWith('shop.co.uk')).map(c => c.expirationDate)), 3, 0.1);
+    // Lower again with a domain left alone: its cookies are not counted, and not cut.
+    const ruled = B.cookies.jar.filter(c => !c.domain.endsWith('shop.co.uk') && c.expirationDate > Date.now() / 1000 + 3 * 86400).length;
+    type('3'); await tick(200);
+    T.eq('the count leaves out the domain left alone', asked(), ['Persistent cookies to shorten expiry to 3 days' + ruled]);
+    $('#confirm-cancel').click(); await tick(1500);
+    T.eq('cancelling restores the field and changes nothing', [$('#max-age').value, B.storage.local.data.maxAgeDays, asked()], ['7', 7, null]);
+    T.near('the jar is as it was', inJar(), 7, 0.1);
+    type('3'); await tick(200);
+    $('#confirm-apply').click(); await tick(2500);
+    T.near('confirming cuts the jar', longest(B.cookies.jar.filter(c => !c.domain.endsWith('shop.co.uk')).map(c => c.expirationDate)), 3, 0.1);
     T.near('and leaves the exempt domain alone', longest(B.cookies.jar.filter(c => c.domain.endsWith('shop.co.uk')).map(c => c.expirationDate)), 7, 0.1);
-    T.check('status reports a count', /^Capped \d+$/.test($('#max-age-status').textContent), $('#max-age-status').textContent);
     T.done();
 })();

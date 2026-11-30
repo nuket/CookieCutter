@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "tuntia"
   },
-  "applyNow": {
-    "message": "Käytä nyt"
-  },
-  "applyTip": {
-    "message": "Lyhennä kaikkien evästeiden enimmäisikä heti arvoon $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Poista pitkäikäiset evästeet"
-  },
-  "deleteTip": {
-    "message": "Poista heti kaikki evästeet, jotka vanhenevat vasta yli $DAYS$ kuluttua.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 päivä"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Estetty: napsauta, jos haluat sallia tämän verkkotunnuksen asettaa evästeitä uudelleen"
   },
-  "working": {
-    "message": "Työskennellään…"
+  "hourOne": {
+    "message": "1 tunti"
   },
-  "capped": {
-    "message": "$N$ lyhennetty",
+  "hourOther": {
+    "message": "$N$ tuntia",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ poistettu",
+  "tutorial": {
+    "message": "Opastus"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter ei ole vielä käynnissä"
+  },
+  "firstRunBody": {
+    "message": "Yhtään evästettä ei ole muutettu. Käynnistäminen soveltaa alla olevia asetuksia tässä selaimessa jo oleviin evästeisiin. Muuta asetuksia ensin, jos haluat, tai merkitse sivustoja rauhaan jätettäviksi."
+  },
+  "impactShorten": {
+    "message": "Pysyvät evästeet, joiden vanheneminen lyhennetään arvoon $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Epäonnistui"
+  "impactBlocked": {
+    "message": "Estettyjen verkkotunnusten evästeet, jotka poistetaan"
   },
-  "nothingToDelete": {
-    "message": "Ei mitään poistettavaa"
-  },
-  "clickToConfirm": {
-    "message": "Vahvista napsauttamalla uudelleen"
-  },
-  "deleteConfirm": {
-    "message": "Poistetaanko $N$?",
+  "impactSessionTimer": {
+    "message": "Istuntoevästeet, jotka poistetaan $HOURS$ viimeisimmän asettamisen jälkeen",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Istuntoevästeet, jotka poistetaan nyt"
+  },
+  "changeThis": {
+    "message": "muuta"
+  },
+  "start": {
+    "message": "Käynnistä"
+  },
+  "confirmIntro": {
+    "message": "Tämä muuttaa selaimessa jo olevia evästeitä, eikä sitä voi kumota:"
+  },
+  "apply": {
+    "message": "Käytä"
+  },
+  "cancel": {
+    "message": "Peruuta"
+  },
+  "tourBack": {
+    "message": "Takaisin"
+  },
+  "tourNext": {
+    "message": "Seuraava"
+  },
+  "tourDone": {
+    "message": "Valmis"
+  },
+  "tourClose": {
+    "message": "Sulje opastus"
+  },
+  "tourIntroTitle": {
+    "message": "Näin CookieCutter toimii"
+  },
+  "tourIntro": {
+    "message": "Sivustot asettavat evästeitä, jotka voivat säilyä vuosia. CookieCutter lyhentää tätä aikaa: sivusto, jolla et enää käy, unohtaa sinut muutamassa päivässä, kun taas sivusto, jota käytät edelleen, yleensä vain asettaa evästeensä uudelleen. Seuraavissa vaiheissa käydään läpi jokainen asetus."
+  },
+  "tourMaxAge": {
+    "message": "Eväste, jolla on vanhenemispäivä, saa säilyä enintään näin monta päivää siitä, kun sivusto asetti sen. Aina kun sivusto asettaa evästeen uudelleen, laskenta alkaa alusta. Luvun pienentäminen lyhentää evästeitä, jotka sinulla jo on: näet ensin, kuinka monta, ja sinulta pyydetään vahvistus."
+  },
+  "tourSession": {
+    "message": "Istuntoevästeillä ei ole vanhenemispäivää, ja niiden on tarkoitus kadota, kun selain suljetaan. Selaimet, jotka palauttavat välilehtesi, säilyttävät ne, joten ne voivat elää kuukausia. Kun tämä on päällä, istuntoeväste poistetaan näin monen tunnin kuluttua siitä, kun sivusto viimeksi asetti sen."
+  },
+  "tourSleep": {
+    "message": "Kun tämä on päällä, kaikki istuntoevästeet poistetaan myös silloin, kun näyttö lukitaan, kone herää lepotilasta tai selain käynnistyy. Sivustot, jotka pitävät sinut kirjautuneena istuntoevästeen avulla, pyytävät kirjautumaan uudelleen joka kerta."
+  },
+  "tourLeaveAlone": {
+    "message": "Tässä lueteltujen verkkotunnusten evästeitä ei koskaan lyhennetä eikä poisteta näiden sääntöjen perusteella. Käytä luetteloa sivustoille, joilla haluat pysyä kirjautuneena. Merkintä kattaa myös aliverkkotunnukset."
+  },
+  "tourBlocked": {
+    "message": "Tässä luetellut verkkotunnukset eivät saa säilyttää evästeitä: niiden nykyiset evästeet poistetaan, ja jokainen uusi poistetaan heti, kun se asetetaan. Tällainen sivusto unohtaa sinut joka käynnillä eikä välttämättä toimi kunnolla."
+  },
+  "tourByDomain": {
+    "message": "Verkkotunnuksittain-osiossa luetellaan kaikki sivustot, joilla on evästeitä tässä selaimessa. Napsauta verkkotunnusta nähdäksesi sen evästeet sekä sen, milloin kukin on viimeksi asetettu ja milloin se vanhenee."
+  },
+  "tourButtonsTitle": {
+    "message": "Verkkotunnusten painikkeet"
+  },
+  "tourButtons": {
+    "message": "{inf} jättää verkkotunnuksen rauhaan. {block} estää sen ja poistaa sen evästeet. {x} poistaa sen evästeet kerran; sivusto voi asettaa ne uudelleen. Merkitsemäsi verkkotunnukset näkyvät luettelon lopussa kohdissa Rauhaan jätetyt ja Estetyt, joissa sama painike kumoaa merkinnän."
   }
 }

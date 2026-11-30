@@ -57,7 +57,18 @@ body {
     height: 100%;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    /* The cookie list takes whatever height is left and scrolls inside it.
+       A window too short to leave it any scrolls as a whole instead of
+       cutting the lower controls off. */
+    overflow: hidden auto;
+    /* Opened as a tab (after installation, or where there is no side
+       panel) the page stays a column rather than stretching. */
+    max-width: 640px;
+    margin-inline: auto;
+}
+
+@media (min-width: 641px) {
+    body { border-inline: 1px solid var(--border); }
 }
 
 /* Header */
@@ -101,6 +112,123 @@ h1 {
 .perm-banner[hidden] { display: none; }
 
 .perm-banner span { flex: 1; }
+
+/* Notices: the first-run card and the confirmation of a changed limit.
+   Tinted like the permission banner, since each waits for a decision. */
+
+.notice {
+    padding: 10px 16px 12px;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--amber) 12%, var(--bg));
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.notice[hidden],
+.tour[hidden] { display: none; }
+
+.notice h2,
+.tour h2 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.notice.confirm {
+    margin: 4px 16px;
+    padding: 8px 10px;
+    border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--border));
+    border-radius: 4px;
+}
+
+/* What will happen, and to how many cookies. */
+.impact {
+    list-style: none;
+    margin: 8px 0;
+}
+
+.impact li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0;
+}
+
+.impact-label { flex: 1; }
+
+/* "change this" stays in one piece when the label wraps. */
+.impact-label .link { white-space: nowrap; }
+
+.impact .group-count {
+    background: color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+.notice-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Tutorial card: sits where the counters and chart are, which it hides
+   while open. A minimum height keeps its buttons in one place from step to
+   step. */
+
+.tour {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    min-height: 200px;
+    padding: 10px 16px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.tour-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.tour-head h2 { flex: 1; }
+
+.tour-count {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--dim);
+    white-space: nowrap;
+}
+
+.tour-close {
+    background: none;
+    border: none;
+    padding: 0 2px;
+    color: var(--dim);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.tour-close:hover { color: var(--text); }
+
+.tour .notice-actions {
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+body.touring .stats-row,
+body.touring .chart-section,
+body.touring .legend { display: none; }
+
+/* The control a tutorial step is about, or the Settings row a "change
+   this" link points at. Drawn inside the box so that the list's scroll area
+   and its pinned headers cannot clip it. */
+.tour-mark,
+.pointed {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
 
 /* Stats row */
 
@@ -153,9 +281,20 @@ canvas {
 
 /* Settings */
 
-.settings {
+.settings-block {
+    position: relative;
     border-top: 1px solid var(--border);
     flex-shrink: 0;
+}
+
+/* Sits at the end of the Settings summary line, outside the summary so that
+   it is a button of its own rather than part of the toggle. */
+.tour-open {
+    position: absolute;
+    top: 8px;
+    inset-inline-end: 16px;
+    font-size: 13px;
+    line-height: 17px;
 }
 
 .settings summary {
@@ -238,6 +377,11 @@ canvas {
     line-height: 0;
 }
 
+.hint-delete {
+    color: var(--red);
+    font-size: 12px;
+}
+
 .setting-row label {
     flex: 1;
     font-size: 14px;
@@ -303,26 +447,15 @@ canvas {
     cursor: default;
 }
 
-.btn.danger:hover:not(:disabled),
-.btn.danger.confirming {
-    color: var(--red);
-    border-color: var(--red);
-    background: color-mix(in srgb, var(--red) 10%, var(--surface));
+/* The button that carries a notice's decision forward. */
+.btn.primary {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
 }
 
-.status {
-    flex: 1;
-    font-size: 14px;
-    color: var(--dim);
-    text-align: end;
-    font-variant-numeric: tabular-nums;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.status.error {
-    color: var(--red);
+.btn.primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--text) 82%, var(--bg));
 }
 
 /* Toggle switch */
@@ -432,7 +565,7 @@ canvas {
 #cookie-list {
     flex: 1;
     overflow-y: auto;
-    min-height: 0;
+    min-height: 140px;
     border-top: 1px solid var(--border);
 }
 

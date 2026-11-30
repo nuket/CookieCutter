@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "óra"
   },
-  "applyNow": {
-    "message": "Alkalmazás most"
-  },
-  "applyTip": {
-    "message": "Az összes süti maximális életkorának azonnali rövidítése erre: $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Hosszú életű sütik törlése"
-  },
-  "deleteTip": {
-    "message": "Az összes olyan süti azonnali törlése, amely több mint $DAYS$ múlva jár le.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 nap"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Letiltva: kattintson, hogy ez a domain újra beállíthasson sütiket"
   },
-  "working": {
-    "message": "Folyamatban…"
+  "hourOne": {
+    "message": "1 óra"
   },
-  "capped": {
-    "message": "$N$ rövidítve",
+  "hourOther": {
+    "message": "$N$ óra",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ törölve",
+  "tutorial": {
+    "message": "Útmutató"
+  },
+  "firstRunTitle": {
+    "message": "A CookieCutter még nem indult el"
+  },
+  "firstRunBody": {
+    "message": "Egyetlen süti sem módosult. Az indítás a lenti beállításokat alkalmazza a böngészőben már meglévő sütikre. Ha szeretné, előbb módosítsa őket, vagy jelölje meg a békén hagyandó webhelyeket."
+  },
+  "impactShorten": {
+    "message": "Állandó sütik, amelyek lejárata erre rövidül: $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Sikertelen"
+  "impactBlocked": {
+    "message": "Letiltott domainek törlendő sütijei"
   },
-  "nothingToDelete": {
-    "message": "Nincs mit törölni"
-  },
-  "clickToConfirm": {
-    "message": "Kattintson újra a megerősítéshez"
-  },
-  "deleteConfirm": {
-    "message": "Törli ($N$)?",
+  "impactSessionTimer": {
+    "message": "Munkamenet-sütik, amelyek az utolsó beállítás után $HOURS$ elteltével törlődnek",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Most törlendő munkamenet-sütik"
+  },
+  "changeThis": {
+    "message": "módosítás"
+  },
+  "start": {
+    "message": "Indítás"
+  },
+  "confirmIntro": {
+    "message": "Ez a böngészőben már meglévő sütiket módosít, és nem vonható vissza:"
+  },
+  "apply": {
+    "message": "Alkalmazás"
+  },
+  "cancel": {
+    "message": "Mégse"
+  },
+  "tourBack": {
+    "message": "Vissza"
+  },
+  "tourNext": {
+    "message": "Tovább"
+  },
+  "tourDone": {
+    "message": "Kész"
+  },
+  "tourClose": {
+    "message": "Útmutató bezárása"
+  },
+  "tourIntroTitle": {
+    "message": "Így működik a CookieCutter"
+  },
+  "tourIntro": {
+    "message": "A webhelyek akár évekig érvényes sütiket állítanak be. A CookieCutter ezt lerövidíti: az a webhely, amelyet már nem látogat, napokon belül elfelejti Önt, az pedig, amelyet továbbra is használ, általában egyszerűen újra beállítja a sütijeit. A következő lépések sorra veszik a beállításokat."
+  },
+  "tourMaxAge": {
+    "message": "A lejárati dátummal rendelkező süti legfeljebb ennyi napig élhet attól számítva, hogy a webhelye beállította. Valahányszor a webhely újra beállítja a sütit, a számolás elölről kezdődik. A szám csökkentése a már meglévő sütiket is lerövidíti: előtte megjelenik, hogy hányat, és meg kell erősítenie."
+  },
+  "tourSession": {
+    "message": "A munkamenet-sütiknek nincs lejárati dátumuk, és a böngésző bezárásakor kellene eltűnniük. A lapokat visszaállító böngészők azonban megtartják őket, így akár hónapokig is élhetnek. Ha ez be van kapcsolva, a munkamenet-süti ennyi órával azután törlődik, hogy a webhelye utoljára beállította."
+  },
+  "tourSleep": {
+    "message": "Ha ez be van kapcsolva, az összes munkamenet-süti akkor is törlődik, amikor a képernyő zárolódik, a gép felébred az alvásból, vagy a böngésző elindul. Azok a webhelyek, amelyek munkamenet-sütivel tartják bejelentkezve, minden alkalommal újbóli bejelentkezést kérnek."
+  },
+  "tourLeaveAlone": {
+    "message": "Az itt felsorolt domainek sütijeit ezek a szabályok soha nem rövidítik és nem törlik. Olyan webhelyekhez használja, ahol bejelentkezve szeretne maradni. Egy bejegyzés az aldomainjeire is érvényes."
+  },
+  "tourBlocked": {
+    "message": "Az itt felsorolt domainek nem tarthatnak meg sütiket: a meglévők törlődnek, és minden új süti a beállítása pillanatában törlődik. Az ilyen webhely minden látogatáskor elfelejti Önt, és előfordulhat, hogy nem működik megfelelően."
+  },
+  "tourByDomain": {
+    "message": "A Domain szerint rész minden olyan webhelyet felsorol, amelynek sütijei vannak ebben a böngészőben. Kattintson egy domainre, hogy lássa a sütijeit, valamint azt, hogy melyiket mikor állították be utoljára, és mikor jár le."
+  },
+  "tourButtonsTitle": {
+    "message": "A domainek gombjai"
+  },
+  "tourButtons": {
+    "message": "{inf} békén hagyja a domaint. {block} letiltja, és törli a sütijeit. {x} egyszer törli a sütijeit; a webhely újra beállíthatja őket. A megjelölt domainek a lista végén, a Békén hagyva és a Letiltva részben szerepelnek, ahol ugyanaz a gomb visszavonja a jelölést."
   }
 }

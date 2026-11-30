@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "hores"
   },
-  "applyNow": {
-    "message": "Aplica ara"
-  },
-  "applyTip": {
-    "message": "Escurça ara mateix l'edat màxima de totes les galetes a $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Suprimeix les galetes de llarga durada"
-  },
-  "deleteTip": {
-    "message": "Suprimeix ara mateix totes les galetes que caduquen d'aquí a més de $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 dia"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Bloquejat: fes clic perquè aquest domini torni a poder establir galetes"
   },
-  "working": {
-    "message": "S'està treballant…"
+  "hourOne": {
+    "message": "1 hora"
   },
-  "capped": {
-    "message": "$N$ escurçades",
+  "hourOther": {
+    "message": "$N$ hores",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ suprimides",
+  "tutorial": {
+    "message": "Tutorial"
+  },
+  "firstRunTitle": {
+    "message": "El CookieCutter encara no s'ha iniciat"
+  },
+  "firstRunBody": {
+    "message": "No s'ha modificat cap galeta. En iniciar-lo, la configuració de sota s'aplica a les galetes que ja hi ha en aquest navegador. Si vols, ajusta-la abans o marca els llocs que no s'han de tocar."
+  },
+  "impactShorten": {
+    "message": "Galetes persistents la caducitat de les quals s'escurçarà a $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Ha fallat"
+  "impactBlocked": {
+    "message": "Galetes de dominis bloquejats que se suprimiran"
   },
-  "nothingToDelete": {
-    "message": "No hi ha res per suprimir"
-  },
-  "clickToConfirm": {
-    "message": "Torna a fer clic per confirmar"
-  },
-  "deleteConfirm": {
-    "message": "Vols suprimir $N$?",
+  "impactSessionTimer": {
+    "message": "Galetes de sessió que se suprimiran $HOURS$ després d'establir-se per última vegada",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Galetes de sessió que se suprimiran ara"
+  },
+  "changeThis": {
+    "message": "canvia-ho"
+  },
+  "start": {
+    "message": "Inicia"
+  },
+  "confirmIntro": {
+    "message": "Això modifica galetes que ja hi ha al navegador i no es pot desfer:"
+  },
+  "apply": {
+    "message": "Aplica"
+  },
+  "cancel": {
+    "message": "Cancel·la"
+  },
+  "tourBack": {
+    "message": "Enrere"
+  },
+  "tourNext": {
+    "message": "Següent"
+  },
+  "tourDone": {
+    "message": "Fet"
+  },
+  "tourClose": {
+    "message": "Tanca el tutorial"
+  },
+  "tourIntroTitle": {
+    "message": "Com funciona el CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Els llocs web estableixen galetes que poden durar anys. El CookieCutter escurça aquesta durada: un lloc que deixes de visitar t'oblida en pocs dies, mentre que un lloc que continues fent servir normalment torna a establir les seves galetes i prou. Els passos següents repassen cada opció de la configuració."
+  },
+  "tourMaxAge": {
+    "message": "Una galeta amb data de caducitat pot durar com a màxim aquest nombre de dies des que el lloc la va establir. Cada vegada que el lloc la torna a establir, el compte torna a començar. Si redueixes el nombre, s'escurcen les galetes que ja tens: abans se't mostra quantes són i se't demana confirmació."
+  },
+  "tourSession": {
+    "message": "Les galetes de sessió no tenen data de caducitat i haurien de desaparèixer en tancar el navegador. Els navegadors que restauren les pestanyes les conserven, de manera que poden durar mesos. Amb aquesta opció activada, una galeta de sessió se suprimeix aquest nombre d'hores després que el lloc l'hagi establert per última vegada."
+  },
+  "tourSleep": {
+    "message": "Amb aquesta opció activada, totes les galetes de sessió també se suprimeixen quan es bloqueja la pantalla, quan l'ordinador surt de la suspensió i quan s'inicia el navegador. Els llocs que mantenen la sessió iniciada amb una galeta de sessió et demanaran que tornis a iniciar la sessió cada vegada."
+  },
+  "tourLeaveAlone": {
+    "message": "Aquestes regles no escurcen ni suprimeixen mai les galetes dels dominis d'aquesta llista. Fes-la servir per als llocs on vols mantenir la sessió iniciada. Una entrada també inclou els seus subdominis."
+  },
+  "tourBlocked": {
+    "message": "Els dominis d'aquesta llista no poden conservar galetes: les que tenen se suprimeixen, i qualsevol galeta nova se suprimeix en el moment en què s'estableix. Un lloc així t'oblida a cada visita i pot ser que no funcioni bé."
+  },
+  "tourByDomain": {
+    "message": "La secció Per domini mostra tots els llocs que tenen galetes en aquest navegador. Fes clic en un domini per veure'n les galetes, quan es va establir cadascuna per última vegada i quan caduca."
+  },
+  "tourButtonsTitle": {
+    "message": "Botons dels dominis"
+  },
+  "tourButtons": {
+    "message": "{inf} marca el domini perquè no es toqui. {block} el bloqueja i en suprimeix les galetes. {x} en suprimeix les galetes una sola vegada; el lloc les pot tornar a establir. Els dominis que marques apareixen a Sense tocar i Bloquejats, al final de la llista, on el mateix botó ho desfà."
   }
 }

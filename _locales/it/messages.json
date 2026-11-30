@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "ore"
   },
-  "applyNow": {
-    "message": "Applica ora"
-  },
-  "applyTip": {
-    "message": "Accorcia subito l'età massima di tutti i cookie a $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Elimina cookie di lunga durata"
-  },
-  "deleteTip": {
-    "message": "Elimina subito tutti i cookie che scadono tra più di $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 giorno"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Bloccato: fai clic per consentire di nuovo a questo dominio di impostare cookie"
   },
-  "working": {
-    "message": "In corso…"
+  "hourOne": {
+    "message": "1 ora"
   },
-  "capped": {
-    "message": "$N$ accorciati",
+  "hourOther": {
+    "message": "$N$ ore",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ eliminati",
+  "tutorial": {
+    "message": "Tutorial"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter non è ancora stato avviato"
+  },
+  "firstRunBody": {
+    "message": "Nessun cookie è stato modificato. L'avvio applica le impostazioni qui sotto ai cookie già presenti in questo browser. Se vuoi, prima modificale o indica i siti da non toccare."
+  },
+  "impactShorten": {
+    "message": "Cookie persistenti la cui scadenza sarà accorciata a $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Errore"
+  "impactBlocked": {
+    "message": "Cookie dei domini bloccati da eliminare"
   },
-  "nothingToDelete": {
-    "message": "Niente da eliminare"
-  },
-  "clickToConfirm": {
-    "message": "Fai di nuovo clic per confermare"
-  },
-  "deleteConfirm": {
-    "message": "Eliminare $N$?",
+  "impactSessionTimer": {
+    "message": "Cookie di sessione da eliminare $HOURS$ dopo l'ultima impostazione",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Cookie di sessione da eliminare ora"
+  },
+  "changeThis": {
+    "message": "modifica"
+  },
+  "start": {
+    "message": "Avvia"
+  },
+  "confirmIntro": {
+    "message": "Questa operazione modifica cookie già presenti nel browser e non può essere annullata:"
+  },
+  "apply": {
+    "message": "Applica"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
+  "tourBack": {
+    "message": "Indietro"
+  },
+  "tourNext": {
+    "message": "Avanti"
+  },
+  "tourDone": {
+    "message": "Fine"
+  },
+  "tourClose": {
+    "message": "Chiudi il tutorial"
+  },
+  "tourIntroTitle": {
+    "message": "Come funziona CookieCutter"
+  },
+  "tourIntro": {
+    "message": "I siti web impostano cookie che possono durare anni. CookieCutter accorcia questa durata: un sito che smetti di visitare ti dimentica nel giro di pochi giorni, mentre un sito che continui a usare di solito reimposta semplicemente i suoi cookie. I prossimi passaggi illustrano ogni impostazione."
+  },
+  "tourMaxAge": {
+    "message": "Un cookie con data di scadenza può durare al massimo questo numero di giorni da quando il sito lo ha impostato. Ogni volta che il sito reimposta il cookie, il conteggio riparte da capo. Se riduci il numero, vengono accorciati anche i cookie che hai già: prima ti viene mostrato quanti sono e ti viene chiesta conferma."
+  },
+  "tourSession": {
+    "message": "I cookie di sessione non hanno una data di scadenza e dovrebbero sparire alla chiusura del browser. I browser che ripristinano le schede li conservano, quindi possono vivere per mesi. Con questa opzione attiva, un cookie di sessione viene eliminato questo numero di ore dopo l'ultima impostazione da parte del sito."
+  },
+  "tourSleep": {
+    "message": "Con questa opzione attiva, tutti i cookie di sessione vengono eliminati anche quando lo schermo si blocca, quando il computer esce dalla sospensione e quando il browser si avvia. I siti che mantengono l'accesso con un cookie di sessione ti chiederanno ogni volta di accedere di nuovo."
+  },
+  "tourLeaveAlone": {
+    "message": "I cookie dei domini elencati qui non vengono mai accorciati né eliminati da queste regole. Usa l'elenco per i siti in cui vuoi mantenere l'accesso. Una voce vale anche per i suoi sottodomini."
+  },
+  "tourBlocked": {
+    "message": "I domini elencati qui non possono conservare cookie: quelli che hanno vengono eliminati e ogni nuovo cookie viene eliminato nel momento in cui viene impostato. Un sito così ti dimentica a ogni visita e potrebbe non funzionare correttamente."
+  },
+  "tourByDomain": {
+    "message": "La sezione Per dominio elenca tutti i siti che hanno cookie in questo browser. Fai clic su un dominio per vedere i suoi cookie, quando ciascuno è stato impostato l'ultima volta e quando scade."
+  },
+  "tourButtonsTitle": {
+    "message": "Pulsanti dei domini"
+  },
+  "tourButtons": {
+    "message": "{inf} contrassegna il dominio come da non toccare. {block} lo blocca ed elimina i suoi cookie. {x} elimina i suoi cookie una volta; il sito può impostarli di nuovo. I domini contrassegnati compaiono sotto Non toccati e Bloccati in fondo all'elenco, dove lo stesso pulsante annulla l'azione."
   }
 }

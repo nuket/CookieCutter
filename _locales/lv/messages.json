@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "stundas"
   },
-  "applyNow": {
-    "message": "Lietot tūlīt"
-  },
-  "applyTip": {
-    "message": "Tūlīt saīsināt visu sīkdatņu maksimālo vecumu līdz $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Dzēst ilglaicīgās sīkdatnes"
-  },
-  "deleteTip": {
-    "message": "Tūlīt dzēst visas sīkdatnes, kuru termiņš beidzas pēc vairāk nekā $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 diena"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Bloķēts: noklikšķiniet, lai šis domēns atkal varētu iestatīt sīkdatnes"
   },
-  "working": {
-    "message": "Notiek…"
+  "hourOne": {
+    "message": "1 stunda"
   },
-  "capped": {
-    "message": "Saīsinātas: $N$",
+  "hourOther": {
+    "message": "$N$ stundas",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "Dzēstas: $N$",
+  "tutorial": {
+    "message": "Pamācība"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter vēl nav sācis darbu"
+  },
+  "firstRunBody": {
+    "message": "Neviena sīkdatne nav mainīta. Sākot darbu, zemāk redzamie iestatījumi tiks lietoti sīkdatnēm, kas jau ir šajā pārlūkā. Ja vēlaties, vispirms pielāgojiet tos vai atzīmējiet vietnes kā neaiztiekamas."
+  },
+  "impactShorten": {
+    "message": "Pastāvīgās sīkdatnes, kuru termiņš tiks saīsināts līdz $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Neizdevās"
+  "impactBlocked": {
+    "message": "Bloķēto domēnu sīkdatnes, kas tiks dzēstas"
   },
-  "nothingToDelete": {
-    "message": "Nav ko dzēst"
-  },
-  "clickToConfirm": {
-    "message": "Noklikšķiniet vēlreiz, lai apstiprinātu"
-  },
-  "deleteConfirm": {
-    "message": "Dzēst $N$?",
+  "impactSessionTimer": {
+    "message": "Sesijas sīkdatnes, kas tiks dzēstas $HOURS$ pēc pēdējās iestatīšanas",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Sesijas sīkdatnes, kas tiks dzēstas tūlīt"
+  },
+  "changeThis": {
+    "message": "mainīt"
+  },
+  "start": {
+    "message": "Sākt"
+  },
+  "confirmIntro": {
+    "message": "Tas maina pārlūkā jau esošās sīkdatnes, un to nevar atsaukt:"
+  },
+  "apply": {
+    "message": "Lietot"
+  },
+  "cancel": {
+    "message": "Atcelt"
+  },
+  "tourBack": {
+    "message": "Atpakaļ"
+  },
+  "tourNext": {
+    "message": "Tālāk"
+  },
+  "tourDone": {
+    "message": "Pabeigt"
+  },
+  "tourClose": {
+    "message": "Aizvērt pamācību"
+  },
+  "tourIntroTitle": {
+    "message": "Kā darbojas CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Vietnes iestata sīkdatnes, kas var saglabāties gadiem. CookieCutter šo laiku saīsina: vietne, kuru vairs neapmeklējat, jūs aizmirst dažu dienu laikā, bet vietne, kuru turpināt lietot, parasti savas sīkdatnes vienkārši iestata no jauna. Nākamajos soļos ir izskaidrots katrs iestatījums."
+  },
+  "tourMaxAge": {
+    "message": "Sīkdatne ar derīguma termiņu drīkst pastāvēt ne ilgāk par šeit norādīto dienu skaitu no brīža, kad vietne to iestatīja. Katru reizi, kad vietne sīkdatni iestata no jauna, skaitīšana sākas no sākuma. Samazinot skaitli, tiek saīsinātas jau esošās sīkdatnes: vispirms redzēsiet, cik to ir, un jums lūgs apstiprinājumu."
+  },
+  "tourSession": {
+    "message": "Sesijas sīkdatnēm nav derīguma termiņa, un tām vajadzētu pazust, aizverot pārlūku. Pārlūki, kas atjauno cilnes, šīs sīkdatnes saglabā, tāpēc tās var pastāvēt mēnešiem. Ja šis iestatījums ir ieslēgts, sesijas sīkdatne tiek dzēsta pēc šeit norādītā stundu skaita no brīža, kad vietne to pēdējo reizi iestatīja."
+  },
+  "tourSleep": {
+    "message": "Ja šis iestatījums ir ieslēgts, visas sesijas sīkdatnes tiek dzēstas arī tad, kad ekrāns tiek bloķēts, dators pamostas no miega un pārlūks tiek palaists. Vietnes, kurās pierakstīšanos uztur sesijas sīkdatne, katru reizi lūgs pierakstīties no jauna."
+  },
+  "tourLeaveAlone": {
+    "message": "Šeit norādīto domēnu sīkdatnes šie noteikumi nekad nesaīsina un nedzēš. Izmantojiet šo sarakstu vietnēm, kurās vēlaties saglabāt pierakstīšanos. Ieraksts attiecas arī uz apakšdomēniem."
+  },
+  "tourBlocked": {
+    "message": "Šeit norādītie domēni nedrīkst glabāt sīkdatnes: esošās tiek dzēstas, un katra jauna tiek dzēsta tūlīt pēc iestatīšanas. Šāda vietne jūs aizmirst katrā apmeklējumā un var nedarboties pareizi."
+  },
+  "tourByDomain": {
+    "message": "Sadaļā “Pēc domēna” ir uzskaitītas visas vietnes, kurām šajā pārlūkā ir sīkdatnes. Noklikšķiniet uz domēna, lai redzētu tā sīkdatnes, kad katra pēdējo reizi iestatīta un kad tās termiņš beidzas."
+  },
+  "tourButtonsTitle": {
+    "message": "Domēnu pogas"
+  },
+  "tourButtons": {
+    "message": "{inf} atzīmē domēnu kā neaiztiekamu. {block} to bloķē un dzēš tā sīkdatnes. {x} vienreiz dzēš tā sīkdatnes; vietne var tās iestatīt no jauna. Atzīmētie domēni ir redzami saraksta beigās sadaļās “Neaiztikti” un “Bloķēti”, kur tā pati poga atzīmi atceļ."
   }
 }

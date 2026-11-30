@@ -17,6 +17,29 @@
         <button id="perm-grant" class="btn" data-i18n="permGrant">Grant access</button>
     </div>
 
+    <section id="first-run" class="notice" hidden>
+        <h2 data-i18n="firstRunTitle">CookieCutter has not started yet</h2>
+        <p data-i18n="firstRunBody">No cookie has been changed. Starting applies the settings below to the cookies already in this browser. Adjust them first if you like, or mark sites to leave alone.</p>
+        <ul class="impact" id="first-run-impact"></ul>
+        <div class="notice-actions">
+            <button type="button" id="first-run-tour" class="btn" data-i18n="tutorial">Tutorial</button>
+            <button type="button" id="start" class="btn primary" data-i18n="start">Start</button>
+        </div>
+    </section>
+
+    <section id="tour" class="tour" hidden>
+        <div class="tour-head">
+            <h2 id="tour-title"></h2>
+            <span id="tour-count" class="tour-count"></span>
+            <button type="button" id="tour-close" class="tour-close" data-i18n-title="tourClose" title="Close the tutorial">✕</button>
+        </div>
+        <p id="tour-body" aria-live="polite"></p>
+        <div class="notice-actions">
+            <button type="button" id="tour-back" class="btn" data-i18n="tourBack">Back</button>
+            <button type="button" id="tour-next" class="btn primary">Next</button>
+        </div>
+    </section>
+
     <section class="stats-row">
         <div class="stat" id="stat-active">
             <span class="stat-value" id="val-active">0</span>
@@ -50,6 +73,8 @@
         <span class="legend-item removed" data-i18n="statRemoved">Removed</span>
     </section>
 
+    <div class="settings-block">
+    <button type="button" id="tour-open" class="link tour-open" data-i18n="tutorial">Tutorial</button>
     <details class="settings" id="settings" open>
         <summary data-i18n="settings">Settings</summary>
 
@@ -58,12 +83,6 @@
             <input type="number" id="max-age" min="1" step="1" value="14">
             <span class="unit" data-i18n="unitDays">days</span>
         </div>
-        <div class="setting-row actions">
-            <button id="apply-max-age" class="btn" data-i18n="applyNow">Apply Now</button>
-            <span id="max-age-status" class="status" aria-live="polite"></span>
-            <button id="delete-over-max-age" class="btn danger" data-i18n="deleteLongLasting">Delete Long-Lasting Cookies</button>
-        </div>
-
         <div class="setting-row">
             <label class="switch" data-i18n-title="sessionMaxAgeTip" title="Delete session cookies this long after the site last set them">
                 <input type="checkbox" id="session-max-age-enabled" checked>
@@ -72,6 +91,15 @@
             <label for="session-max-age" data-i18n="sessionMaxAgeLabel">Session cookie max age</label>
             <input type="number" id="session-max-age" min="1" step="1" value="24">
             <span class="unit" data-i18n="unitHours">hours</span>
+        </div>
+
+        <div id="confirm" class="notice confirm" role="group" aria-live="polite" hidden>
+            <p data-i18n="confirmIntro">This changes cookies already in the browser and cannot be undone:</p>
+            <ul class="impact" id="confirm-impact"></ul>
+            <div class="notice-actions">
+                <button type="button" id="confirm-cancel" class="btn" data-i18n="cancel">Cancel</button>
+                <button type="button" id="confirm-apply" class="btn primary" data-i18n="apply">Apply</button>
+            </div>
         </div>
 
         <div class="setting-row">
@@ -95,6 +123,7 @@
         </div>
         <p class="hint" id="hint">You can also mark a domain to leave alone with its <span class="hint-infinity">∞</span> button, or block it with its <span class="block-icon hint-block"></span> button, in the <button type="button" class="link" id="goto-by-domain">By Domain list</button> below.</p>
     </details>
+    </div>
 
     <div class="list-controls">
         <button id="expand-all" data-i18n="expandAll">Expand all</button>

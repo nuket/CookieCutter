@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "tundi"
   },
-  "applyNow": {
-    "message": "Rakenda kohe"
-  },
-  "applyTip": {
-    "message": "Lühenda kõigi küpsiste maksimaalne vanus kohe väärtusele $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Kustuta pikaealised küpsised"
-  },
-  "deleteTip": {
-    "message": "Kustuta kohe kõik küpsised, mis aeguvad rohkem kui $DAYS$ pärast.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 päev"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Blokeeritud: klõpsa, et lubada sellel domeenil taas küpsiseid seada"
   },
-  "working": {
-    "message": "Töötan…"
+  "hourOne": {
+    "message": "1 tund"
   },
-  "capped": {
-    "message": "Lühendatud: $N$",
+  "hourOther": {
+    "message": "$N$ tundi",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "Kustutatud: $N$",
+  "tutorial": {
+    "message": "Juhend"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter pole veel käivitatud"
+  },
+  "firstRunBody": {
+    "message": "Ühtegi küpsist pole muudetud. Käivitamisel rakendatakse allolevad seaded küpsistele, mis on selles brauseris juba olemas. Soovi korral kohanda neid enne või märgi saidid, mis tuleb rahule jätta."
+  },
+  "impactShorten": {
+    "message": "Püsiküpsised, mille aegumist lühendatakse väärtusele $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Ebaõnnestus"
+  "impactBlocked": {
+    "message": "Blokeeritud domeenide küpsised, mis kustutatakse"
   },
-  "nothingToDelete": {
-    "message": "Pole midagi kustutada"
-  },
-  "clickToConfirm": {
-    "message": "Kinnitamiseks klõpsa uuesti"
-  },
-  "deleteConfirm": {
-    "message": "Kas kustutada $N$?",
+  "impactSessionTimer": {
+    "message": "Seansiküpsised, mis kustutatakse $HOURS$ pärast viimast seadmist",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Seansiküpsised, mis kustutatakse kohe"
+  },
+  "changeThis": {
+    "message": "muuda"
+  },
+  "start": {
+    "message": "Käivita"
+  },
+  "confirmIntro": {
+    "message": "See muudab brauseris juba olevaid küpsiseid ja seda ei saa tagasi võtta:"
+  },
+  "apply": {
+    "message": "Rakenda"
+  },
+  "cancel": {
+    "message": "Loobu"
+  },
+  "tourBack": {
+    "message": "Tagasi"
+  },
+  "tourNext": {
+    "message": "Edasi"
+  },
+  "tourDone": {
+    "message": "Valmis"
+  },
+  "tourClose": {
+    "message": "Sulge juhend"
+  },
+  "tourIntroTitle": {
+    "message": "Kuidas CookieCutter töötab"
+  },
+  "tourIntro": {
+    "message": "Saidid seavad küpsiseid, mis võivad kesta aastaid. CookieCutter lühendab seda aega: sait, mida sa enam ei külasta, unustab su mõne päevaga, samas kui sait, mida kasutad edasi, seab oma küpsised tavaliselt lihtsalt uuesti. Järgmised sammud tutvustavad iga seadet."
+  },
+  "tourMaxAge": {
+    "message": "Aegumiskuupäevaga küpsis võib kesta kõige rohkem nii mitu päeva alates hetkest, mil sait selle seadis. Iga kord, kui sait küpsise uuesti seab, algab arvestus otsast peale. Arvu vähendamine lühendab küpsiseid, mis sul juba on: sulle näidatakse, kui paljusid, ja küsitakse enne kinnitust."
+  },
+  "tourSession": {
+    "message": "Seansiküpsistel pole aegumiskuupäeva ja need peaksid kaduma brauseri sulgemisel. Brauserid, mis taastavad su vahekaardid, hoiavad need alles, nii et need võivad püsida kuid. Kui see on sisse lülitatud, kustutatakse seansiküpsis nii mitu tundi pärast seda, kui sait selle viimati seadis."
+  },
+  "tourSleep": {
+    "message": "Kui see on sisse lülitatud, kustutatakse kõik seansiküpsised ka siis, kui ekraan lukustatakse, arvuti ärkab unerežiimist või brauser käivitub. Saidid, mis hoiavad sind sisse logituna seansiküpsise abil, paluvad sul iga kord uuesti sisse logida."
+  },
+  "tourLeaveAlone": {
+    "message": "Siin loetletud domeenide küpsiseid need reeglid kunagi ei lühenda ega kustuta. Kasuta seda loendit saitide jaoks, kuhu soovid sisse logituks jääda. Kirje hõlmab ka oma alamdomeene."
+  },
+  "tourBlocked": {
+    "message": "Siin loetletud domeenid ei tohi küpsiseid hoida: olemasolevad kustutatakse ja iga uus kustutatakse kohe, kui see seatakse. Selline sait unustab su igal külastusel ja ei pruugi korralikult töötada."
+  },
+  "tourByDomain": {
+    "message": "Jaotis „Domeeni järgi“ loetleb kõik saidid, millel on selles brauseris küpsiseid. Klõpsa domeenil, et näha selle küpsiseid ning seda, millal iga küpsis viimati seati ja millal see aegub."
+  },
+  "tourButtonsTitle": {
+    "message": "Domeeninupud"
+  },
+  "tourButtons": {
+    "message": "{inf} jätab domeeni rahule. {block} blokeerib selle ja kustutab selle küpsised. {x} kustutab selle küpsised ühe korra; sait saab need uuesti seada. Märgitud domeenid on loendi lõpus jaotistes „Rahule jäetud“ ja „Blokeeritud“, kus sama nupp võtab märkimise tagasi."
   }
 }

@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "horas"
   },
-  "applyNow": {
-    "message": "Aplicar agora"
-  },
-  "applyTip": {
-    "message": "Encurtar agora mesmo a idade máxima de todos os cookies para $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Excluir cookies de longa duração"
-  },
-  "deleteTip": {
-    "message": "Excluir agora mesmo todos os cookies que expiram em mais de $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 dia"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Bloqueado: clique para deixar este domínio definir cookies de novo"
   },
-  "working": {
-    "message": "Trabalhando…"
+  "hourOne": {
+    "message": "1 hora"
   },
-  "capped": {
-    "message": "$N$ encurtados",
+  "hourOther": {
+    "message": "$N$ horas",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ excluídos",
+  "tutorial": {
+    "message": "Tutorial"
+  },
+  "firstRunTitle": {
+    "message": "O CookieCutter ainda não foi iniciado"
+  },
+  "firstRunBody": {
+    "message": "Nenhum cookie foi alterado. Ao iniciar, as configurações abaixo são aplicadas aos cookies que já estão neste navegador. Se quiser, ajuste-as antes ou marque sites para não mexer."
+  },
+  "impactShorten": {
+    "message": "Cookies persistentes cuja validade será encurtada para $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Falhou"
+  "impactBlocked": {
+    "message": "Cookies de domínios bloqueados a excluir"
   },
-  "nothingToDelete": {
-    "message": "Nada para excluir"
-  },
-  "clickToConfirm": {
-    "message": "Clique de novo para confirmar"
-  },
-  "deleteConfirm": {
-    "message": "Excluir $N$?",
+  "impactSessionTimer": {
+    "message": "Cookies de sessão a excluir $HOURS$ após serem definidos pela última vez",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Cookies de sessão a excluir agora"
+  },
+  "changeThis": {
+    "message": "alterar"
+  },
+  "start": {
+    "message": "Iniciar"
+  },
+  "confirmIntro": {
+    "message": "Isso altera cookies que já estão no navegador e não pode ser desfeito:"
+  },
+  "apply": {
+    "message": "Aplicar"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "tourBack": {
+    "message": "Voltar"
+  },
+  "tourNext": {
+    "message": "Avançar"
+  },
+  "tourDone": {
+    "message": "Concluir"
+  },
+  "tourClose": {
+    "message": "Fechar o tutorial"
+  },
+  "tourIntroTitle": {
+    "message": "Como o CookieCutter funciona"
+  },
+  "tourIntro": {
+    "message": "Os sites definem cookies que podem durar anos. O CookieCutter encurta esse prazo: um site que você deixa de visitar esquece você em poucos dias, enquanto um site que você continua usando geralmente só define os cookies de novo. Os próximos passos explicam cada configuração."
+  },
+  "tourMaxAge": {
+    "message": "Um cookie com data de validade pode durar no máximo este número de dias a partir de quando o site o definiu. Cada vez que o site define o cookie de novo, a contagem recomeça. Diminuir o número encurta cookies que você já tem: antes, você vê quantos são e precisa confirmar."
+  },
+  "tourSession": {
+    "message": "Os cookies de sessão não têm data de validade e deveriam sumir quando o navegador é fechado. Navegadores que restauram suas abas os mantêm, então eles podem durar meses. Com esta opção ativada, um cookie de sessão é excluído este número de horas depois de o site o definir pela última vez."
+  },
+  "tourSleep": {
+    "message": "Com esta opção ativada, todos os cookies de sessão também são excluídos quando a tela bloqueia, quando o computador sai da suspensão e quando o navegador inicia. Sites que mantêm você conectado com um cookie de sessão vão pedir que você faça login de novo todas as vezes."
+  },
+  "tourLeaveAlone": {
+    "message": "Os cookies dos domínios listados aqui nunca são encurtados nem excluídos por estas regras. Use esta lista para os sites em que você quer continuar conectado. Cada entrada vale também para seus subdomínios."
+  },
+  "tourBlocked": {
+    "message": "Os domínios listados aqui não podem manter cookies: os que eles têm são excluídos, e qualquer cookie novo é excluído no momento em que é definido. Um site assim esquece você a cada visita e pode não funcionar direito."
+  },
+  "tourByDomain": {
+    "message": "A seção Por domínio lista todos os sites que têm cookies neste navegador. Clique em um domínio para ver os cookies dele, quando cada um foi definido pela última vez e quando expira."
+  },
+  "tourButtonsTitle": {
+    "message": "Botões de domínio"
+  },
+  "tourButtons": {
+    "message": "{inf} marca o domínio para não mexer. {block} bloqueia o domínio e exclui os cookies dele. {x} exclui os cookies dele uma vez; o site pode defini-los de novo. Os domínios que você marca aparecem em Sem mexer e Bloqueados, no fim da lista, onde o mesmo botão desfaz a marcação."
   }
 }

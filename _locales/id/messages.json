@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "jam"
   },
-  "applyNow": {
-    "message": "Terapkan sekarang"
-  },
-  "applyTip": {
-    "message": "Potong usia maksimum semua cookie menjadi $DAYS$, sekarang juga.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Hapus cookie berumur panjang"
-  },
-  "deleteTip": {
-    "message": "Hapus semua cookie yang kedaluwarsa lebih dari $DAYS$ lagi, sekarang juga.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 hari"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Diblokir: klik agar domain ini bisa menyetel cookie lagi"
   },
-  "working": {
-    "message": "Sedang bekerja…"
+  "hourOne": {
+    "message": "1 jam"
   },
-  "capped": {
-    "message": "$N$ dipotong",
+  "hourOther": {
+    "message": "$N$ jam",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ dihapus",
+  "tutorial": {
+    "message": "Tutorial"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter belum dimulai"
+  },
+  "firstRunBody": {
+    "message": "Belum ada cookie yang diubah. Saat dimulai, pengaturan di bawah diterapkan ke cookie yang sudah ada di browser ini. Sesuaikan dulu jika mau, atau tandai situs agar dibiarkan."
+  },
+  "impactShorten": {
+    "message": "Cookie persisten yang kedaluwarsanya dipersingkat menjadi $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Gagal"
+  "impactBlocked": {
+    "message": "Cookie di domain yang diblokir yang akan dihapus"
   },
-  "nothingToDelete": {
-    "message": "Tidak ada yang dihapus"
-  },
-  "clickToConfirm": {
-    "message": "Klik lagi untuk mengonfirmasi"
-  },
-  "deleteConfirm": {
-    "message": "Hapus $N$?",
+  "impactSessionTimer": {
+    "message": "Cookie sesi yang akan dihapus $HOURS$ setelah terakhir disetel",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Cookie sesi yang akan dihapus sekarang"
+  },
+  "changeThis": {
+    "message": "ubah ini"
+  },
+  "start": {
+    "message": "Mulai"
+  },
+  "confirmIntro": {
+    "message": "Tindakan ini mengubah cookie yang sudah ada di browser dan tidak bisa diurungkan:"
+  },
+  "apply": {
+    "message": "Terapkan"
+  },
+  "cancel": {
+    "message": "Batal"
+  },
+  "tourBack": {
+    "message": "Kembali"
+  },
+  "tourNext": {
+    "message": "Berikutnya"
+  },
+  "tourDone": {
+    "message": "Selesai"
+  },
+  "tourClose": {
+    "message": "Tutup tutorial"
+  },
+  "tourIntroTitle": {
+    "message": "Cara kerja CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Situs web menyetel cookie yang bisa bertahan bertahun-tahun. CookieCutter memotong usia cookie tersebut: situs yang tidak lagi Anda kunjungi akan melupakan Anda dalam hitungan hari, sedangkan situs yang terus Anda gunakan biasanya cukup menyetel cookie-nya lagi. Langkah-langkah berikutnya menjelaskan setiap pengaturan."
+  },
+  "tourMaxAge": {
+    "message": "Cookie dengan tanggal kedaluwarsa boleh bertahan paling lama sekian hari sejak disetel oleh situsnya. Setiap kali situs menyetel cookie itu lagi, hitungannya dimulai dari awal. Menurunkan angka ini memotong cookie yang sudah Anda miliki: jumlahnya ditampilkan dan Anda dimintai konfirmasi lebih dulu."
+  },
+  "tourSession": {
+    "message": "Cookie sesi tidak memiliki tanggal kedaluwarsa dan seharusnya hilang saat browser ditutup. Browser yang memulihkan tab Anda tetap menyimpannya, sehingga cookie ini bisa bertahan berbulan-bulan. Jika ini diaktifkan, cookie sesi dihapus sekian jam setelah situsnya terakhir menyetelnya."
+  },
+  "tourSleep": {
+    "message": "Jika ini diaktifkan, semua cookie sesi juga dihapus saat layar terkunci, saat komputer bangun dari tidur, dan saat browser dimulai. Situs yang membuat Anda tetap login dengan cookie sesi akan meminta Anda login lagi setiap kali."
+  },
+  "tourLeaveAlone": {
+    "message": "Cookie di domain yang tercantum di sini tidak pernah dipotong atau dihapus oleh aturan ini. Gunakan daftar ini untuk situs tempat Anda ingin tetap login. Setiap entri juga mencakup subdomainnya."
+  },
+  "tourBlocked": {
+    "message": "Domain yang tercantum di sini tidak boleh menyimpan cookie: cookie yang sudah ada dihapus, dan cookie baru langsung dihapus begitu disetel. Situs seperti ini melupakan Anda di setiap kunjungan dan mungkin tidak berfungsi dengan baik."
+  },
+  "tourByDomain": {
+    "message": "Bagian Per domain mencantumkan setiap situs yang memiliki cookie di browser ini. Klik sebuah domain untuk melihat cookie-nya, kapan masing-masing terakhir disetel, dan kapan kedaluwarsanya."
+  },
+  "tourButtonsTitle": {
+    "message": "Tombol domain"
+  },
+  "tourButtons": {
+    "message": "{inf} membiarkan domain tersebut. {block} memblokirnya dan menghapus cookie-nya. {x} menghapus cookie-nya satu kali; situs bisa menyetelnya lagi. Domain yang Anda tandai tercantum di bagian Dibiarkan dan Diblokir di akhir daftar, dan tombol yang sama di sana membatalkan tandanya."
   }
 }

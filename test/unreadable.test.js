@@ -25,7 +25,7 @@
     await B.cookies.siteSet('other', '.x.test', 300 * day);
     await tick(800);
     B.alarms.onAlarm.fire({ name: 'sweep' }); await tick(300);
-    const res = await B.runtime.sendMessage({ type: 'capAll', maxAgeDays: 14 }); await tick(300);
+    B.runtime.onInstalled.fire({ reason: 'install' }); await tick(300);
     B.storage.local.get = realGet;
 
     const days = (name) => Math.round((B.cookies.jar.find(c => c.name === name).expirationDate - Date.now() / 1000) / day);
@@ -33,6 +33,7 @@
     T.eq('nothing is cut to a default limit', days('other'), 300);
     T.check('no session cookie is expired on a default clock', B.cookies.jar.some(c => c.name === 'sid'));
     T.eq('stored counters are not overwritten', B.storage.local.data.stats, { active: 2, added: 500, updated: 900, removed: 40, expired: 7 });
-    T.check('a panel action is answered with an error, not left hanging', typeof res?.error === 'string', JSON.stringify(res));
+    T.eq('nor does it take itself for a new installation: no first-run tab, no badge, the start on record untouched',
+        [B.tabs.opened, B.action.badge, B.storage.local.data.startedAt], [[], '', 0]);
     T.done();
 })();

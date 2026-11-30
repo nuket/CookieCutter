@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "小时"
   },
-  "applyNow": {
-    "message": "立即应用"
-  },
-  "applyTip": {
-    "message": "立即把所有 Cookie 的最长有效期缩短为 $DAYS$。",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "删除长效 Cookie"
-  },
-  "deleteTip": {
-    "message": "立即删除所有过期时间超过 $DAYS$ 的 Cookie。",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 天"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "已屏蔽：点击可让此域名重新设置 Cookie"
   },
-  "working": {
-    "message": "处理中…"
+  "hourOne": {
+    "message": "1 小时"
   },
-  "capped": {
-    "message": "已缩短 $N$ 个",
+  "hourOther": {
+    "message": "$N$ 小时",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "已删除 $N$ 个",
+  "tutorial": {
+    "message": "教程"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter 尚未开始工作"
+  },
+  "firstRunBody": {
+    "message": "尚未更改任何 Cookie。开始后，下方的设置会应用到此浏览器中已有的 Cookie。你可以先调整设置，或把某些网站标记为不处理。"
+  },
+  "impactShorten": {
+    "message": "过期时间将缩短为 $DAYS$ 的持久 Cookie",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "失败"
+  "impactBlocked": {
+    "message": "将删除的已屏蔽域名的 Cookie"
   },
-  "nothingToDelete": {
-    "message": "没有可删除的"
-  },
-  "clickToConfirm": {
-    "message": "再次点击以确认"
-  },
-  "deleteConfirm": {
-    "message": "删除 $N$ 个？",
+  "impactSessionTimer": {
+    "message": "最后一次设置 $HOURS$ 后将删除的会话 Cookie",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "将立即删除的会话 Cookie"
+  },
+  "changeThis": {
+    "message": "更改"
+  },
+  "start": {
+    "message": "开始"
+  },
+  "confirmIntro": {
+    "message": "此操作会更改浏览器中已有的 Cookie，且无法撤销："
+  },
+  "apply": {
+    "message": "应用"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "tourBack": {
+    "message": "上一步"
+  },
+  "tourNext": {
+    "message": "下一步"
+  },
+  "tourDone": {
+    "message": "完成"
+  },
+  "tourClose": {
+    "message": "关闭教程"
+  },
+  "tourIntroTitle": {
+    "message": "CookieCutter 如何工作"
+  },
+  "tourIntro": {
+    "message": "网站设置的 Cookie 可能保留数年。CookieCutter 会缩短这一期限：你不再访问的网站会在几天内忘记你，而你一直在用的网站通常只是重新设置它的 Cookie。接下来的步骤会逐一介绍各项设置。"
+  },
+  "tourMaxAge": {
+    "message": "带有过期时间的 Cookie，从网站设置它时算起，最多保留这么多天。网站每次重新设置该 Cookie，天数都会重新计算。调低这个数字会缩短你已有的 Cookie：操作前会先显示数量并征求你的确认。"
+  },
+  "tourSession": {
+    "message": "会话 Cookie 没有过期时间，本应在浏览器关闭时消失。但会恢复标签页的浏览器会保留它们，因此它们可能存在数月。开启此项后，网站最后一次设置会话 Cookie 后经过这么多小时，就会将其删除。"
+  },
+  "tourSleep": {
+    "message": "开启此项后，屏幕锁定、电脑从睡眠唤醒或浏览器启动时，也会删除所有会话 Cookie。靠会话 Cookie 保持登录的网站每次都会要求你重新登录。"
+  },
+  "tourLeaveAlone": {
+    "message": "这里列出的域名的 Cookie 永远不会被这些规则缩短或删除。适合用于你想保持登录的网站。每个条目也涵盖其子域名。"
+  },
+  "tourBlocked": {
+    "message": "这里列出的域名不能保留 Cookie：已有的会被删除，新的一经设置即被删除。这样的网站每次访问都会忘记你，并且可能无法正常使用。"
+  },
+  "tourByDomain": {
+    "message": "“按域名”部分列出了在此浏览器中有 Cookie 的所有网站。点击某个域名，可查看它的 Cookie、每个 Cookie 最后一次设置的时间及其过期时间。"
+  },
+  "tourButtonsTitle": {
+    "message": "域名按钮"
+  },
+  "tourButtons": {
+    "message": "{inf} 将该域名标记为不处理。{block} 屏蔽该域名并删除其 Cookie。{x} 删除其 Cookie 一次；网站可以重新设置。你标记的域名会列在列表末尾的“不处理”和“已屏蔽”下，在那里点击同一按钮即可撤销。"
   }
 }

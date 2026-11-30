@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "sati"
   },
-  "applyNow": {
-    "message": "Primijeni sada"
-  },
-  "applyTip": {
-    "message": "Odmah skrati maksimalnu starost svih kolačića na $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Izbriši dugotrajne kolačiće"
-  },
-  "deleteTip": {
-    "message": "Odmah izbriši sve kolačiće koji istječu za više od $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 dan"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Blokirano: kliknite da ova domena opet smije postavljati kolačiće"
   },
-  "working": {
-    "message": "Radim…"
+  "hourOne": {
+    "message": "1 sat"
   },
-  "capped": {
-    "message": "Skraćeno: $N$",
+  "hourOther": {
+    "message": "$N$ h",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "Izbrisano: $N$",
+  "tutorial": {
+    "message": "Vodič"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter još nije pokrenut"
+  },
+  "firstRunBody": {
+    "message": "Nijedan kolačić nije promijenjen. Pokretanje primjenjuje postavke ispod na kolačiće koji su već u ovom pregledniku. Ako želite, prvo prilagodite postavke ili označite web-mjesta koja ne treba dirati."
+  },
+  "impactShorten": {
+    "message": "Trajni kolačići čiji će se istek skratiti na $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Neuspjeh"
+  "impactBlocked": {
+    "message": "Kolačići s blokiranih domena koji će se izbrisati"
   },
-  "nothingToDelete": {
-    "message": "Nema što izbrisati"
-  },
-  "clickToConfirm": {
-    "message": "Kliknite ponovno za potvrdu"
-  },
-  "deleteConfirm": {
-    "message": "Izbrisati $N$?",
+  "impactSessionTimer": {
+    "message": "Kolačići sesije koji će se izbrisati $HOURS$ nakon zadnjeg postavljanja",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Kolačići sesije koji će se izbrisati sada"
+  },
+  "changeThis": {
+    "message": "promijeni"
+  },
+  "start": {
+    "message": "Pokreni"
+  },
+  "confirmIntro": {
+    "message": "Ovo mijenja kolačiće koji su već u pregledniku i ne može se poništiti:"
+  },
+  "apply": {
+    "message": "Primijeni"
+  },
+  "cancel": {
+    "message": "Odustani"
+  },
+  "tourBack": {
+    "message": "Natrag"
+  },
+  "tourNext": {
+    "message": "Dalje"
+  },
+  "tourDone": {
+    "message": "Gotovo"
+  },
+  "tourClose": {
+    "message": "Zatvori vodič"
+  },
+  "tourIntroTitle": {
+    "message": "Kako radi CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Web-mjesta postavljaju kolačiće koji mogu trajati godinama. CookieCutter to skraćuje: web-mjesto koje prestanete posjećivati zaboravi vas za nekoliko dana, a ono koje i dalje koristite obično samo ponovno postavi svoje kolačiće. Sljedeći koraci objašnjavaju svaku postavku."
+  },
+  "tourMaxAge": {
+    "message": "Kolačić s datumom isteka smije trajati najviše ovoliko dana otkad ga je web-mjesto postavilo. Svaki put kad web-mjesto ponovno postavi kolačić, brojanje počinje ispočetka. Smanjivanje broja skraćuje i kolačiće koje već imate: prvo vam se prikaže koliko ih je i traži se potvrda."
+  },
+  "tourSession": {
+    "message": "Kolačići sesije nemaju datum isteka i trebali bi nestati kad se preglednik zatvori. Preglednici koji vraćaju vaše kartice zadržavaju ih, pa mogu živjeti mjesecima. Kad je ovo uključeno, kolačić sesije briše se ovoliko sati nakon što ga je web-mjesto zadnji put postavilo."
+  },
+  "tourSleep": {
+    "message": "Kad je ovo uključeno, svi kolačići sesije brišu se i kad se zaslon zaključa, kad se računalo probudi iz spavanja i kad se preglednik pokrene. Web-mjesta na kojima ostajete prijavljeni pomoću kolačića sesije svaki će put tražiti da se ponovno prijavite."
+  },
+  "tourLeaveAlone": {
+    "message": "Kolačiće na domenama s ovog popisa ova pravila nikad ne skraćuju niti brišu. Koristite ga za web-mjesta na kojima želite ostati prijavljeni. Unos vrijedi i za poddomene."
+  },
+  "tourBlocked": {
+    "message": "Domene s ovog popisa ne smiju čuvati kolačiće: postojeći se brišu, a svaki novi briše se čim se postavi. Takvo vas web-mjesto zaboravlja pri svakom posjetu i možda neće raditi ispravno."
+  },
+  "tourByDomain": {
+    "message": "Odjeljak Po domeni navodi sva web-mjesta koja imaju kolačiće u ovom pregledniku. Kliknite domenu da vidite njezine kolačiće, kad je svaki zadnji put postavljen i kad istječe."
+  },
+  "tourButtonsTitle": {
+    "message": "Gumbi domene"
+  },
+  "tourButtons": {
+    "message": "{inf} ostavlja domenu nedirnutom. {block} je blokira i briše njezine kolačiće. {x} jednom briše njezine kolačiće; web-mjesto ih može ponovno postaviti. Označene domene navedene su pod Nedirnuto i Blokirano na kraju popisa, gdje isti gumb to poništava."
   }
 }

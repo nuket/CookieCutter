@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "ore"
   },
-  "applyNow": {
-    "message": "Aplică acum"
-  },
-  "applyTip": {
-    "message": "Scurtează imediat vârsta maximă a tuturor cookie-urilor la $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Șterge cookie-urile de lungă durată"
-  },
-  "deleteTip": {
-    "message": "Șterge imediat toate cookie-urile care expiră peste mai mult de $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 zi"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Blocat: dă clic pentru a lăsa acest domeniu să seteze din nou cookie-uri"
   },
-  "working": {
-    "message": "Se lucrează…"
+  "hourOne": {
+    "message": "1 oră"
   },
-  "capped": {
-    "message": "$N$ scurtate",
+  "hourOther": {
+    "message": "$N$ ore",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ șterse",
+  "tutorial": {
+    "message": "Tutorial"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter nu a pornit încă"
+  },
+  "firstRunBody": {
+    "message": "Niciun cookie nu a fost modificat. La pornire, setările de mai jos se aplică cookie-urilor aflate deja în acest browser. Dacă vrei, ajustează-le mai întâi sau marchează site-uri ca lăsate în pace."
+  },
+  "impactShorten": {
+    "message": "Cookie-uri persistente a căror expirare se scurtează la $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Eșuat"
+  "impactBlocked": {
+    "message": "Cookie-uri de la domenii blocate care vor fi șterse"
   },
-  "nothingToDelete": {
-    "message": "Nimic de șters"
-  },
-  "clickToConfirm": {
-    "message": "Clic din nou pentru a confirma"
-  },
-  "deleteConfirm": {
-    "message": "Ștergi $N$?",
+  "impactSessionTimer": {
+    "message": "Cookie-uri de sesiune care vor fi șterse la $HOURS$ după ultima setare",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Cookie-uri de sesiune care vor fi șterse acum"
+  },
+  "changeThis": {
+    "message": "modifică"
+  },
+  "start": {
+    "message": "Pornește"
+  },
+  "confirmIntro": {
+    "message": "Această acțiune modifică cookie-uri aflate deja în browser și nu poate fi anulată:"
+  },
+  "apply": {
+    "message": "Aplică"
+  },
+  "cancel": {
+    "message": "Anulează"
+  },
+  "tourBack": {
+    "message": "Înapoi"
+  },
+  "tourNext": {
+    "message": "Înainte"
+  },
+  "tourDone": {
+    "message": "Gata"
+  },
+  "tourClose": {
+    "message": "Închide tutorialul"
+  },
+  "tourIntroTitle": {
+    "message": "Cum funcționează CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Site-urile setează cookie-uri care pot dura ani de zile. CookieCutter scurtează această durată: un site pe care nu-l mai vizitezi te uită în câteva zile, iar un site pe care îl folosești în continuare de obicei își setează pur și simplu cookie-urile din nou. Pașii următori trec prin fiecare setare."
+  },
+  "tourMaxAge": {
+    "message": "Un cookie cu dată de expirare poate dura cel mult atâtea zile de când l-a setat site-ul. De fiecare dată când site-ul setează din nou cookie-ul, numărătoarea o ia de la capăt. Dacă micșorezi numărul, sunt scurtate și cookie-urile pe care le ai deja: mai întâi ți se arată câte sunt și ți se cere confirmarea."
+  },
+  "tourSession": {
+    "message": "Cookie-urile de sesiune nu au dată de expirare și ar trebui să dispară la închiderea browserului. Browserele care îți restaurează filele le păstrează, așa că pot trăi luni întregi. Cu această opțiune activată, un cookie de sesiune este șters la atâtea ore după ultima setare de către site."
+  },
+  "tourSleep": {
+    "message": "Cu această opțiune activată, toate cookie-urile de sesiune sunt șterse și când ecranul se blochează, când computerul revine din repaus și când browserul pornește. Site-urile care îți păstrează autentificarea printr-un cookie de sesiune îți vor cere de fiecare dată să te autentifici din nou."
+  },
+  "tourLeaveAlone": {
+    "message": "Cookie-urile domeniilor din această listă nu sunt niciodată scurtate sau șterse de aceste reguli. Folosește lista pentru site-urile pe care vrei să-ți păstrezi autentificarea. O intrare acoperă și subdomeniile sale."
+  },
+  "tourBlocked": {
+    "message": "Domeniile din această listă nu au voie să păstreze cookie-uri: cele pe care le au sunt șterse, iar orice cookie nou este șters în momentul în care este setat. Un astfel de site te uită la fiecare vizită și s-ar putea să nu funcționeze corect."
+  },
+  "tourByDomain": {
+    "message": "Secțiunea După domeniu listează toate site-urile care au cookie-uri în acest browser. Dă clic pe un domeniu ca să-i vezi cookie-urile, când a fost setat ultima dată fiecare și când expiră."
+  },
+  "tourButtonsTitle": {
+    "message": "Butoanele domeniilor"
+  },
+  "tourButtons": {
+    "message": "{inf} lasă domeniul în pace. {block} îl blochează și îi șterge cookie-urile. {x} îi șterge cookie-urile o singură dată; site-ul le poate seta din nou. Domeniile marcate apar la sfârșitul listei, sub Lăsate în pace și Blocate, unde același buton anulează marcarea."
   }
 }

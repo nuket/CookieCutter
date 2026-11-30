@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "giờ"
   },
-  "applyNow": {
-    "message": "Áp dụng ngay"
-  },
-  "applyTip": {
-    "message": "Rút ngắn tuổi tối đa của mọi cookie xuống $DAYS$ ngay bây giờ.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Xóa cookie tồn tại lâu"
-  },
-  "deleteTip": {
-    "message": "Xóa ngay mọi cookie sẽ hết hạn sau hơn $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 ngày"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Đã chặn: nhấp để cho phép tên miền này đặt cookie trở lại"
   },
-  "working": {
-    "message": "Đang xử lý…"
+  "hourOne": {
+    "message": "1 giờ"
   },
-  "capped": {
-    "message": "Đã rút ngắn $N$",
+  "hourOther": {
+    "message": "$N$ giờ",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "Đã xóa $N$",
+  "tutorial": {
+    "message": "Hướng dẫn"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter chưa bắt đầu hoạt động"
+  },
+  "firstRunBody": {
+    "message": "Chưa có cookie nào bị thay đổi. Khi bắt đầu, các cài đặt bên dưới sẽ được áp dụng cho những cookie đã có trong trình duyệt này. Bạn có thể điều chỉnh chúng trước, hoặc đánh dấu để yên một số trang web."
+  },
+  "impactShorten": {
+    "message": "Cookie lâu dài sẽ bị rút hạn xuống $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Thất bại"
+  "impactBlocked": {
+    "message": "Cookie của các tên miền đã chặn sẽ bị xóa"
   },
-  "nothingToDelete": {
-    "message": "Không có gì để xóa"
-  },
-  "clickToConfirm": {
-    "message": "Nhấp lần nữa để xác nhận"
-  },
-  "deleteConfirm": {
-    "message": "Xóa $N$?",
+  "impactSessionTimer": {
+    "message": "Cookie phiên sẽ bị xóa sau $HOURS$ kể từ lần đặt cuối",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Cookie phiên sẽ bị xóa ngay"
+  },
+  "changeThis": {
+    "message": "thay đổi"
+  },
+  "start": {
+    "message": "Bắt đầu"
+  },
+  "confirmIntro": {
+    "message": "Thao tác này thay đổi các cookie đã có trong trình duyệt và không thể hoàn tác:"
+  },
+  "apply": {
+    "message": "Áp dụng"
+  },
+  "cancel": {
+    "message": "Hủy"
+  },
+  "tourBack": {
+    "message": "Quay lại"
+  },
+  "tourNext": {
+    "message": "Tiếp theo"
+  },
+  "tourDone": {
+    "message": "Xong"
+  },
+  "tourClose": {
+    "message": "Đóng hướng dẫn"
+  },
+  "tourIntroTitle": {
+    "message": "Cách CookieCutter hoạt động"
+  },
+  "tourIntro": {
+    "message": "Các trang web đặt cookie có thể tồn tại nhiều năm. CookieCutter rút ngắn thời gian đó: trang bạn không còn ghé thăm sẽ quên bạn trong vài ngày, còn trang bạn vẫn dùng thường chỉ cần đặt lại cookie của nó. Các bước tiếp theo sẽ đi qua từng cài đặt."
+  },
+  "tourMaxAge": {
+    "message": "Cookie có ngày hết hạn chỉ được tồn tại tối đa số ngày này kể từ khi trang web đặt nó. Mỗi lần trang web đặt lại cookie, số ngày được tính lại từ đầu. Giảm con số này sẽ rút ngắn cả những cookie bạn đang có: bạn sẽ được xem số lượng và được hỏi trước."
+  },
+  "tourSession": {
+    "message": "Cookie phiên không có ngày hết hạn và lẽ ra sẽ biến mất khi đóng trình duyệt. Nhưng những trình duyệt khôi phục thẻ lại giữ chúng, nên chúng có thể tồn tại hàng tháng. Khi bật tùy chọn này, cookie phiên sẽ bị xóa sau số giờ này kể từ lần cuối trang web đặt nó."
+  },
+  "tourSleep": {
+    "message": "Khi bật tùy chọn này, mọi cookie phiên cũng bị xóa khi màn hình khóa, khi máy thức dậy từ chế độ ngủ và khi trình duyệt khởi động. Những trang web giữ bạn đăng nhập bằng cookie phiên sẽ yêu cầu bạn đăng nhập lại mỗi lần như vậy."
+  },
+  "tourLeaveAlone": {
+    "message": "Cookie của các tên miền trong danh sách này không bao giờ bị các quy tắc này rút ngắn hay xóa. Hãy dùng cho những trang web bạn muốn duy trì đăng nhập. Mỗi mục bao gồm cả các tên miền phụ của nó."
+  },
+  "tourBlocked": {
+    "message": "Các tên miền trong danh sách này không được giữ cookie: cookie đang có sẽ bị xóa, và cookie mới bị xóa ngay khi được đặt. Trang web như vậy sẽ quên bạn sau mỗi lần truy cập và có thể hoạt động không đúng."
+  },
+  "tourByDomain": {
+    "message": "Mục Theo tên miền liệt kê mọi trang web có cookie trong trình duyệt này. Nhấp vào một tên miền để xem các cookie của nó, lần cuối mỗi cookie được đặt và thời điểm nó hết hạn."
+  },
+  "tourButtonsTitle": {
+    "message": "Các nút của tên miền"
+  },
+  "tourButtons": {
+    "message": "{inf} để yên tên miền. {block} chặn tên miền và xóa cookie của nó. {x} xóa cookie của nó một lần; trang web có thể đặt lại. Các tên miền bạn đánh dấu được liệt kê trong mục Để yên và Đã chặn ở cuối danh sách, nơi bạn nhấp lại chính nút đó để hoàn tác."
   }
 }

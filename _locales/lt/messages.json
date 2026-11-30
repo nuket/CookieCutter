@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "val."
   },
-  "applyNow": {
-    "message": "Taikyti dabar"
-  },
-  "applyTip": {
-    "message": "Iš karto sutrumpinti visų slapukų didžiausią amžių iki $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Ištrinti ilgalaikius slapukus"
-  },
-  "deleteTip": {
-    "message": "Iš karto ištrinti visus slapukus, kurie baigia galioti po daugiau nei $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 d."
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Blokuojama: spustelėkite, kad šis domenas vėl galėtų nustatyti slapukus"
   },
-  "working": {
-    "message": "Vykdoma…"
+  "hourOne": {
+    "message": "1 val."
   },
-  "capped": {
-    "message": "Sutrumpinta: $N$",
+  "hourOther": {
+    "message": "$N$ val.",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "Ištrinta: $N$",
+  "tutorial": {
+    "message": "Vadovas"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter dar nepradėjo veikti"
+  },
+  "firstRunBody": {
+    "message": "Nė vienas slapukas nepakeistas. Pradėjus, žemiau esantys nustatymai bus pritaikyti šioje naršyklėje jau esantiems slapukams. Jei norite, pirmiausia juos pakeiskite arba pažymėkite svetaines, kurių neliesti."
+  },
+  "impactShorten": {
+    "message": "Nuolatiniai slapukai, kurių galiojimas bus sutrumpintas iki $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Nepavyko"
+  "impactBlocked": {
+    "message": "Blokuojamų domenų slapukai, kurie bus ištrinti"
   },
-  "nothingToDelete": {
-    "message": "Nėra ko trinti"
-  },
-  "clickToConfirm": {
-    "message": "Spustelėkite dar kartą, kad patvirtintumėte"
-  },
-  "deleteConfirm": {
-    "message": "Ištrinti $N$?",
+  "impactSessionTimer": {
+    "message": "Seanso slapukai, kurie bus ištrinti praėjus $HOURS$ nuo paskutinio nustatymo",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Seanso slapukai, kurie bus ištrinti dabar"
+  },
+  "changeThis": {
+    "message": "keisti"
+  },
+  "start": {
+    "message": "Pradėti"
+  },
+  "confirmIntro": {
+    "message": "Tai negrįžtamai pakeis naršyklėje jau esančius slapukus:"
+  },
+  "apply": {
+    "message": "Taikyti"
+  },
+  "cancel": {
+    "message": "Atšaukti"
+  },
+  "tourBack": {
+    "message": "Atgal"
+  },
+  "tourNext": {
+    "message": "Toliau"
+  },
+  "tourDone": {
+    "message": "Baigti"
+  },
+  "tourClose": {
+    "message": "Uždaryti vadovą"
+  },
+  "tourIntroTitle": {
+    "message": "Kaip veikia CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Svetainės nustato slapukus, kurie gali galioti ne vienus metus. CookieCutter šį laiką sutrumpina: svetainė, kurioje nebesilankote, pamiršta jus per kelias dienas, o svetainė, kuria naudojatės toliau, paprastai tiesiog nustato savo slapukus iš naujo. Tolesniuose žingsniuose apžvelgiamas kiekvienas nustatymas."
+  },
+  "tourMaxAge": {
+    "message": "Slapukas su galiojimo data gali galioti ne ilgiau kaip tiek dienų nuo tada, kai svetainė jį nustatė. Kaskart, kai svetainė vėl nustato slapuką, skaičiuoti pradedama iš naujo. Sumažinus skaičių, sutrumpinami jau turimi slapukai: pirmiausia parodoma, kiek jų, ir prašoma patvirtinti."
+  },
+  "tourSession": {
+    "message": "Seanso slapukai neturi galiojimo datos ir turėtų išnykti uždarius naršyklę. Naršyklės, kurios atkuria skirtukus, šiuos slapukus išsaugo, todėl jie gali išlikti ištisus mėnesius. Kai tai įjungta, seanso slapukas ištrinamas praėjus tiek valandų nuo tada, kai svetainė jį paskutinį kartą nustatė."
+  },
+  "tourSleep": {
+    "message": "Kai tai įjungta, visi seanso slapukai taip pat ištrinami, kai užrakinamas ekranas, kompiuteris pabunda iš miego ir paleidžiama naršyklė. Svetainės, kuriose prisijungimą palaiko seanso slapukas, kaskart prašys prisijungti iš naujo."
+  },
+  "tourLeaveAlone": {
+    "message": "Čia išvardytų domenų slapukų šios taisyklės niekada netrumpina ir netrina. Naudokite šį sąrašą svetainėms, kuriose norite likti prisijungę. Įrašas apima ir subdomenus."
+  },
+  "tourBlocked": {
+    "message": "Čia išvardyti domenai negali laikyti slapukų: esami ištrinami, o kiekvienas naujas ištrinamas vos tik nustatytas. Tokia svetainė pamiršta jus per kiekvieną apsilankymą ir gali veikti netinkamai."
+  },
+  "tourByDomain": {
+    "message": "Skiltyje „Pagal domeną“ pateikiamos visos svetainės, turinčios slapukų šioje naršyklėje. Spustelėkite domeną, kad pamatytumėte jo slapukus, kada kiekvienas paskutinį kartą nustatytas ir kada baigia galioti."
+  },
+  "tourButtonsTitle": {
+    "message": "Domenų mygtukai"
+  },
+  "tourButtons": {
+    "message": "{inf} pažymi domeną kaip neliečiamą. {block} jį blokuoja ir ištrina jo slapukus. {x} vieną kartą ištrina jo slapukus; svetainė gali juos nustatyti iš naujo. Pažymėti domenai rodomi sąrašo pabaigoje, skiltyse „Neliečiami“ ir „Blokuojami“, kur tas pats mygtukas žymėjimą atšaukia."
   }
 }

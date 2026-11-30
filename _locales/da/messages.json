@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "timer"
   },
-  "applyNow": {
-    "message": "Anvend nu"
-  },
-  "applyTip": {
-    "message": "Forkort maks. alderen for alle cookies til $DAYS$ med det samme.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Slet langlivede cookies"
-  },
-  "deleteTip": {
-    "message": "Slet alle cookies, der først udløber om mere end $DAYS$, med det samme.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 dag"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Blokeret: klik for at lade dette domæne sætte cookies igen"
   },
-  "working": {
-    "message": "Arbejder…"
+  "hourOne": {
+    "message": "1 time"
   },
-  "capped": {
-    "message": "$N$ forkortet",
+  "hourOther": {
+    "message": "$N$ timer",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ slettet",
+  "tutorial": {
+    "message": "Vejledning"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter er ikke startet endnu"
+  },
+  "firstRunBody": {
+    "message": "Ingen cookies er blevet ændret. Når du starter, anvendes indstillingerne nedenfor på de cookies, der allerede er i denne browser. Tilpas dem først, hvis du vil, eller marker websteder, der skal lades være."
+  },
+  "impactShorten": {
+    "message": "Vedvarende cookies, hvis udløb forkortes til $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Mislykkedes"
+  "impactBlocked": {
+    "message": "Cookies på blokerede domæner, der slettes"
   },
-  "nothingToDelete": {
-    "message": "Intet at slette"
-  },
-  "clickToConfirm": {
-    "message": "Klik igen for at bekræfte"
-  },
-  "deleteConfirm": {
-    "message": "Slet $N$?",
+  "impactSessionTimer": {
+    "message": "Sessionscookies, der slettes $HOURS$ efter, at de sidst blev sat",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Sessionscookies, der slettes nu"
+  },
+  "changeThis": {
+    "message": "ændr dette"
+  },
+  "start": {
+    "message": "Start"
+  },
+  "confirmIntro": {
+    "message": "Dette ændrer cookies, der allerede er i browseren, og kan ikke fortrydes:"
+  },
+  "apply": {
+    "message": "Anvend"
+  },
+  "cancel": {
+    "message": "Annuller"
+  },
+  "tourBack": {
+    "message": "Tilbage"
+  },
+  "tourNext": {
+    "message": "Næste"
+  },
+  "tourDone": {
+    "message": "Færdig"
+  },
+  "tourClose": {
+    "message": "Luk vejledningen"
+  },
+  "tourIntroTitle": {
+    "message": "Sådan virker CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Websteder sætter cookies, der kan vare i årevis. CookieCutter forkorter den tid: Et websted, du holder op med at besøge, glemmer dig i løbet af få dage, mens et websted, du bliver ved med at bruge, som regel bare sætter sine cookies igen. De næste trin gennemgår hver indstilling."
+  },
+  "tourMaxAge": {
+    "message": "En cookie med udløbsdato må højst vare dette antal dage, fra webstedet satte den. Hver gang webstedet sætter cookien igen, starter tællingen forfra. Hvis du sænker tallet, forkortes de cookies, du allerede har: Du får vist, hvor mange det er, og bliver spurgt først."
+  },
+  "tourSession": {
+    "message": "Sessionscookies har ingen udløbsdato og er beregnet til at forsvinde, når browseren lukkes. Browsere, der gendanner dine faner, beholder dem, så de kan leve i månedsvis. Når dette er slået til, slettes en sessionscookie dette antal timer efter, at webstedet sidst satte den."
+  },
+  "tourSleep": {
+    "message": "Når dette er slået til, slettes alle sessionscookies også, når skærmen låses, når computeren vågner fra dvale, og når browseren starter. Websteder, der holder dig logget ind med en sessionscookie, beder dig logge ind igen hver gang."
+  },
+  "tourLeaveAlone": {
+    "message": "Cookies på de domæner, der står her, bliver aldrig forkortet eller slettet af disse regler. Brug listen til websteder, hvor du vil forblive logget ind. Et domæne på listen dækker også sine underdomæner."
+  },
+  "tourBlocked": {
+    "message": "Domæner, der står her, må ikke beholde cookies: De cookies, de har, slettes, og enhver ny slettes i samme øjeblik, den sættes. Sådan et websted glemmer dig ved hvert besøg og fungerer måske ikke ordentligt."
+  },
+  "tourByDomain": {
+    "message": "Afsnittet Efter domæne viser alle websteder, der har cookies i denne browser. Klik på et domæne for at se dets cookies, hvornår hver af dem sidst blev sat, og hvornår den udløber."
+  },
+  "tourButtonsTitle": {
+    "message": "Domæneknapper"
+  },
+  "tourButtons": {
+    "message": "{inf} lader domænet være. {block} blokerer det og sletter dets cookies. {x} sletter dets cookies én gang; webstedet kan sætte dem igen. Domæner, du markerer, står under Ladt være og Blokeret sidst på listen, hvor den samme knap fortryder det."
   }
 }

@@ -15,7 +15,10 @@
 //                                            a site setting a cookie, s = seconds to expiry or 0 for session
 //   browser.cookies.openStores               store ids getAllCookieStores() lists (those with a tab open)
 //   browser.cookies.deletedStores            store ids that no longer exist: asking for one is an error
-//   browser.storage.local.data               the backing object
+//   browser.storage.local.data               the backing object. It starts with startedAt: 0, an
+//                                            installation already at work; delete the key for a new one
+//   browser.tabs.opened                      urls passed to tabs.create()
+//   browser.action.badge                     the toolbar badge text last set
 //   browser.alarms.store                     created alarms by name
 //   <event>.listeners / <event>.fire(...)    registered listeners, and a way to trigger them
 
@@ -163,14 +166,17 @@
         async get(name) { return this.store[name]; },
         async create(name, opts) { this.store[name] = { name, ...opts }; },
     };
+    const local = area('local');
+    local.data.startedAt = 0;
     const browser = {
         i18n: { getMessage, getUILanguage: () => 'en-US' },
-        storage: { local: area('local'), session: area('session'), onChanged: storageOnChanged },
+        storage: { local, session: area('session'), onChanged: storageOnChanged },
         cookies,
         alarms,
         idle: { onStateChanged: makeEvent() },
         runtime: {
             getManifest: () => structuredClone(manifest),
+            getURL: (path) => 'moz-extension://stub/' + path,
             onStartup: makeEvent(), onInstalled: makeEvent(), onMessage: makeEvent(),
             sendMessage: (msg) => new Promise((resolve) => {
                 const results = browser.runtime.onMessage.fire(msg, {}, resolve);
@@ -182,7 +188,12 @@
             async contains() { return this.granted; },
             async request() { this.granted = true; return true; },
         },
-        action: { onClicked: makeEvent() },
+        action: {
+            onClicked: makeEvent(), badge: '',
+            async setBadgeText({ text }) { this.badge = text; },
+            async setBadgeBackgroundColor() {},
+        },
+        tabs: { opened: [], async create({ url }) { this.opened.push(url); return { id: this.opened.length }; } },
         sidebarAction: { toggled: 0, async toggle() { this.toggled++; } },
     };
     globalThis.browser = browser;

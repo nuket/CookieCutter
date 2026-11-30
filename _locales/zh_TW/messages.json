@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "小時"
   },
-  "applyNow": {
-    "message": "立即套用"
-  },
-  "applyTip": {
-    "message": "立即將所有 Cookie 的最長有效期縮短為 $DAYS$。",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "刪除長效 Cookie"
-  },
-  "deleteTip": {
-    "message": "立即刪除所有到期時間超過 $DAYS$ 的 Cookie。",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 天"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "已封鎖：點擊可讓此網域重新設定 Cookie"
   },
-  "working": {
-    "message": "處理中…"
+  "hourOne": {
+    "message": "1 小時"
   },
-  "capped": {
-    "message": "已縮短 $N$ 個",
+  "hourOther": {
+    "message": "$N$ 小時",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "已刪除 $N$ 個",
+  "tutorial": {
+    "message": "教學"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter 尚未開始運作"
+  },
+  "firstRunBody": {
+    "message": "尚未變更任何 Cookie。開始後，下方的設定會套用到此瀏覽器中既有的 Cookie。你可以先調整設定，或將某些網站標記為不處理。"
+  },
+  "impactShorten": {
+    "message": "到期時間將縮短為 $DAYS$ 的永久 Cookie",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "失敗"
+  "impactBlocked": {
+    "message": "將刪除的已封鎖網域的 Cookie"
   },
-  "nothingToDelete": {
-    "message": "沒有可刪除的項目"
-  },
-  "clickToConfirm": {
-    "message": "再次點擊以確認"
-  },
-  "deleteConfirm": {
-    "message": "刪除 $N$ 個？",
+  "impactSessionTimer": {
+    "message": "最後一次設定 $HOURS$ 後將刪除的工作階段 Cookie",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "將立即刪除的工作階段 Cookie"
+  },
+  "changeThis": {
+    "message": "變更"
+  },
+  "start": {
+    "message": "開始"
+  },
+  "confirmIntro": {
+    "message": "此操作會變更瀏覽器中既有的 Cookie，且無法復原："
+  },
+  "apply": {
+    "message": "套用"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "tourBack": {
+    "message": "上一步"
+  },
+  "tourNext": {
+    "message": "下一步"
+  },
+  "tourDone": {
+    "message": "完成"
+  },
+  "tourClose": {
+    "message": "關閉教學"
+  },
+  "tourIntroTitle": {
+    "message": "CookieCutter 如何運作"
+  },
+  "tourIntro": {
+    "message": "網站設定的 Cookie 可能保留數年。CookieCutter 會縮短這段期限：你不再造訪的網站會在幾天內忘記你，而你持續使用的網站通常只會重新設定它的 Cookie。接下來的步驟會逐一介紹各項設定。"
+  },
+  "tourMaxAge": {
+    "message": "有到期時間的 Cookie，從網站設定它時算起，最多保留這麼多天。網站每次重新設定該 Cookie，天數就會重新計算。調低這個數字會縮短你已有的 Cookie：操作前會先顯示數量並請你確認。"
+  },
+  "tourSession": {
+    "message": "工作階段 Cookie 沒有到期時間，原本應在瀏覽器關閉時消失。但會還原分頁的瀏覽器會保留它們，因此可能存在數個月。開啟此項後，網站最後一次設定工作階段 Cookie 後經過這麼多小時，就會將其刪除。"
+  },
+  "tourSleep": {
+    "message": "開啟此項後，螢幕鎖定、電腦從睡眠喚醒或瀏覽器啟動時，也會刪除所有工作階段 Cookie。以工作階段 Cookie 讓你保持登入的網站，每次都會要求你重新登入。"
+  },
+  "tourLeaveAlone": {
+    "message": "此處所列網域的 Cookie 永遠不會被這些規則縮短或刪除。適合用於你想保持登入的網站。每個項目也涵蓋其子網域。"
+  },
+  "tourBlocked": {
+    "message": "此處所列的網域不能保留 Cookie：既有的會被刪除，新的一經設定即被刪除。這樣的網站每次造訪都會忘記你，而且可能無法正常運作。"
+  },
+  "tourByDomain": {
+    "message": "「依網域」區段列出此瀏覽器中有 Cookie 的所有網站。點擊某個網域，即可查看它的 Cookie、每個 Cookie 最後一次設定的時間及到期時間。"
+  },
+  "tourButtonsTitle": {
+    "message": "網域按鈕"
+  },
+  "tourButtons": {
+    "message": "{inf} 將該網域標記為不處理。{block} 封鎖該網域並刪除其 Cookie。{x} 刪除其 Cookie 一次；網站可以重新設定。你標記的網域會列在清單末尾的「不處理」和「已封鎖」下，在那裡點擊同一個按鈕即可復原。"
   }
 }

@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "oras"
   },
-  "applyNow": {
-    "message": "Ilapat ngayon"
-  },
-  "applyTip": {
-    "message": "Paikliin ngayon ang max na edad ng lahat ng cookies sa $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Burahin ang pangmatagalang cookies"
-  },
-  "deleteTip": {
-    "message": "Burahin ngayon ang lahat ng cookies na mag-e-expire pa lampas sa $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 araw"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Naka-block: i-click para payagan muli ang domain na ito na magtakda ng cookies"
   },
-  "working": {
-    "message": "Gumagana…"
+  "hourOne": {
+    "message": "1 oras"
   },
-  "capped": {
-    "message": "$N$ ang pinaikli",
+  "hourOther": {
+    "message": "$N$ oras",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ ang binura",
+  "tutorial": {
+    "message": "Tutorial"
+  },
+  "firstRunTitle": {
+    "message": "Hindi pa nagsisimula ang CookieCutter"
+  },
+  "firstRunBody": {
+    "message": "Wala pang cookie na binago. Kapag sinimulan, ilalapat ang mga setting sa ibaba sa cookies na kasalukuyang nasa browser na ito. Baguhin muna ang mga ito kung gusto mo, o markahan ang mga site na huwag galawin."
+  },
+  "impactShorten": {
+    "message": "Persistent cookies na paiikliin ang expiry sa $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Nabigo"
+  "impactBlocked": {
+    "message": "Cookies sa mga naka-block na domain na buburahin"
   },
-  "nothingToDelete": {
-    "message": "Walang buburahin"
-  },
-  "clickToConfirm": {
-    "message": "I-click ulit para kumpirmahin"
-  },
-  "deleteConfirm": {
-    "message": "Burahin ang $N$?",
+  "impactSessionTimer": {
+    "message": "Session cookies na buburahin $HOURS$ matapos huling itakda",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Session cookies na buburahin ngayon"
+  },
+  "changeThis": {
+    "message": "baguhin ito"
+  },
+  "start": {
+    "message": "Simulan"
+  },
+  "confirmIntro": {
+    "message": "Babaguhin nito ang cookies na kasalukuyang nasa browser at hindi ito maa-undo:"
+  },
+  "apply": {
+    "message": "Ilapat"
+  },
+  "cancel": {
+    "message": "Kanselahin"
+  },
+  "tourBack": {
+    "message": "Bumalik"
+  },
+  "tourNext": {
+    "message": "Susunod"
+  },
+  "tourDone": {
+    "message": "Tapos na"
+  },
+  "tourClose": {
+    "message": "Isara ang tutorial"
+  },
+  "tourIntroTitle": {
+    "message": "Paano gumagana ang CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Nagtatakda ang mga website ng cookies na maaaring tumagal nang ilang taon. Pinaiikli iyon ng CookieCutter: makakalimutan ka sa loob ng ilang araw ng site na hindi mo na binibisita, habang ang site na patuloy mong ginagamit ay karaniwang nagtatakda lang ulit ng cookies nito. Ipapaliwanag ng mga susunod na hakbang ang bawat setting."
+  },
+  "tourMaxAge": {
+    "message": "Ang cookie na may expiry date ay maaaring tumagal nang hanggang ganito karaming araw lang mula nang itakda ito ng site nito. Tuwing itinatakda ulit ng site ang cookie, nagsisimula ulit ang bilang. Kapag binabaan mo ang numero, paiikliin ang cookies na mayroon ka na: ipapakita muna kung ilan at hihingin ang kumpirmasyon mo."
+  },
+  "tourSession": {
+    "message": "Walang expiry date ang session cookies at dapat mawala ang mga ito kapag isinara ang browser. Pinapanatili ang mga ito ng mga browser na nagre-restore ng mga tab mo, kaya maaaring tumagal ang mga ito nang ilang buwan. Kapag naka-on ito, binubura ang session cookie ganito karaming oras matapos itong huling itakda ng site nito."
+  },
+  "tourSleep": {
+    "message": "Kapag naka-on ito, binubura rin ang lahat ng session cookies kapag nag-lock ang screen, kapag nagising ang computer mula sa sleep, at kapag nagsimula ang browser. Ang mga site na nagpapanatili sa iyong naka-sign in gamit ang session cookie ay hihilinging mag-sign in ka ulit sa bawat pagkakataon."
+  },
+  "tourLeaveAlone": {
+    "message": "Hindi kailanman pinaiikli o binubura ng mga panuntunang ito ang cookies sa mga domain na nakalista rito. Gamitin ang listahang ito para sa mga site kung saan gusto mong manatiling naka-sign in. Sakop din ng bawat entry ang mga subdomain nito."
+  },
+  "tourBlocked": {
+    "message": "Hindi maaaring magpanatili ng cookies ang mga domain na nakalista rito: binubura ang mga mayroon na sila, at binubura ang anumang bago sa sandaling itakda ito. Makakalimutan ka ng ganitong site sa bawat pagbisita at maaaring hindi ito gumana nang maayos."
+  },
+  "tourByDomain": {
+    "message": "Nakalista sa seksyong Ayon sa domain ang bawat site na may cookies sa browser na ito. I-click ang isang domain para makita ang cookies nito, kung kailan huling itinakda ang bawat isa, at kung kailan ito mag-e-expire."
+  },
+  "tourButtonsTitle": {
+    "message": "Mga button ng domain"
+  },
+  "tourButtons": {
+    "message": "Ang {inf} ay para huwag galawin ang domain. Ang {block} ay para i-block ito at burahin ang cookies nito. Ang {x} ay para burahin nang isang beses ang cookies nito; maaaring itakda ulit ng site ang mga ito. Ang mga domain na minarkahan mo ay nakalista sa ilalim ng Hindi Ginagalaw at Naka-block sa dulo ng listahan, kung saan maa-undo ito ng parehong button."
   }
 }

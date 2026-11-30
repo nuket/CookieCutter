@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "hodin"
   },
-  "applyNow": {
-    "message": "Použít nyní"
-  },
-  "applyTip": {
-    "message": "Ihned zkrátit maximální stáří všech cookies na $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Smazat dlouhodobé cookies"
-  },
-  "deleteTip": {
-    "message": "Ihned smazat všechny cookies, které vyprší za více než $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 den"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Blokováno: kliknutím doméně opět povolíte nastavovat cookies"
   },
-  "working": {
-    "message": "Pracuji…"
+  "hourOne": {
+    "message": "1 hodinu"
   },
-  "capped": {
-    "message": "Zkráceno: $N$",
+  "hourOther": {
+    "message": "$N$ hodin",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "Smazáno: $N$",
+  "tutorial": {
+    "message": "Průvodce"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter ještě není spuštěný"
+  },
+  "firstRunBody": {
+    "message": "Žádné cookies se zatím nezměnily. Spuštěním se nastavení níže použije na cookies, které už jsou v tomto prohlížeči. Chcete-li, nejdřív nastavení upravte nebo označte weby, které se mají nechat být."
+  },
+  "impactShorten": {
+    "message": "Trvalé cookies, jejichž vypršení se zkrátí na $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Selhalo"
+  "impactBlocked": {
+    "message": "Cookies z blokovaných domén, které se smažou"
   },
-  "nothingToDelete": {
-    "message": "Není co mazat"
-  },
-  "clickToConfirm": {
-    "message": "Potvrďte dalším kliknutím"
-  },
-  "deleteConfirm": {
-    "message": "Smazat $N$?",
+  "impactSessionTimer": {
+    "message": "Cookies relace, které se smažou $HOURS$ po posledním nastavení",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Cookies relace, které se smažou hned"
+  },
+  "changeThis": {
+    "message": "změnit"
+  },
+  "start": {
+    "message": "Spustit"
+  },
+  "confirmIntro": {
+    "message": "Změní se tím cookies, které už jsou v prohlížeči, a nelze to vrátit zpět:"
+  },
+  "apply": {
+    "message": "Použít"
+  },
+  "cancel": {
+    "message": "Zrušit"
+  },
+  "tourBack": {
+    "message": "Zpět"
+  },
+  "tourNext": {
+    "message": "Další"
+  },
+  "tourDone": {
+    "message": "Hotovo"
+  },
+  "tourClose": {
+    "message": "Zavřít průvodce"
+  },
+  "tourIntroTitle": {
+    "message": "Jak CookieCutter funguje"
+  },
+  "tourIntro": {
+    "message": "Weby nastavují cookies, které mohou vydržet celé roky. CookieCutter to zkracuje: web, který přestanete navštěvovat, na vás během několika dní zapomene, zatímco web, který používáte dál, si cookies obvykle prostě nastaví znovu. Další kroky vysvětlí jednotlivá nastavení."
+  },
+  "tourMaxAge": {
+    "message": "Cookies s datem vypršení mohou vydržet nejvýše tolik dní od chvíle, kdy je web nastavil. Pokaždé, když je web nastaví znovu, začíná počítání od začátku. Snížením čísla se zkrátí i cookies, které už máte: nejdřív se zobrazí, kolik jich je, a vyžádá se potvrzení."
+  },
+  "tourSession": {
+    "message": "Cookies relace nemají datum vypršení a mají zmizet po zavření prohlížeče. Prohlížeče, které obnovují karty, si je ale ponechají, takže mohou přežít celé měsíce. Když je tato možnost zapnutá, cookies relace se smažou tolik hodin poté, co je web naposledy nastavil."
+  },
+  "tourSleep": {
+    "message": "Když je tato možnost zapnutá, všechny cookies relace se smažou také při zamknutí obrazovky, probuzení počítače z režimu spánku a startu prohlížeče. Weby, na kterých zůstáváte přihlášeni díky cookies relace, budou pokaždé chtít nové přihlášení."
+  },
+  "tourLeaveAlone": {
+    "message": "Cookies domén z tohoto seznamu tato pravidla nikdy nezkracují ani nemažou. Použijte ho pro weby, na kterých chcete zůstat přihlášeni. Záznam platí i pro subdomény."
+  },
+  "tourBlocked": {
+    "message": "Domény z tohoto seznamu nesmějí uchovávat cookies: stávající se smažou a nové se smažou ihned po nastavení. Takový web na vás při každé návštěvě zapomene a nemusí fungovat správně."
+  },
+  "tourByDomain": {
+    "message": "Sekce Podle domény uvádí všechny weby, které mají v tomto prohlížeči cookies. Kliknutím na doménu zobrazíte její cookies, kdy byly naposledy nastaveny a kdy vyprší."
+  },
+  "tourButtonsTitle": {
+    "message": "Tlačítka domény"
+  },
+  "tourButtons": {
+    "message": "{inf} nechá doménu být. {block} ji zablokuje a smaže její cookies. {x} jednorázově smaže její cookies; web je může nastavit znovu. Označené domény jsou uvedeny v částech Ponechané a Blokované na konci seznamu, kde stejné tlačítko označení zruší."
   }
 }

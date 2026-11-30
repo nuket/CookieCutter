@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "timer"
   },
-  "applyNow": {
-    "message": "Bruk nå"
-  },
-  "applyTip": {
-    "message": "Kort ned maks. alder for alle informasjonskapsler til $DAYS$ med én gang.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Slett langlivede informasjonskapsler"
-  },
-  "deleteTip": {
-    "message": "Slett alle informasjonskapsler som først utløper om mer enn $DAYS$, med én gang.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 dag"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Blokkert: klikk for å la dette domenet sette informasjonskapsler igjen"
   },
-  "working": {
-    "message": "Arbeider…"
+  "hourOne": {
+    "message": "1 time"
   },
-  "capped": {
-    "message": "$N$ kortet ned",
+  "hourOther": {
+    "message": "$N$ timer",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ slettet",
+  "tutorial": {
+    "message": "Veiledning"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter har ikke startet ennå"
+  },
+  "firstRunBody": {
+    "message": "Ingen informasjonskapsler er endret. Når du starter, brukes innstillingene nedenfor på informasjonskapslene som allerede finnes i denne nettleseren. Juster dem først om du vil, eller merk nettsteder som skal lates være."
+  },
+  "impactShorten": {
+    "message": "Varige informasjonskapsler der utløpet kortes ned til $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Mislyktes"
+  "impactBlocked": {
+    "message": "Informasjonskapsler på blokkerte domener som slettes"
   },
-  "nothingToDelete": {
-    "message": "Ingenting å slette"
-  },
-  "clickToConfirm": {
-    "message": "Klikk igjen for å bekrefte"
-  },
-  "deleteConfirm": {
-    "message": "Slette $N$?",
+  "impactSessionTimer": {
+    "message": "Øktkapsler som slettes $HOURS$ etter at de sist ble satt",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Øktkapsler som slettes nå"
+  },
+  "changeThis": {
+    "message": "endre dette"
+  },
+  "start": {
+    "message": "Start"
+  },
+  "confirmIntro": {
+    "message": "Dette endrer informasjonskapsler som allerede finnes i nettleseren, og kan ikke angres:"
+  },
+  "apply": {
+    "message": "Bruk"
+  },
+  "cancel": {
+    "message": "Avbryt"
+  },
+  "tourBack": {
+    "message": "Tilbake"
+  },
+  "tourNext": {
+    "message": "Neste"
+  },
+  "tourDone": {
+    "message": "Ferdig"
+  },
+  "tourClose": {
+    "message": "Lukk veiledningen"
+  },
+  "tourIntroTitle": {
+    "message": "Slik fungerer CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Nettsteder setter informasjonskapsler som kan vare i årevis. CookieCutter korter ned den tiden: Et nettsted du slutter å besøke, glemmer deg i løpet av noen dager, mens et nettsted du fortsetter å bruke, som regel bare setter informasjonskapslene sine på nytt. De neste trinnene går gjennom hver innstilling."
+  },
+  "tourMaxAge": {
+    "message": "En informasjonskapsel med utløpsdato kan vare i høyst så mange dager etter at nettstedet satte den. Hver gang nettstedet setter den på nytt, begynner tellingen forfra. Senker du tallet, blir informasjonskapslene du allerede har, kortet ned: Du får se hvor mange det gjelder, og blir spurt først."
+  },
+  "tourSession": {
+    "message": "Øktkapsler har ingen utløpsdato og er ment å forsvinne når nettleseren lukkes. Nettlesere som gjenoppretter fanene dine, beholder dem, så de kan leve i månedsvis. Når dette er slått på, slettes en øktkapsel så mange timer etter at nettstedet sist satte den."
+  },
+  "tourSleep": {
+    "message": "Når dette er slått på, slettes alle øktkapsler også når skjermen låses, når maskinen våkner fra hvilemodus, og når nettleseren starter. Nettsteder som holder deg innlogget med en øktkapsel, ber deg logge inn på nytt hver gang."
+  },
+  "tourLeaveAlone": {
+    "message": "Informasjonskapsler på domenene som står her, blir aldri kortet ned eller slettet av disse reglene. Bruk listen for nettsteder der du vil forbli innlogget. Et domene i listen dekker også underdomenene sine."
+  },
+  "tourBlocked": {
+    "message": "Domener som står her, får ikke beholde informasjonskapsler: De som finnes, slettes, og nye slettes i det øyeblikket de settes. Et slikt nettsted glemmer deg ved hvert besøk og fungerer kanskje ikke som det skal."
+  },
+  "tourByDomain": {
+    "message": "Delen Etter domene viser alle nettsteder som har informasjonskapsler i denne nettleseren. Klikk på et domene for å se informasjonskapslene, når hver av dem sist ble satt, og når den utløper."
+  },
+  "tourButtonsTitle": {
+    "message": "Domeneknapper"
+  },
+  "tourButtons": {
+    "message": "{inf} lar domenet være. {block} blokkerer det og sletter informasjonskapslene. {x} sletter informasjonskapslene én gang; nettstedet kan sette dem på nytt. Domener du merker, står under Latt være og Blokkert nederst i listen, der den samme knappen angrer det."
   }
 }

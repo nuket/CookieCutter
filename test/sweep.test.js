@@ -22,6 +22,9 @@
     C.proper.expirationDate = (nowMs - 3600e3) / 1000 + 14 * day;
     B.cookies.jar.length = 0;
     B.cookies.jar.push(...Object.values(C));
+    // No answer to "start?" on record, but stamps from an earlier version:
+    // this installation was already at work and must carry on unasked.
+    delete B.storage.local.data.startedAt;
     await B.storage.local.set({ maxAgeDays: 14, exemptDomains: ['keep.me'], lastSet: {
         [key(C.stale)]:  nowMs - 10 * day * 1000,
         [key(C.short)]:  nowMs - 10 * day * 1000,
@@ -34,6 +37,7 @@
     const days  = (name) => (B.cookies.jar.find(c => c.name === name).expirationDate - Date.now() / 1000) / day;
     const stamp = (name) => Object.entries(B.storage.local.data.lastSet).find(([k]) => k.startsWith(name + '||'))?.[1];
 
+    T.eq('an installation with history carries on without being asked', B.storage.local.data.startedAt, 0);
     T.near('unobserved cookie is cut to the limit at startup', days('missed'), 14, 0.01);
     T.near('stale stamp with a longer expiry is cut, not deleted', days('stale'), 14, 0.01);
     T.near('stale stamp with a shorter expiry is left alone', days('short'), 5, 0.01);
@@ -60,9 +64,10 @@
     const realSet = B.cookies.set;
     B.cookies.set = async () => null;                          // the browser refusing the write
     B.cookies.jar.push(mk('refused', '.site-e.test', 90));
-    const res = await B.runtime.sendMessage({ type: 'capAll', maxAgeDays: 30 }); await tick(300);
+    B.alarms.onAlarm.fire({ name: 'sweep' }); await tick(300);
     B.cookies.set = realSet;
-    T.eq('a refused write is not counted', res, { count: 0 });
-    T.near('and the cookie is reported as still long', days('refused'), 90, 0.01);
+    T.near('a refused write leaves the cookie as it was', days('refused'), 90, 0.01);
+    B.alarms.onAlarm.fire({ name: 'sweep' }); await tick(300);
+    T.near('and the next pass tries again', days('refused'), 30, 0.01);
     T.done();
 })();

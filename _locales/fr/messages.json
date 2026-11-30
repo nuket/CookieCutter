@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "heures"
   },
-  "applyNow": {
-    "message": "Appliquer maintenant"
-  },
-  "applyTip": {
-    "message": "Raccourcir immédiatement l'âge maximal de tous les cookies à $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Supprimer les cookies de longue durée"
-  },
-  "deleteTip": {
-    "message": "Supprimer immédiatement tous les cookies qui expirent dans plus de $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 jour"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Bloqué : cliquez pour autoriser à nouveau ce domaine à définir des cookies"
   },
-  "working": {
-    "message": "En cours…"
+  "hourOne": {
+    "message": "1 heure"
   },
-  "capped": {
-    "message": "$N$ raccourcis",
+  "hourOther": {
+    "message": "$N$ heures",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ supprimés",
+  "tutorial": {
+    "message": "Tutoriel"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter n'a pas encore démarré"
+  },
+  "firstRunBody": {
+    "message": "Aucun cookie n'a été modifié. Le démarrage applique les paramètres ci-dessous aux cookies déjà présents dans ce navigateur. Modifiez-les d'abord si vous le souhaitez, ou indiquez les sites à ne pas toucher."
+  },
+  "impactShorten": {
+    "message": "Cookies persistants dont l'expiration sera ramenée à $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Échec"
+  "impactBlocked": {
+    "message": "Cookies des domaines bloqués à supprimer"
   },
-  "nothingToDelete": {
-    "message": "Rien à supprimer"
-  },
-  "clickToConfirm": {
-    "message": "Cliquez à nouveau pour confirmer"
-  },
-  "deleteConfirm": {
-    "message": "Supprimer $N$ ?",
+  "impactSessionTimer": {
+    "message": "Cookies de session à supprimer $HOURS$ après leur dernière définition",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Cookies de session à supprimer maintenant"
+  },
+  "changeThis": {
+    "message": "modifier"
+  },
+  "start": {
+    "message": "Démarrer"
+  },
+  "confirmIntro": {
+    "message": "Cette action modifie des cookies déjà présents dans le navigateur et ne peut pas être annulée :"
+  },
+  "apply": {
+    "message": "Appliquer"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "tourBack": {
+    "message": "Précédent"
+  },
+  "tourNext": {
+    "message": "Suivant"
+  },
+  "tourDone": {
+    "message": "Terminer"
+  },
+  "tourClose": {
+    "message": "Fermer le tutoriel"
+  },
+  "tourIntroTitle": {
+    "message": "Comment fonctionne CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Les sites web définissent des cookies qui peuvent durer des années. CookieCutter écourte cette durée : un site que vous ne visitez plus vous oublie en quelques jours, tandis qu'un site que vous continuez d'utiliser redéfinit le plus souvent simplement ses cookies. Les étapes suivantes passent en revue chaque paramètre."
+  },
+  "tourMaxAge": {
+    "message": "Un cookie doté d'une date d'expiration peut durer au maximum ce nombre de jours à partir du moment où son site l'a défini. Chaque fois que le site redéfinit le cookie, le décompte repart de zéro. Réduire ce nombre raccourcit les cookies que vous avez déjà : leur nombre vous est d'abord indiqué et une confirmation vous est demandée."
+  },
+  "tourSession": {
+    "message": "Les cookies de session n'ont pas de date d'expiration et sont censés disparaître à la fermeture du navigateur. Les navigateurs qui restaurent vos onglets les conservent, si bien qu'ils peuvent vivre des mois. Quand cette option est activée, un cookie de session est supprimé ce nombre d'heures après sa dernière définition par le site."
+  },
+  "tourSleep": {
+    "message": "Quand cette option est activée, tous les cookies de session sont aussi supprimés quand l'écran se verrouille, quand la machine sort de veille et quand le navigateur démarre. Les sites qui maintiennent votre connexion par un cookie de session vous demanderont de vous reconnecter à chaque fois."
+  },
+  "tourLeaveAlone": {
+    "message": "Les cookies des domaines listés ici ne sont jamais raccourcis ni supprimés par ces règles. Utilisez cette liste pour les sites où vous ne voulez pas avoir à vous reconnecter. Une entrée couvre aussi ses sous-domaines."
+  },
+  "tourBlocked": {
+    "message": "Les domaines listés ici ne peuvent pas conserver de cookies : ceux qu'ils ont sont supprimés, et tout nouveau cookie est supprimé dès qu'il est défini. Un tel site vous oublie à chaque visite et peut ne pas fonctionner correctement."
+  },
+  "tourByDomain": {
+    "message": "La section Par domaine liste tous les sites qui ont des cookies dans ce navigateur. Cliquez sur un domaine pour voir ses cookies, quand chacun a été défini pour la dernière fois et quand il expire."
+  },
+  "tourButtonsTitle": {
+    "message": "Boutons des domaines"
+  },
+  "tourButtons": {
+    "message": "{inf} marque le domaine à ne pas toucher. {block} le bloque et supprime ses cookies. {x} supprime ses cookies une fois ; le site peut les redéfinir. Les domaines marqués figurent sous Non touchés et Bloqués à la fin de la liste, où le même bouton annule l'action."
   }
 }

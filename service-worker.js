@@ -81,6 +81,13 @@ const selfRemoves = new Set();
 
 let flushTimer = null;
 
+// When the user started the extension: null until they have, 0 for an
+// installation that predates the question. Until then it watches and counts
+// but changes nothing: no cookie is cut, expired or blocked. The side panel
+// shows what starting would do and sets this when the user agrees.
+let startedAt = null;
+const running = () => startedAt !== null;
+
 const SWEEP_ALARM      = 'sweep';
 const SWEEP_PERIOD_MIN = 1;
 // A sweep tick arriving this late means the machine was asleep (or the
@@ -104,12 +111,25 @@ const blocked = (cookie) => domainInList(cookie.domain, settings.blockedDomains)
 // --------------------------------------------------------------------------
 
 async function init() {
-    const stored = await chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet']);
+    const stored = await chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet', 'startedAt']);
     if (stored.stats)               Object.assign(stats, stored.stats);
     if (stored.chartData)           chartData = stored.chartData;
     if (stored.domainLastModified)  domainLastModified = stored.domainLastModified;
     if (stored.lastSet)             lastSet = stored.lastSet;
     settings = await loadSettings();
+
+    if (stored.startedAt === undefined) {
+        // Nobody has been asked yet. An installation with activity on record
+        // comes from a version that started by itself and is already at work,
+        // so it carries on. A new one waits. Either way the answer is written
+        // down, so what a waiting installation records is never mistaken for
+        // the first case.
+        startedAt = stored.stats || stored.lastSet ? 0 : null;
+        await chrome.storage.local.set({ startedAt });
+    } else {
+        startedAt = typeof stored.startedAt === 'number' ? stored.startedAt : null;
+    }
+    showWaitingBadge();
 
     // State is loaded; a first pass that fails is retried by the next tick.
     try {
@@ -158,7 +178,27 @@ chrome.storage.onChanged.addListener((changes, area) => {
         }
     }
     if (changed) whenReady('sweep', () => sweep('settings changed'));
+    if (changes.startedAt) whenReady('start', () => setStartedAt(changes.startedAt.newValue));
 });
+
+// The side panel's Start button lands here.
+async function setStartedAt(value) {
+    const next = typeof value === 'number' ? value : null;
+    if (next === startedAt) return;   // our own write in init()
+    startedAt = next;
+    showWaitingBadge();
+    if (!running()) return;
+    console.log('Started: the rules now apply');
+    await sweep('started');
+}
+
+// A "!" on the toolbar button for as long as the extension is waiting to be
+// started. Not every browser has a badge (Firefox for Android does not).
+function showWaitingBadge() {
+    const quietly = (call) => { try { Promise.resolve(call()).catch(() => {}); } catch { /* no badge here */ } };
+    quietly(() => chrome.action?.setBadgeBackgroundColor?.({ color: '#b45309' }));
+    quietly(() => chrome.action?.setBadgeText?.({ text: running() ? '' : '!' }));
+}
 
 // --------------------------------------------------------------------------
 // Last-set record
@@ -333,33 +373,6 @@ async function undoResurrection(cookie, overtook) {
     }
 }
 
-// Apply Now: cut every cookie that outlives the limit as of now. Returns the
-// count cut. Cookies already within the limit are not touched at all, so
-// their last-set times (and with them the session cookie clocks) stand.
-async function capAllCookies() {
-    const all = await getAllCookies();
-    const now = Date.now();
-    let count = 0;
-    for (const cookie of all) {
-        if (managed(cookie) && exceedsMaxAge(cookie, settings.maxAgeDays, now / 1000)
-            && await capCookie(cookie, now)) count++;
-    }
-    await flushLastSet();
-    console.log(`Capped ${count} cookies to ${settings.maxAgeDays}d`);
-    return count;
-}
-
-// Delete every existing cookie that exceeds the limit. Returns the count removed.
-// These removals are user-requested, so they are counted like any other removal.
-async function deleteOverMaxAge() {
-    const all    = await getAllCookies();
-    const nowSec = Date.now() / 1000;
-    const count  = await removeCookies(
-        all.filter(c => managed(c) && exceedsMaxAge(c, settings.maxAgeDays, nowSec)), 'deleteOverMaxAge');
-    console.log(`Deleted ${count} cookies over ${settings.maxAgeDays}d`);
-    return count;
-}
-
 // Delete every session cookie (no expiry) on a non-exempt domain. This is
 // what closing the browser was supposed to do. Returns the count removed.
 async function clearSessionCookies(reason) {
@@ -374,15 +387,23 @@ async function clearSessionCookies(reason) {
 // --------------------------------------------------------------------------
 //
 // Everything the event handler enforces is enforced here as well, over the
-// whole jar. It runs at worker start, once a minute, when a setting changes
-// and when Firefox grants host access. The event handler is the fast path;
-// this is what makes the rules hold when an event never reached us: the
-// worker was down, the extension was reloaded, or a restored session set
-// fifty cookies at once while the worker was still starting.
+// whole jar. It runs at worker start, once a minute, when a setting changes,
+// when the user starts the extension and when Firefox grants host access.
+// The event handler is the fast path; this is what makes the rules hold when
+// an event never reached us: the worker was down, the extension was
+// reloaded, or a restored session set fifty cookies at once while the worker
+// was still starting.
 
 async function sweep(reason) {
     const now = Date.now();
     let all = await getAllCookies();
+
+    // Not started: note what is there and keep the count right, nothing more.
+    if (!running()) {
+        reconcileLastSet(all, now);
+        await finishSweep(all.length);
+        return;
+    }
 
     // Blocked domains hold no cookies.
     if (settings.blockedDomains.length > 0) {
@@ -416,19 +437,25 @@ async function sweep(reason) {
     }
     if (capped) console.log(`Capped ${capped} cookies that outlived the limit (${reason})`);
 
-    // Session cookies die sessionMaxAgeHours after they were last set.
+    // Session cookies die sessionMaxAgeHours after they were last set. The
+    // clock of a cookie seen before the user started the extension runs from
+    // the start, so starting never deletes one on the spot.
     let expired = 0;
     if (settings.sessionMaxAgeEnabled) {
         const limitMs = settings.sessionMaxAgeHours * 3600 * 1000;
+        const setAt   = (c) => Math.max(lastSet[cookieKey(c)], startedAt);
         expired = await removeCookies(
-            all.filter(c => !c.expirationDate && managed(c) && now - lastSet[cookieKey(c)] >= limitMs), `${reason}: session`);
+            all.filter(c => !c.expirationDate && managed(c) && now - setAt(c) >= limitMs), `${reason}: session`);
         if (expired) console.log(`Expired ${expired} session cookies over ${settings.sessionMaxAgeHours}h (${reason})`);
     }
 
-    // Correct any drift in the active count. Removals also trigger a flush
-    // through their events, but a sweep that removed nothing would otherwise
-    // never write a corrected count.
-    const active = all.length - expired;
+    await finishSweep(all.length - expired);
+}
+
+// Correct any drift in the active count and save the stamps. Removals also
+// trigger a flush through their events, but a sweep that removed nothing
+// would otherwise never write a corrected count.
+async function finishSweep(active) {
     if (stats.active !== active) {
         stats.active = active;
         await chrome.storage.local.set({ stats });
@@ -454,7 +481,7 @@ async function onSweepAlarm() {
 
     if (lastTickMs && now - lastTickMs > SLEEP_GAP_MS) {
         console.log(`Sweep gap of ${Math.round((now - lastTickMs) / 60000)} min: machine was asleep`);
-        if (settings.clearOnSleep) await clearSessionCookies('resume from sleep');
+        if (running() && settings.clearOnSleep) await clearSessionCookies('resume from sleep');
     }
     await sweep('tick');
 }
@@ -466,43 +493,35 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 // Screen lock is the closest signal the browser offers for a laptop going to sleep.
 chrome.idle.onStateChanged.addListener((state) => {
     whenReady('idle handler', async () => {
-        if (state === 'locked' && settings.clearOnSleep) await clearSessionCookies('screen lock');
+        if (state === 'locked' && running() && settings.clearOnSleep) await clearSessionCookies('screen lock');
     });
 });
 
 // Browser start: defeats "Continue where you left off" restoring session cookies.
 chrome.runtime.onStartup.addListener(() => {
     whenReady('startup handler', async () => {
-        if (settings.clearOnSleep) await clearSessionCookies('browser start');
+        if (running() && settings.clearOnSleep) await clearSessionCookies('browser start');
     });
 });
 
-chrome.runtime.onInstalled.addListener(() => {
-    whenReady('install handler', ensureSweepAlarm);
-});
-
-// --------------------------------------------------------------------------
-// Requests from the side panel
-// --------------------------------------------------------------------------
-
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-    if (msg?.type !== 'capAll' && msg?.type !== 'deleteOverMaxAge') return false;
-
-    ready.then(async () => {
-        const days = Number.isFinite(msg.maxAgeDays) && msg.maxAgeDays >= 1 ? msg.maxAgeDays : settings.maxAgeDays;
-        settings.maxAgeDays = days;
-        const count = msg.type === 'capAll'
-            ? await capAllCookies()
-            : await deleteOverMaxAge();
-        sendResponse({ count });
-    }).catch((e) => sendResponse({ error: String(e) }));
-
-    return true; // async response
+chrome.runtime.onInstalled.addListener((details) => {
+    whenReady('install handler', async () => {
+        await ensureSweepAlarm();
+        // A new installation does nothing until the user starts it, and its
+        // toolbar button may be tucked away in a menu. Put the question in
+        // front of them instead of waiting to be found.
+        if (details?.reason === 'install' && !running()) await openPanelInTab();
+    });
 });
 
 // --------------------------------------------------------------------------
 // Side panel behavior
 // --------------------------------------------------------------------------
+
+// The panel page also works as an ordinary tab.
+function openPanelInTab() {
+    return chrome.tabs.create({ url: chrome.runtime.getURL('side-panel.html') });
+}
 
 // Chrome has sidePanel, Firefox has sidebarAction; each branch only runs
 // where its API exists.
@@ -514,6 +533,11 @@ if (sidePanel) {
     // Firefox: toggle the sidebar from the button click (a user gesture).
     chrome.action.onClicked.addListener(() => {
         sidebarAction.toggle().catch((error) => console.error(error));
+    });
+} else {
+    // Neither (Firefox for Android): the button opens the panel in a tab.
+    chrome.action?.onClicked?.addListener(() => {
+        openPanelInTab().catch((error) => console.error(error));
     });
 }
 
@@ -602,8 +626,9 @@ function handleCookieChange(details) {
             bucket.added++;
         }
         lastSet[key] = now;      // sliding clock: any set by the site restarts it
-        if (blocked(cookie)) removeCookies([cookie], 'blocked');
-        else                 enforceMaxAge(cookie, now, selfSets.get(key)?.slice());
+        if (!running())           { /* counted and stamped; nothing is changed */ }
+        else if (blocked(cookie)) removeCookies([cookie], 'blocked');
+        else                      enforceMaxAge(cookie, now, selfSets.get(key)?.slice());
     } else {
         // Our own copy going again, unless the site has set the cookie anew
         // in the meantime and this removal took that one with it.

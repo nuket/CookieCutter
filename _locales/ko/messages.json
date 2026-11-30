@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "시간"
   },
-  "applyNow": {
-    "message": "지금 적용"
-  },
-  "applyTip": {
-    "message": "모든 쿠키의 최대 수명을 지금 바로 $DAYS$(으)로 단축합니다.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "장기 쿠키 삭제"
-  },
-  "deleteTip": {
-    "message": "만료가 $DAYS$보다 더 남은 모든 쿠키를 지금 바로 삭제합니다.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1일"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "차단됨: 클릭하면 이 도메인이 다시 쿠키를 설정할 수 있습니다"
   },
-  "working": {
-    "message": "처리 중…"
+  "hourOne": {
+    "message": "1시간"
   },
-  "capped": {
-    "message": "$N$개 단축됨",
+  "hourOther": {
+    "message": "$N$시간",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$개 삭제됨",
+  "tutorial": {
+    "message": "튜토리얼"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter가 아직 시작되지 않았습니다"
+  },
+  "firstRunBody": {
+    "message": "아직 변경된 쿠키가 없습니다. 시작하면 아래 설정이 이 브라우저에 이미 있는 쿠키에 적용됩니다. 원하면 먼저 설정을 조정하거나 그대로 둘 사이트를 지정하세요."
+  },
+  "impactShorten": {
+    "message": "만료를 $DAYS$로 단축할 영구 쿠키",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "실패"
+  "impactBlocked": {
+    "message": "삭제할 차단된 도메인의 쿠키"
   },
-  "nothingToDelete": {
-    "message": "삭제할 항목 없음"
-  },
-  "clickToConfirm": {
-    "message": "다시 클릭하여 확인"
-  },
-  "deleteConfirm": {
-    "message": "$N$개를 삭제할까요?",
+  "impactSessionTimer": {
+    "message": "마지막으로 설정된 지 $HOURS$ 후 삭제할 세션 쿠키",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "지금 삭제할 세션 쿠키"
+  },
+  "changeThis": {
+    "message": "변경"
+  },
+  "start": {
+    "message": "시작"
+  },
+  "confirmIntro": {
+    "message": "브라우저에 이미 있는 쿠키가 변경되며 되돌릴 수 없습니다:"
+  },
+  "apply": {
+    "message": "적용"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "tourBack": {
+    "message": "이전"
+  },
+  "tourNext": {
+    "message": "다음"
+  },
+  "tourDone": {
+    "message": "완료"
+  },
+  "tourClose": {
+    "message": "튜토리얼 닫기"
+  },
+  "tourIntroTitle": {
+    "message": "CookieCutter 작동 방식"
+  },
+  "tourIntro": {
+    "message": "웹사이트가 설정하는 쿠키는 몇 년씩 유지될 수 있습니다. CookieCutter는 그 기간을 줄입니다. 더 이상 방문하지 않는 사이트는 며칠 안에 사용자를 잊고, 계속 사용하는 사이트는 대개 쿠키를 다시 설정할 뿐입니다. 다음 단계에서 각 설정을 차례로 살펴봅니다."
+  },
+  "tourMaxAge": {
+    "message": "만료일이 있는 쿠키는 사이트가 설정한 시점부터 최대 이 일수까지만 유지됩니다. 사이트가 쿠키를 다시 설정할 때마다 일수는 처음부터 다시 계산됩니다. 숫자를 낮추면 이미 있는 쿠키도 단축됩니다. 그 전에 몇 개인지 보여 주고 확인을 요청합니다."
+  },
+  "tourSession": {
+    "message": "세션 쿠키는 만료일이 없으며 브라우저를 닫으면 사라지도록 되어 있습니다. 하지만 탭을 복원하는 브라우저는 세션 쿠키를 유지하므로 몇 달씩 남을 수 있습니다. 이 옵션을 켜면 세션 쿠키는 사이트가 마지막으로 설정한 뒤 이 시간이 지나면 삭제됩니다."
+  },
+  "tourSleep": {
+    "message": "이 옵션을 켜면 화면이 잠길 때, 컴퓨터가 절전에서 깨어날 때, 브라우저가 시작될 때에도 모든 세션 쿠키가 삭제됩니다. 세션 쿠키로 로그인 상태를 유지하는 사이트에서는 그때마다 다시 로그인해야 합니다."
+  },
+  "tourLeaveAlone": {
+    "message": "여기에 추가한 도메인의 쿠키는 이 규칙으로 단축되거나 삭제되지 않습니다. 로그인 상태를 유지하고 싶은 사이트에 사용하세요. 추가한 도메인의 하위 도메인에도 적용됩니다."
+  },
+  "tourBlocked": {
+    "message": "여기에 추가한 도메인은 쿠키를 유지할 수 없습니다. 이미 있는 쿠키는 삭제되고, 새 쿠키도 설정되는 즉시 삭제됩니다. 이런 사이트는 방문할 때마다 사용자를 잊으며 제대로 작동하지 않을 수 있습니다."
+  },
+  "tourByDomain": {
+    "message": "'도메인별' 섹션에는 이 브라우저에 쿠키가 있는 모든 사이트가 표시됩니다. 도메인을 클릭하면 해당 쿠키와 각 쿠키가 마지막으로 설정된 시점, 만료 시점을 볼 수 있습니다."
+  },
+  "tourButtonsTitle": {
+    "message": "도메인 버튼"
+  },
+  "tourButtons": {
+    "message": "{inf} 버튼은 도메인을 그대로 둡니다. {block} 버튼은 도메인을 차단하고 쿠키를 삭제합니다. {x} 버튼은 쿠키를 한 번 삭제하며, 사이트가 다시 설정할 수 있습니다. 표시한 도메인은 목록 끝의 '그대로 둠'과 '차단됨' 아래에 나타나며, 같은 버튼으로 되돌릴 수 있습니다."
   }
 }

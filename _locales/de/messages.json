@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "Stunden"
   },
-  "applyNow": {
-    "message": "Jetzt anwenden"
-  },
-  "applyTip": {
-    "message": "Max. Alter aller Cookies sofort auf $DAYS$ kürzen.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Langlebige Cookies löschen"
-  },
-  "deleteTip": {
-    "message": "Alle Cookies sofort löschen, die erst nach mehr als $DAYS$ ablaufen.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 Tag"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Blockiert: Klicken, damit diese Domain wieder Cookies setzen darf"
   },
-  "working": {
-    "message": "Läuft…"
+  "hourOne": {
+    "message": "1 Stunde"
   },
-  "capped": {
-    "message": "$N$ gekürzt",
+  "hourOther": {
+    "message": "$N$ Stunden",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ gelöscht",
+  "tutorial": {
+    "message": "Anleitung"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter ist noch nicht gestartet"
+  },
+  "firstRunBody": {
+    "message": "Es wurde noch kein Cookie verändert. Beim Starten werden die Einstellungen unten auf die Cookies angewendet, die schon in diesem Browser gespeichert sind. Vorher lassen sich die Einstellungen anpassen oder Websites festlegen, die in Ruhe gelassen werden."
+  },
+  "impactShorten": {
+    "message": "Dauerhafte Cookies, deren Ablauf auf $DAYS$ gekürzt wird",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Fehlgeschlagen"
+  "impactBlocked": {
+    "message": "Cookies blockierter Domains, die gelöscht werden"
   },
-  "nothingToDelete": {
-    "message": "Nichts zu löschen"
-  },
-  "clickToConfirm": {
-    "message": "Zum Bestätigen erneut klicken"
-  },
-  "deleteConfirm": {
-    "message": "$N$ löschen?",
+  "impactSessionTimer": {
+    "message": "Sitzungs-Cookies, die $HOURS$ nach dem letzten Setzen gelöscht werden",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Sitzungs-Cookies, die jetzt gelöscht werden"
+  },
+  "changeThis": {
+    "message": "ändern"
+  },
+  "start": {
+    "message": "Starten"
+  },
+  "confirmIntro": {
+    "message": "Das ändert Cookies, die schon im Browser gespeichert sind, und lässt sich nicht rückgängig machen:"
+  },
+  "apply": {
+    "message": "Anwenden"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "tourBack": {
+    "message": "Zurück"
+  },
+  "tourNext": {
+    "message": "Weiter"
+  },
+  "tourDone": {
+    "message": "Fertig"
+  },
+  "tourClose": {
+    "message": "Anleitung schließen"
+  },
+  "tourIntroTitle": {
+    "message": "So funktioniert CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Websites setzen Cookies, die jahrelang gültig bleiben können. CookieCutter verkürzt das: Eine Website, die man nicht mehr besucht, vergisst einen nach wenigen Tagen; eine, die man weiter nutzt, setzt ihre Cookies meist einfach neu. Die nächsten Schritte erklären jede Einstellung."
+  },
+  "tourMaxAge": {
+    "message": "Ein Cookie mit Ablaufdatum darf höchstens so viele Tage gültig bleiben, gerechnet ab dem Setzen durch die Website. Setzt die Website das Cookie erneut, beginnt die Frist von vorn. Eine kleinere Zahl kürzt auch bereits vorhandene Cookies: Vorher wird angezeigt, wie viele es sind, und um Bestätigung gebeten."
+  },
+  "tourSession": {
+    "message": "Sitzungs-Cookies haben kein Ablaufdatum und sollen verschwinden, wenn der Browser geschlossen wird. Browser, die Tabs wiederherstellen, behalten sie jedoch, sodass sie monatelang bestehen können. Ist diese Option eingeschaltet, wird ein Sitzungs-Cookie so viele Stunden nach dem letzten Setzen durch die Website gelöscht."
+  },
+  "tourSleep": {
+    "message": "Ist diese Option eingeschaltet, werden außerdem alle Sitzungs-Cookies gelöscht, wenn der Bildschirm gesperrt wird, der Rechner aus dem Ruhezustand aufwacht oder der Browser startet. Websites, bei denen die Anmeldung über ein Sitzungs-Cookie läuft, verlangen dann jedes Mal eine neue Anmeldung."
+  },
+  "tourLeaveAlone": {
+    "message": "Cookies der hier aufgeführten Domains werden von diesen Regeln nie gekürzt oder gelöscht. Die Liste ist für Websites gedacht, bei denen man angemeldet bleiben möchte. Ein Eintrag gilt auch für seine Subdomains."
+  },
+  "tourBlocked": {
+    "message": "Hier aufgeführte Domains dürfen keine Cookies behalten: Vorhandene werden gelöscht, und jedes neue wird gelöscht, sobald es gesetzt wird. Eine solche Website vergisst einen bei jedem Besuch und funktioniert möglicherweise nicht richtig."
+  },
+  "tourByDomain": {
+    "message": "Der Abschnitt „Nach Domain“ führt jede Website auf, die Cookies in diesem Browser hat. Ein Klick auf eine Domain zeigt ihre Cookies, wann jedes zuletzt gesetzt wurde und wann es abläuft."
+  },
+  "tourButtonsTitle": {
+    "message": "Domain-Schaltflächen"
+  },
+  "tourButtons": {
+    "message": "{inf} lässt die Domain in Ruhe. {block} blockiert sie und löscht ihre Cookies. {x} löscht ihre Cookies einmalig; die Website kann sie erneut setzen. Markierte Domains stehen am Ende der Liste unter „In Ruhe gelassen“ und „Blockiert“; dort macht dieselbe Schaltfläche es rückgängig."
   }
 }

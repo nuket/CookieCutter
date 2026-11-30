@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "jam"
   },
-  "applyNow": {
-    "message": "Gunakan sekarang"
-  },
-  "applyTip": {
-    "message": "Pendekkan usia maksimum semua kuki kepada $DAYS$ sekarang juga.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Padam kuki jangka panjang"
-  },
-  "deleteTip": {
-    "message": "Padam sekarang juga semua kuki yang tamat tempoh lebih daripada $DAYS$ lagi.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 hari"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Disekat: klik untuk membenarkan domain ini menetapkan kuki semula"
   },
-  "working": {
-    "message": "Sedang berjalan…"
+  "hourOne": {
+    "message": "1 jam"
   },
-  "capped": {
-    "message": "$N$ dipendekkan",
+  "hourOther": {
+    "message": "$N$ jam",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ dipadam",
+  "tutorial": {
+    "message": "Tutorial"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter belum dimulakan"
+  },
+  "firstRunBody": {
+    "message": "Belum ada kuki yang diubah. Apabila dimulakan, tetapan di bawah digunakan pada kuki yang sudah ada dalam pelayar ini. Laraskan dahulu jika mahu, atau tandakan laman web untuk dibiarkan."
+  },
+  "impactShorten": {
+    "message": "Kuki kekal yang tamat tempohnya dipendekkan kepada $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Gagal"
+  "impactBlocked": {
+    "message": "Kuki di domain yang disekat yang akan dipadam"
   },
-  "nothingToDelete": {
-    "message": "Tiada apa untuk dipadam"
-  },
-  "clickToConfirm": {
-    "message": "Klik sekali lagi untuk mengesahkan"
-  },
-  "deleteConfirm": {
-    "message": "Padam $N$?",
+  "impactSessionTimer": {
+    "message": "Kuki sesi yang akan dipadam $HOURS$ selepas kali terakhir ditetapkan",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Kuki sesi yang akan dipadam sekarang"
+  },
+  "changeThis": {
+    "message": "tukar ini"
+  },
+  "start": {
+    "message": "Mula"
+  },
+  "confirmIntro": {
+    "message": "Tindakan ini mengubah kuki yang sudah ada dalam pelayar dan tidak boleh dibuat asal:"
+  },
+  "apply": {
+    "message": "Gunakan"
+  },
+  "cancel": {
+    "message": "Batal"
+  },
+  "tourBack": {
+    "message": "Kembali"
+  },
+  "tourNext": {
+    "message": "Seterusnya"
+  },
+  "tourDone": {
+    "message": "Selesai"
+  },
+  "tourClose": {
+    "message": "Tutup tutorial"
+  },
+  "tourIntroTitle": {
+    "message": "Cara CookieCutter berfungsi"
+  },
+  "tourIntro": {
+    "message": "Laman web menetapkan kuki yang boleh bertahan bertahun-tahun. CookieCutter memendekkan tempoh itu: laman web yang tidak lagi anda lawati akan melupakan anda dalam masa beberapa hari, manakala laman web yang terus anda gunakan biasanya hanya menetapkan kukinya semula. Langkah-langkah seterusnya menerangkan setiap tetapan."
+  },
+  "tourMaxAge": {
+    "message": "Kuki yang mempunyai tarikh tamat tempoh boleh bertahan paling lama sekian hari dari masa laman webnya menetapkannya. Setiap kali laman web itu menetapkan kuki tersebut semula, kiraan bermula semula. Mengurangkan angka ini memendekkan kuki yang sudah anda ada: bilangannya ditunjukkan dan anda diminta mengesahkannya dahulu."
+  },
+  "tourSession": {
+    "message": "Kuki sesi tidak mempunyai tarikh tamat tempoh dan sepatutnya hilang apabila pelayar ditutup. Pelayar yang memulihkan tab anda terus menyimpannya, jadi kuki ini boleh bertahan berbulan-bulan. Apabila ini dihidupkan, kuki sesi dipadam sekian jam selepas laman webnya kali terakhir menetapkannya."
+  },
+  "tourSleep": {
+    "message": "Apabila ini dihidupkan, semua kuki sesi juga dipadam apabila skrin dikunci, apabila komputer bangun daripada tidur dan apabila pelayar dimulakan. Laman web yang mengekalkan log masuk anda dengan kuki sesi akan meminta anda log masuk semula setiap kali."
+  },
+  "tourLeaveAlone": {
+    "message": "Kuki pada domain yang disenaraikan di sini tidak pernah dipendekkan atau dipadam oleh peraturan ini. Gunakan senarai ini untuk laman web yang anda mahu kekal log masuk. Setiap entri turut meliputi subdomainnya."
+  },
+  "tourBlocked": {
+    "message": "Domain yang disenaraikan di sini tidak boleh menyimpan kuki: kuki yang ada dipadam, dan sebarang kuki baharu dipadam sebaik sahaja ditetapkan. Laman web sebegini melupakan anda pada setiap lawatan dan mungkin tidak berfungsi dengan betul."
+  },
+  "tourByDomain": {
+    "message": "Bahagian Mengikut domain menyenaraikan setiap laman web yang mempunyai kuki dalam pelayar ini. Klik satu domain untuk melihat kukinya, bila setiap kuki kali terakhir ditetapkan dan bila kuki itu tamat tempoh."
+  },
+  "tourButtonsTitle": {
+    "message": "Butang domain"
+  },
+  "tourButtons": {
+    "message": "{inf} membiarkan domain itu. {block} menyekatnya dan memadam kukinya. {x} memadam kukinya sekali; laman web itu boleh menetapkannya semula. Domain yang anda tandakan disenaraikan di bawah Dibiarkan dan Disekat di hujung senarai, dan butang yang sama di situ membatalkan tandanya."
   }
 }

@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "ur"
   },
-  "applyNow": {
-    "message": "Uporabi zdaj"
-  },
-  "applyTip": {
-    "message": "Takoj skrajšaj največjo starost vseh piškotkov na $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Izbriši dolgotrajne piškotke"
-  },
-  "deleteTip": {
-    "message": "Takoj izbriši vse piškotke, ki potečejo čez več kot $DAYS$.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 dan"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Blokirano: kliknite, da ta domena spet lahko nastavlja piškotke"
   },
-  "working": {
-    "message": "Delam…"
+  "hourOne": {
+    "message": "1 uro"
   },
-  "capped": {
-    "message": "Skrajšanih: $N$",
+  "hourOther": {
+    "message": "$N$ ur",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "Izbrisanih: $N$",
+  "tutorial": {
+    "message": "Vodič"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter še ni zagnan"
+  },
+  "firstRunBody": {
+    "message": "Noben piškotek še ni bil spremenjen. Ob zagonu se spodnje nastavitve uporabijo za piškotke, ki so že v tem brskalniku. Če želite, prej prilagodite nastavitve ali označite spletna mesta, ki naj ostanejo pri miru."
+  },
+  "impactShorten": {
+    "message": "Trajni piškotki, ki se jim potek skrajša na $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Ni uspelo"
+  "impactBlocked": {
+    "message": "Piškotki z blokiranih domen, ki se izbrišejo"
   },
-  "nothingToDelete": {
-    "message": "Ničesar za brisanje"
-  },
-  "clickToConfirm": {
-    "message": "Kliknite znova za potrditev"
-  },
-  "deleteConfirm": {
-    "message": "Izbrišem $N$?",
+  "impactSessionTimer": {
+    "message": "Piškotki seje, ki se izbrišejo $HOURS$ po zadnji nastavitvi",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Piškotki seje, ki se izbrišejo zdaj"
+  },
+  "changeThis": {
+    "message": "spremeni"
+  },
+  "start": {
+    "message": "Zaženi"
+  },
+  "confirmIntro": {
+    "message": "To spremeni piškotke, ki so že v brskalniku, in tega ni mogoče razveljaviti:"
+  },
+  "apply": {
+    "message": "Uporabi"
+  },
+  "cancel": {
+    "message": "Prekliči"
+  },
+  "tourBack": {
+    "message": "Nazaj"
+  },
+  "tourNext": {
+    "message": "Naprej"
+  },
+  "tourDone": {
+    "message": "Končano"
+  },
+  "tourClose": {
+    "message": "Zapri vodič"
+  },
+  "tourIntroTitle": {
+    "message": "Kako deluje CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Spletna mesta nastavljajo piškotke, ki lahko trajajo več let. CookieCutter to skrajša: spletno mesto, ki ga nehate obiskovati, vas pozabi v nekaj dneh, tisto, ki ga še naprej uporabljate, pa običajno preprosto znova nastavi svoje piškotke. Naslednji koraki pojasnijo vsako nastavitev."
+  },
+  "tourMaxAge": {
+    "message": "Piškotek z datumom poteka lahko traja največ toliko dni od trenutka, ko ga je spletno mesto nastavilo. Vsakič, ko spletno mesto piškotek znova nastavi, se štetje začne znova. Če število zmanjšate, se skrajšajo tudi piškotki, ki jih že imate: najprej se prikaže, koliko jih je, in zahteva se potrditev."
+  },
+  "tourSession": {
+    "message": "Piškotki seje nimajo datuma poteka in naj bi izginili, ko se brskalnik zapre. Brskalniki, ki obnovijo vaše zavihke, jih ohranijo, zato lahko živijo več mesecev. Ko je to vklopljeno, se piškotek seje izbriše toliko ur po tem, ko ga je spletno mesto nazadnje nastavilo."
+  },
+  "tourSleep": {
+    "message": "Ko je to vklopljeno, se vsi piškotki seje izbrišejo tudi, ko se zaslon zaklene, ko se računalnik prebudi iz spanja in ko se brskalnik zažene. Spletna mesta, na katerih ostanete prijavljeni s piškotkom seje, bodo vsakič zahtevala ponovno prijavo."
+  },
+  "tourLeaveAlone": {
+    "message": "Piškotkov na domenah s tega seznama ta pravila nikoli ne skrajšajo ali izbrišejo. Uporabite ga za spletna mesta, na katerih želite ostati prijavljeni. Vnos velja tudi za poddomene."
+  },
+  "tourBlocked": {
+    "message": "Domene s tega seznama ne smejo hraniti piškotkov: obstoječi se izbrišejo, vsak nov pa se izbriše takoj, ko je nastavljen. Tako spletno mesto vas ob vsakem obisku pozabi in morda ne bo delovalo pravilno."
+  },
+  "tourByDomain": {
+    "message": "Razdelek Po domeni navaja vsa spletna mesta, ki imajo piškotke v tem brskalniku. Kliknite domeno, da vidite njene piškotke, kdaj je bil vsak nazadnje nastavljen in kdaj poteče."
+  },
+  "tourButtonsTitle": {
+    "message": "Gumbi domene"
+  },
+  "tourButtons": {
+    "message": "{inf} pusti domeno pri miru. {block} jo blokira in izbriše njene piškotke. {x} enkrat izbriše njene piškotke; spletno mesto jih lahko znova nastavi. Označene domene so navedene pod Pri miru in Blokirane na koncu seznama, kjer isti gumb to razveljavi."
   }
 }

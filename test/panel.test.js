@@ -1,7 +1,6 @@
 // @page panel
 // @window 520x2400
-// The side panel on its own against the stub's default jar; no worker. A
-// fake message listener stands in for it where an action needs an answer.
+// The side panel on its own against the stub's default jar; no worker.
 import('./side-panel.js').then(async () => {
     const { $, $$, tick } = T;
     const B = browser;
@@ -59,15 +58,10 @@ import('./side-panel.js').then(async () => {
     $('#collapse-all').click(); await tick();
     T.eq('collapse all closes everything', $$('.group-header[aria-expanded="true"]').length, 0);
 
-    // Two-step delete with a max age typed but not blurred.
-    B.runtime.onMessage.addListener((msg, _sender, respond) => { respond({ count: 4 }); return true; });
-    $('#max-age').value = '30';
-    $('#max-age').dispatchEvent(new Event('input'));
-    T.eq('Apply tooltip quotes the typed value', $('#apply-max-age').title, "Shorten all cookies' max-age to 30 days, right now.");
-    $('#delete-over-max-age').click(); await tick();
-    T.eq('first click arms the button with the count', [$('#delete-over-max-age').textContent, $('#max-age-status').textContent], ['Delete 4?', 'Click again to confirm']);
-    $('#delete-over-max-age').click(); await tick(100);
-    T.eq('second click runs it and reports', $('#max-age-status').textContent, 'Deleted 4');
-    T.eq('typed max age was saved before the action', B.storage.local.data.maxAgeDays, 30);
+    // Settings holds the two limits, the sleep switch and the two domain fields, and no action buttons.
+    T.eq('Settings rows', $$('#settings .setting-row').map(r => (r.querySelector('input:not([type="checkbox"])') ?? r.querySelector('input')).id),
+        ['max-age', 'session-max-age', 'clear-on-sleep', 'exempt-input', 'blocked-input']);
+    T.eq('the only buttons in Settings add a domain, answer a held limit or follow the hint',
+        $$('#settings button').map(b => b.id), ['confirm-cancel', 'confirm-apply', 'exempt-add', 'blocked-add', 'goto-by-domain']);
     T.done();
 });

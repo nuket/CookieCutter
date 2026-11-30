@@ -27,11 +27,14 @@ scratch directory lives under `~/snap/firefox/common/`.
   emits Chrome-style `onChanged` events (an overwrite carries the displaced
   cookie, then the explicit add carries the new one), storage areas that
   fire `onChanged`, alarms, idle, messaging, permissions, i18n from the
-  English messages, and the Firefox sidebar action. As in the browser, one
-  `getAll()` reads one cookie store. Test-only helpers: `cookies.jar`,
-  `cookies.siteSet()`, `cookies.openStores`, `cookies.deletedStores`,
-  `storage.local.data`, `alarms.store`, and `.listeners` / `.fire()` on
-  every event.
+  English messages, tabs, the toolbar badge and the Firefox sidebar action.
+  As in the browser, one `getAll()` reads one cookie store. Storage starts
+  with `startedAt: 0`, an installation already at work; a test of a new
+  installation deletes that key before loading the worker. Test-only
+  helpers: `cookies.jar`, `cookies.siteSet()`, `cookies.openStores`,
+  `cookies.deletedStores`, `storage.local.data`, `alarms.store`,
+  `tabs.opened`, `action.badge`, and `.listeners` / `.fire()` on every
+  event.
 - `harness/assert.js` provides `T.check`, `T.eq`, `T.near`, `T.note`,
   `T.done`, `T.tick`, `T.$`, `T.$$`. Uncaught errors and unhandled
   rejections are reported as failures.
@@ -55,16 +58,43 @@ Every test must end with `T.done()`.
 
 | Test | Covers |
 |---|---|
-| `panel` | rendering of every section, markup in cookie names shown as text, group collapse and expand, leave-alone from the list, the section and the field, ✕ deletion, hint link, expand and collapse all, two-step delete with a typed max age |
+| `panel` | rendering of every section, markup in cookie names shown as text, group collapse and expand, leave-alone from the list, the section and the field, ✕ deletion, hint link, expand and collapse all, what Settings holds |
 | `block` | block button, exclusivity with leave-alone in both directions and across parent domains, the Blocked section, long domain names ellipsized with buttons in view |
-| `layout` | delete button flush with the unit labels, footer version from the manifest |
+| `layout` | unit labels and Add buttons ending on one line, footer version from the manifest |
 | `compact` | stat tiles as three significant digits with K/M suffix and exact tooltip |
 | `perf` | chart painted once when empty, no redraws or rebuilds while idle, capped animation during activity, one rebuild per changed jar, nothing while hidden |
-| `worker` | startup sweep, add/update/expired counting, capping on set without counting our own write, exemptions, Apply Now and Delete, Apply Now leaving session clocks alone, lock clearing, blocked purge and on-sight deletion |
-| `sweep` | the safety net: unobserved cookies cut at startup, stale stamps cut rather than deleted, short cookies never extended, no drift across ticks, lowering and raising the limit, dropping an exemption, a refused write |
+| `worker` | startup sweep, add/update/expired counting, capping on set without counting our own write, exemptions, a lowered limit cutting without restarting session clocks, lock clearing, blocked purge and on-sight deletion |
+| `gate` | a new installation: nothing cut, blocked or expired at startup, on a set, on a tick or on screen lock, yet everything counted; the badge and the tab at install; starting applies the rules at once, with session clocks running from the start |
+| `waiting` | a waiting installation is still waiting after a worker restart, whatever it has recorded |
+| `confirm` | the first-run card: hidden until access is granted, its counts following settings and domain lists, the "change this" links outlining their Settings rows, Start; then the confirmation of a limit: held back with a count, Cancel, Apply, two changes at once, changes that touch nothing saved at once |
+| `tour` | the tutorial: opening from Settings, every step's title, text and outlined controls in view, the list steps opening By Domain, Back, Done, Escape, everything restored afterwards |
+| `tab` | the panel as a wide, short tab: a centred column that scrolls rather than cutting off its end |
+| `sweep` | the safety net: an installation from an earlier version carrying on unasked, unobserved cookies cut at startup, stale stamps cut rather than deleted, short cookies never extended, no drift across ticks, lowering and raising the limit, dropping an exemption, a refused write tried again |
 | `race` | the site changing or deleting a cookie around our own write of it: set and deleted at once, re-set as a session cookie, deleted or re-set between our re-read and our write, re-set right behind it, an event handled late after a pass already cut the cookie, a cookie removed mid-pass; an empty jar keeps the stamps |
 | `burst` | counters and chart reach storage during sustained activity, at no more than twice a second |
-| `unreadable` | stored state that cannot be read: nothing is cut, expired or counted on default settings, and a panel action gets an error |
+| `unreadable` | stored state that cannot be read: nothing is cut, expired or counted on default settings, and it is not taken for a new installation |
 | `containers` | Firefox container stores: cut and expired by the passes, cut on arrival, stamps kept, blocked purge, a deleted container, private windows left out |
 | `domains` | what can be typed into the Leave alone and Blocked fields (URLs, ports, wildcards, non-ASCII names, junk) and how entries match cookie domains |
-| `together` | worker and panel in one page: the list follows a cut made by a pass, a container's cookie is listed, one click rebuilds once, Apply Now through the real message path |
+| `together` | worker and panel in one page: a lowered limit held until confirmed, then cut by the worker with the list following; Cancel changing nothing; a domain left alone kept out of the count and the cut; a container's cookie listed; one click rebuilding once |
+
+## Against a real Firefox
+
+```
+python3 test/real_firefox.py
+```
+
+The suite above runs the extension's own code against a stub, so it cannot
+show how the browser itself behaves: in what order cookie events arrive,
+what a write does to a cookie the site has just changed, whether a new
+installation really opens its tab. `real_firefox.py` installs the
+extension as a temporary add-on in a headless Firefox with a fresh
+profile, serves a page that sets cookies the way a site does, and drives
+both over Marionette, Firefox's built-in remote protocol. It needs
+nothing beyond Python 3 and Firefox.
+
+It checks that a new installation changes no cookie until Start is
+clicked, the first-run counts, Start, the set-then-delete and re-set
+races, a lowered limit waiting for Apply, and a container tab. It takes
+about a minute and waits fixed times for the browser to act, so it is
+kept out of `run.py`: run it before a release, or after touching the
+service worker.

@@ -47,36 +47,12 @@
   "unitHours": {
     "message": "hours"
   },
-  "applyNow": {
-    "message": "Apply Now"
-  },
-  "applyTip": {
-    "message": "Shorten all cookies' max-age to $DAYS$, right now.",
-    "description": "Tooltip on Apply Now. $DAYS$ is e.g. \"14 days\".",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Delete Long-Lasting Cookies"
-  },
-  "deleteTip": {
-    "message": "Delete all cookies that are set to expire after more than $DAYS$, right now.",
-    "description": "Tooltip on the delete button. $DAYS$ is e.g. \"14 days\".",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 day"
   },
   "dayOther": {
     "message": "$N$ days",
-    "description": "Used inside applyTip/deleteTip. $N$ is a number greater than 1.",
+    "description": "Used inside impactShorten. $N$ is a number greater than 1.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -290,40 +266,115 @@
   "blockOnTip": {
     "message": "Blocked: click to let this domain set cookies again"
   },
-  "working": {
-    "message": "Working…"
+  "hourOne": {
+    "message": "1 hour"
   },
-  "capped": {
-    "message": "Capped $N$",
+  "hourOther": {
+    "message": "$N$ hours",
+    "description": "Used inside impactSessionTimer. $N$ is a number greater than 1.",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "Deleted $N$",
+  "tutorial": {
+    "message": "Tutorial",
+    "description": "Button that opens the step-by-step tutorial."
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter has not started yet",
+    "description": "Heading of the card shown after installation, before the user has started the extension."
+  },
+  "firstRunBody": {
+    "message": "No cookie has been changed. Starting applies the settings below to the cookies already in this browser. Adjust them first if you like, or mark sites to leave alone."
+  },
+  "impactShorten": {
+    "message": "Persistent cookies to shorten expiry to $DAYS$",
+    "description": "Row label, followed by a separate count of cookies: persistent cookies whose expiry will be shortened to that many days. $DAYS$ is e.g. \"14 days\".",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Failed"
+  "impactBlocked": {
+    "message": "Cookies on blocked domains to delete",
+    "description": "Row label, followed by a separate count of cookies that will be deleted."
   },
-  "nothingToDelete": {
-    "message": "Nothing to delete"
-  },
-  "clickToConfirm": {
-    "message": "Click again to confirm"
-  },
-  "deleteConfirm": {
-    "message": "Delete $N$?",
+  "impactSessionTimer": {
+    "message": "Session cookies to delete $HOURS$ after they were last set",
+    "description": "Row label, followed by a separate count of cookies: session cookies that will each be deleted that long after their website last set them. $HOURS$ is e.g. \"24 hours\".",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Session cookies to delete now",
+    "description": "Row label, followed by a separate count of cookies that will be deleted at once."
+  },
+  "changeThis": {
+    "message": "change this",
+    "description": "Link shown after a row label such as \"Session cookies to delete 24 hours after they were last set\". It takes the user to the setting that decides the row. Lower case, as it follows other text."
+  },
+  "start": {
+    "message": "Start",
+    "description": "Button that starts the extension for the first time."
+  },
+  "confirmIntro": {
+    "message": "This changes cookies already in the browser and cannot be undone:",
+    "description": "Shown above the rows that say how many cookies a changed setting affects."
+  },
+  "apply": {
+    "message": "Apply"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "tourBack": {
+    "message": "Back"
+  },
+  "tourNext": {
+    "message": "Next"
+  },
+  "tourDone": {
+    "message": "Done"
+  },
+  "tourClose": {
+    "message": "Close the tutorial"
+  },
+  "tourIntroTitle": {
+    "message": "How CookieCutter works"
+  },
+  "tourIntro": {
+    "message": "Websites set cookies that can last for years. CookieCutter cuts that short: a site you stop visiting forgets you within days, while a site you keep using usually just sets its cookies again. The next steps go through each setting."
+  },
+  "tourMaxAge": {
+    "message": "A cookie with an expiry date may last at most this many days from when its site set it. Each time the site sets the cookie again, the count starts over. Lowering the number shortens cookies you already have: you are shown how many and asked first."
+  },
+  "tourSession": {
+    "message": "Session cookies have no expiry date and are meant to vanish when the browser closes. Browsers that restore your tabs keep them, so they can live for months. With this switched on, a session cookie is deleted this many hours after its site last set it."
+  },
+  "tourSleep": {
+    "message": "With this switched on, all session cookies are also deleted when the screen locks, when the computer wakes from sleep and when the browser starts. Sites that keep you signed in with a session cookie will ask you to sign in again each time."
+  },
+  "tourLeaveAlone": {
+    "message": "Cookies on the domains listed here are never shortened or deleted by these rules. Use it for sites where you want to stay signed in. An entry covers its subdomains too."
+  },
+  "tourBlocked": {
+    "message": "Domains listed here may not keep cookies: the ones they have are deleted, and any new one is deleted the moment it is set. Such a site forgets you on every visit and may not work properly."
+  },
+  "tourByDomain": {
+    "message": "The By Domain section lists every site that has cookies in this browser. Click a domain to see its cookies, when each was last set and when it expires."
+  },
+  "tourButtonsTitle": {
+    "message": "Domain buttons",
+    "description": "Heading of the tutorial step about the three buttons beside each domain."
+  },
+  "tourButtons": {
+    "message": "{inf} leaves the domain alone. {block} blocks it and deletes its cookies. {x} deletes its cookies once; the site can set them again. Domains you mark are listed under Left Alone and Blocked at the end of the list, where the same button undoes it.",
+    "description": "{inf}, {block} and {x} become the three button icons. Keep all three markers. Left Alone and Blocked are the section names from leftAlone and blockedLabel."
   }
 }

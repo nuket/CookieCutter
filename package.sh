@@ -56,7 +56,7 @@ js   = open('side-panel.js',   encoding='utf-8').read()
 used = set(re.findall(r'data-i18n(?:-[a-z]+)?="([A-Za-z0-9]+)"', html))
 used |= set(re.findall(r"\bt\('([A-Za-z0-9]+)'", js))
 used |= set(re.findall(r'__MSG_([A-Za-z0-9]+)__', json.dumps(m)))
-used |= {'dayOne', 'dayOther', 'capped', 'deleted'}   # looked up via variables
+used |= {'dayOne', 'dayOther', 'hourOne', 'hourOther'}   # looked up in i18n.js
 missing = sorted(used - set(locales[default]))
 if missing: fail(f"keys missing from _locales/{default}: {', '.join(missing)}")
 for lang, msgs in locales.items():

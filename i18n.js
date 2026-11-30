@@ -39,6 +39,10 @@ export function dayCount(n) {
     return n === 1 ? t('dayOne') : t('dayOther', n);
 }
 
+export function hourCount(n) {
+    return n === 1 ? t('hourOne') : t('hourOther', n);
+}
+
 // Fill static markup from data-i18n attributes:
 //   data-i18n="key"             -> textContent
 //   data-i18n-title="key"       -> title

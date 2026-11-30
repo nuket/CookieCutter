@@ -47,28 +47,6 @@
   "unitHours": {
     "message": "timmar"
   },
-  "applyNow": {
-    "message": "Tillämpa nu"
-  },
-  "applyTip": {
-    "message": "Korta ned maxåldern för alla kakor till $DAYS$ direkt.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
-  "deleteLongLasting": {
-    "message": "Ta bort långlivade kakor"
-  },
-  "deleteTip": {
-    "message": "Ta bort alla kakor som går ut om mer än $DAYS$ direkt.",
-    "placeholders": {
-      "days": {
-        "content": "$1"
-      }
-    }
-  },
   "dayOne": {
     "message": "1 dag"
   },
@@ -283,40 +261,103 @@
   "blockOnTip": {
     "message": "Blockerad: klicka för att låta domänen sätta kakor igen"
   },
-  "working": {
-    "message": "Arbetar…"
+  "hourOne": {
+    "message": "1 timme"
   },
-  "capped": {
-    "message": "$N$ nedkortade",
+  "hourOther": {
+    "message": "$N$ timmar",
     "placeholders": {
       "n": {
         "content": "$1"
       }
     }
   },
-  "deleted": {
-    "message": "$N$ borttagna",
+  "tutorial": {
+    "message": "Guide"
+  },
+  "firstRunTitle": {
+    "message": "CookieCutter har inte startat än"
+  },
+  "firstRunBody": {
+    "message": "Inga kakor har ändrats. När du startar tillämpas inställningarna nedan på de kakor som redan finns i den här webbläsaren. Justera dem först om du vill, eller markera webbplatser att lämna i fred."
+  },
+  "impactShorten": {
+    "message": "Beständiga kakor vars utgång kortas ned till $DAYS$",
     "placeholders": {
-      "n": {
+      "days": {
         "content": "$1"
       }
     }
   },
-  "failed": {
-    "message": "Misslyckades"
+  "impactBlocked": {
+    "message": "Kakor på blockerade domäner som tas bort"
   },
-  "nothingToDelete": {
-    "message": "Inget att ta bort"
-  },
-  "clickToConfirm": {
-    "message": "Klicka igen för att bekräfta"
-  },
-  "deleteConfirm": {
-    "message": "Ta bort $N$?",
+  "impactSessionTimer": {
+    "message": "Sessionskakor som tas bort $HOURS$ efter att de senast sattes",
     "placeholders": {
-      "n": {
+      "hours": {
         "content": "$1"
       }
     }
+  },
+  "impactSessionDelete": {
+    "message": "Sessionskakor som tas bort nu"
+  },
+  "changeThis": {
+    "message": "ändra detta"
+  },
+  "start": {
+    "message": "Starta"
+  },
+  "confirmIntro": {
+    "message": "Detta ändrar kakor som redan finns i webbläsaren och kan inte ångras:"
+  },
+  "apply": {
+    "message": "Tillämpa"
+  },
+  "cancel": {
+    "message": "Avbryt"
+  },
+  "tourBack": {
+    "message": "Tillbaka"
+  },
+  "tourNext": {
+    "message": "Nästa"
+  },
+  "tourDone": {
+    "message": "Klar"
+  },
+  "tourClose": {
+    "message": "Stäng guiden"
+  },
+  "tourIntroTitle": {
+    "message": "Så fungerar CookieCutter"
+  },
+  "tourIntro": {
+    "message": "Webbplatser sätter kakor som kan finnas kvar i flera år. CookieCutter kortar ned den tiden: en webbplats du slutar besöka glömmer dig inom några dagar, medan en webbplats du fortsätter använda oftast bara sätter sina kakor igen. De följande stegen går igenom varje inställning."
+  },
+  "tourMaxAge": {
+    "message": "En kaka med utgångsdatum får finnas kvar i högst så här många dagar efter att webbplatsen satte den. Varje gång webbplatsen sätter kakan igen börjar räkningen om. Sänker du talet kortas de kakor du redan har ned: du får se hur många det gäller och tillfrågas först."
+  },
+  "tourSession": {
+    "message": "Sessionskakor har inget utgångsdatum och är tänkta att försvinna när webbläsaren stängs. Webbläsare som återställer dina flikar behåller dem, så de kan leva i månader. När detta är påslaget tas en sessionskaka bort så här många timmar efter att webbplatsen senast satte den."
+  },
+  "tourSleep": {
+    "message": "När detta är påslaget tas alla sessionskakor också bort när skärmen låses, när datorn vaknar ur viloläge och när webbläsaren startar. Webbplatser som håller dig inloggad med en sessionskaka ber dig logga in igen varje gång."
+  },
+  "tourLeaveAlone": {
+    "message": "Kakor på domänerna som anges här kortas aldrig ned eller tas bort av de här reglerna. Använd listan för webbplatser där du vill förbli inloggad. En domän i listan omfattar även sina underdomäner."
+  },
+  "tourBlocked": {
+    "message": "Domäner som anges här får inte behålla kakor: de som finns tas bort, och varje ny kaka tas bort i samma stund som den sätts. En sådan webbplats glömmer dig vid varje besök och fungerar kanske inte som den ska."
+  },
+  "tourByDomain": {
+    "message": "Avsnittet Per domän listar alla webbplatser som har kakor i den här webbläsaren. Klicka på en domän för att se dess kakor, när var och en senast sattes och när den går ut."
+  },
+  "tourButtonsTitle": {
+    "message": "Domänknappar"
+  },
+  "tourButtons": {
+    "message": "{inf} lämnar domänen i fred. {block} blockerar den och tar bort dess kakor. {x} tar bort dess kakor en gång; webbplatsen kan sätta dem igen. Domäner du markerar visas under Lämnade i fred och Blockerade i slutet av listan, där samma knapp ångrar det."
   }
 }

@@ -19,6 +19,22 @@ _force them_ to expire after 2 weeks or less.
 
 ![Extension UI](ui.png)
 
+## First run
+
+A new installation changes nothing by itself. It opens its panel in a tab
+and shows how many of the cookies already in the browser the default
+settings would shorten, and how many session cookies would go on the
+session timer. Each of those lines has a **change this** link that points
+at the setting behind it. Adjust the settings or mark sites to leave
+alone first if you like, then click **Start**. Until then the extension only watches and
+counts, and its toolbar button carries a **!** badge. An installation
+updated from an earlier version was already at work and carries on
+without asking.
+
+The **Tutorial** button, on that card and at the top of Settings, goes
+through each setting and the buttons in the _By Domain_ list one step at
+a time.
+
 ## Settings
 
 **Persistent cookie max age** (default 14 days) caps the expiry of every
@@ -30,14 +46,11 @@ outlive a limit you just lowered. The sweep counts from the moment it
 noticed the cookie and never extends one, so lowering the limit gives
 your existing cookies at most the new number of days from now.
 
-Two buttons act on the cookies you already have:
-
-- **Apply Now** runs that cut immediately rather than within the minute,
-  and reports how many cookies it touched.
-- **Delete Long-Lasting Cookies** removes every existing cookie that
-  outlives the limit outright, after a confirmation. This is a quicker, more targeted purge
-  than Chrome's _Clear browsing data_ dialog, which can only wipe
-  everything.
+Lowering the limit shortens cookies you already have, which cannot be
+undone, so the panel first shows how many it would shorten and waits for
+**Apply**; **Cancel** puts the old number back. A change that touches no
+cookie, such as raising the limit, is saved as soon as you leave the
+field.
 
 **Session cookie max age** (default on, 24 hours). Session cookies have no
 expiry and are supposed to die when the browser exits, but most people
@@ -48,7 +61,8 @@ cookie was last set and deletes session cookies that have gone unset for
 longer than this limit. The cookie itself is never
 rewritten: it stays a true session cookie and still dies on browser exit.
 The clock slides, so a site that keeps refreshing its cookie keeps you
-logged in.
+logged in. Switching this on, or lowering the hours, asks first in the
+same way whenever it would delete session cookies on the spot.
 
 **Clear session cookies on sleep, lock or browser start** (default off).
 Mimics what closing the browser was supposed to do. Session cookies are
@@ -58,7 +72,7 @@ Off by default because it logs you out of everything several times a day
 on a laptop.
 
 **Leave alone.** Domains listed here are never aged or cleared by any of
-the automatic rules above, and the two buttons skip them too.
+the automatic rules above.
 Add a domain by typing it, or click the **∞** button on a domain in the
 _By Domain_ list. A listed domain covers all its subdomains. The ✕ button
 on a domain group still deletes its cookies when you ask. The list itself
@@ -112,7 +126,9 @@ that browser's keys.
 2. Navigate to `chrome://extensions`.
 3. Enable **Developer mode** (toggle in the top-right corner).
 4. Click **Load unpacked** and select the repository folder.
-5. Click the CookieCutter icon in the toolbar to open the side panel.
+5. The first load opens the panel in a tab: click **Start** there when
+   you are ready (see [First run](#first-run)). From then on, click the
+   CookieCutter icon in the toolbar to open the side panel.
 
 To update after pulling new changes, click the **Reload** button on the
 extension card in `chrome://extensions`. Chrome may show warnings about
@@ -123,10 +139,12 @@ the Firefox-only manifest keys; they are harmless.
 1. Navigate to `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…** and select `manifest.json` in the
    repository folder.
-3. Click the CookieCutter icon in the toolbar to toggle the sidebar.
-4. Firefox does not grant access to cookies at install. The sidebar shows
-   a **Grant access** button the first time; click it and accept the prompt.
-   Nothing is tracked or aged until then.
+3. The first load opens the panel in a tab. Later, click the CookieCutter
+   icon in the toolbar to toggle the sidebar.
+4. Firefox does not always grant access to cookies at install. If the
+   panel shows a **Grant access** button, click it and accept the prompt.
+   Then click **Start** (see [First run](#first-run)). Nothing is aged
+   until then.
 
 Temporary add-ons are removed when Firefox exits; load it again next
 session, or click **Reload** on the add-on's card after pulling changes.
@@ -151,6 +169,13 @@ loads the real side panel and service worker against a stubbed browser
 API, drives them with cookie events, alarms and clicks, and checks the
 results. See [test/README.md](test/README.md) for how it works and what
 it covers.
+
+```
+python3 test/real_firefox.py
+```
+
+A slower second check that installs the extension in a real headless
+Firefox and has a real page set cookies, for what a stub cannot show.
 
 ## License
 

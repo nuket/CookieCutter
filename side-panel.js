@@ -27,7 +27,7 @@ import {
     getAllCookies, storeIdsIn, removeCookies, exceedsMaxAge, cookieKey,
     domainInList, domainMatches, normalizeDomain, DEFAULT_SETTINGS, loadSettings,
 } from './cookie-utils.js';
-import { t, dayCount, localizeDocument, fillTemplate } from './i18n.js';
+import { t, dayCount, hourCount, localizeDocument, fillTemplate } from './i18n.js';
 
 // Firefox exposes the promise-returning API as `browser`; Chrome as `chrome`
 // (newer Chrome has both). Prefer `browser` so every call below returns a
@@ -42,9 +42,15 @@ console.log('Run side-panel.js');
 
 localizeDocument();
 
-fillTemplate(document.getElementById('hint'), t('hint'), {
+// The By Domain buttons as they appear inside a sentence.
+const ICONS = {
     inf:   () => Object.assign(document.createElement('span'), { className: 'hint-infinity', textContent: '∞' }),
     block: () => Object.assign(document.createElement('span'), { className: 'block-icon hint-block' }),
+    x:     () => Object.assign(document.createElement('span'), { className: 'hint-delete', textContent: '✕' }),
+};
+
+fillTemplate(document.getElementById('hint'), t('hint'), {
+    ...ICONS,
     link: () => Object.assign(document.createElement('button'),
         { type: 'button', className: 'link', id: 'goto-by-domain', textContent: t('hintLink') }),
 });
@@ -347,6 +353,20 @@ let exemptDomains = [];
 // Blocked domains: their cookies are deleted the moment they are set.
 let blockedDomains = [];
 
+const isManaged = (c) => !domainInList(c.domain, exemptDomains);
+const isBlocked = (c) => domainInList(c.domain, blockedDomains);
+// Cookies the max-age and session rules apply to.
+const isRuled   = (c) => isManaged(c) && !isBlocked(c);
+
+// When the user started the extension: undefined until storage has been
+// read, null while they have not (the worker changes nothing until they
+// do), otherwise the time.
+let startedAt;
+const waiting = () => startedAt === null;
+
+// The tutorial step on show, or -1.
+let tourAt = -1;
+
 // Relative times ("3d", "12m ago") are rewritten for every row once a
 // second, and there are only a few hundred distinct ones, so each is looked
 // up in the message catalogue once.
@@ -597,6 +617,7 @@ function renderCookies(cookies) {
         () => el('span', { className: 'block-icon' }), removeBlocked);
 
     cookieListEl.replaceChildren(...sections);
+    markTourTargets();   // the rows a tutorial step points at are new elements now
 }
 
 // What the list looks like depends on the set of cookies, their expiry
@@ -615,6 +636,7 @@ function computeSignature(cookies) {
 
 async function loadCookies() {
     lastCookies = await getAllCookies(storeIdsIn(lastSet));
+    refreshPrompts();   // their counts follow the jar
     const sig = computeSignature(lastCookies);
     if (sig === listSignature) return;
     listSignature = sig;
@@ -677,14 +699,10 @@ document.getElementById('goto-by-domain').addEventListener('click', () => {
 
 const settingsEl   = document.getElementById('settings');
 const maxAgeInput  = document.getElementById('max-age');
-const applyBtn     = document.getElementById('apply-max-age');
-const deleteBtn    = document.getElementById('delete-over-max-age');
-const statusEl     = document.getElementById('max-age-status');
 const exemptInput   = document.getElementById('exempt-input');
 const exemptAddBtn  = document.getElementById('exempt-add');
 const blockedInput  = document.getElementById('blocked-input');
 const blockedAddBtn = document.getElementById('blocked-add');
-let   statusTimer   = null;
 
 // Number and switch inputs bound 1:1 to a settings key in storage.local.
 const numberFields = {
@@ -696,58 +714,72 @@ const switchFields = {
     clearOnSleep:         document.getElementById('clear-on-sleep'),
 };
 
+// Those settings as stored. The form can run ahead of them: a limit that
+// would change cookies already in the browser is not saved until the user
+// has seen how many and agreed (see "Confirming a limit" below).
+const saved = {};
+for (const key of [...Object.keys(numberFields), ...Object.keys(switchFields)]) saved[key] = DEFAULT_SETTINGS[key];
+
+function save(values) {
+    Object.assign(saved, values);
+    chrome.storage.local.set(values);
+}
+
 function readNumber(input, fallback) {
     const val = Math.max(1, parseInt(input.value, 10) || fallback);
     input.value = val;
     return val;
 }
 
-function currentMaxAgeDays() {
-    return readNumber(maxAgeInput, DEFAULT_SETTINGS.maxAgeDays);
-}
-
-// Tooltips on the two action buttons quote the current max age.
-function updateActionTitles() {
-    const days = dayCount(parseInt(maxAgeInput.value, 10) || DEFAULT_SETTINGS.maxAgeDays);
-    applyBtn.title  = t('applyTip', days);
-    deleteBtn.title = t('deleteTip', days);
-}
-maxAgeInput.addEventListener('input', updateActionTitles);
-
 for (const [key, input] of Object.entries(numberFields)) {
-    input.addEventListener('change', () => {
-        chrome.storage.local.set({ [key]: readNumber(input, DEFAULT_SETTINGS[key]) });
+    input.addEventListener('input', () => {
+        reviewLimits(false);   // still typing: show what it would do, save nothing
+        renderFirstRun();
     });
+    input.addEventListener('change', () => {
+        readNumber(input, saved[key]);
+        refreshPrompts(true);
+    });
+    // Enter commits without leaving the field, so leaving it may be the
+    // first chance to save a value whose effect has dropped to nothing.
+    input.addEventListener('blur', () => refreshPrompts(true));
 }
 for (const [key, input] of Object.entries(switchFields)) {
     input.addEventListener('change', () => {
-        chrome.storage.local.set({ [key]: input.checked });
+        if (LIMIT_KEYS.includes(key)) refreshPrompts(true);
+        else                          save({ [key]: input.checked });
     });
 }
 
+// Show stored settings in the form.
 function applySettingsToForm(s) {
     for (const [key, input] of Object.entries(numberFields)) {
-        if (s[key] !== undefined) input.value = s[key];
+        if (s[key] !== undefined) input.value = saved[key] = s[key];
     }
-    updateActionTitles();
     for (const [key, input] of Object.entries(switchFields)) {
-        if (s[key] !== undefined) input.checked = Boolean(s[key]);
+        if (s[key] !== undefined) input.checked = saved[key] = Boolean(s[key]);
     }
     if (s.exemptDomains  !== undefined) exemptDomains  = s.exemptDomains;
     if (s.blockedDomains !== undefined) blockedDomains = s.blockedDomains;
 }
 
+// Defaults until storage answers, so the form never disagrees with `saved`
+// (a difference between the two reads as a change the user typed).
+applySettingsToForm(saved);
+
 loadSettings().then((s) => {
     applySettingsToForm(s);
     renderCookies(lastCookies);
+    refreshPrompts();
 });
 
 // Remember whether the settings block is open (per-viewer convenience only).
 try {
-    const saved = localStorage.getItem('settingsOpen');
-    if (saved !== null) settingsEl.open = saved === '1';
+    const remembered = localStorage.getItem('settingsOpen');
+    if (remembered !== null) settingsEl.open = remembered === '1';
 } catch { /* storage unavailable */ }
 settingsEl.addEventListener('toggle', () => {
+    if (tourAt >= 0) return;   // the tutorial opens and closes it for its own steps
     try { localStorage.setItem('settingsOpen', settingsEl.open ? '1' : '0'); } catch { /* ignore */ }
 });
 
@@ -761,6 +793,7 @@ function setDomainLists(next) {
     blockedDomains = clean(next.blockedDomains ?? blockedDomains);
     chrome.storage.local.set({ exemptDomains, blockedDomains });
     renderCookies(lastCookies);
+    refreshPrompts();   // which cookies the rules cover has changed
 }
 
 // Entries that cover `d`.
@@ -814,67 +847,265 @@ function bindAddField(input, button, add) {
 bindAddField(exemptInput,  exemptAddBtn,  addExempt);
 bindAddField(blockedInput, blockedAddBtn, addBlocked);
 
-// ---- Max age actions ----
+// --------------------------------------------------------------------------
+// Confirming a limit
+// --------------------------------------------------------------------------
+//
+// Lowering the max age, or switching on or lowering the session limit, acts
+// on cookies that are already in the browser the moment it is saved, and
+// cannot be undone. Such a change is held in the form until the user has
+// been shown how many cookies it touches and has agreed. A change that
+// touches none is saved as before.
 
-function showStatus(text, isError = false) {
-    statusEl.textContent = text;
-    statusEl.classList.toggle('error', isError);
-    if (statusTimer) clearTimeout(statusTimer);
-    statusTimer = setTimeout(() => { statusEl.textContent = ''; }, 4000);
+const confirmEl       = document.getElementById('confirm');
+const confirmImpactEl = document.getElementById('confirm-impact');
+
+// The limits whose change can alter cookies that are already there.
+const LIMIT_KEYS   = ['maxAgeDays', 'sessionMaxAgeHours', 'sessionMaxAgeEnabled'];
+const SESSION_KEYS = ['sessionMaxAgeHours', 'sessionMaxAgeEnabled'];
+
+function formValue(key) {
+    if (key in switchFields) return switchFields[key].checked;
+    const n = parseInt(numberFields[key].value, 10);
+    return n >= 1 ? n : saved[key];   // an empty field is not a change yet
 }
 
-// The service worker owns all cookie rewriting so the logic lives in one
-// place and its own writes can be excluded from the activity counters.
-async function requestMaxAgeAction(type, doneKey) {
-    const maxAgeDays = currentMaxAgeDays();
-    chrome.storage.local.set({ maxAgeDays });   // a typed value may not have blurred yet
-    applyBtn.disabled = deleteBtn.disabled = true;
-    showStatus(t('working'));
-    try {
-        const res = await chrome.runtime.sendMessage({ type, maxAgeDays });
-        if (res?.error) throw new Error(res.error);
-        showStatus(t(doneKey, res.count.toLocaleString()));
-        loadCookies();
-    } catch (e) {
-        console.warn(type, 'failed:', e);
-        showStatus(t('failed'), true);
-    } finally {
-        applyBtn.disabled = deleteBtn.disabled = false;
+function unsavedLimits() {
+    const out = {};
+    for (const key of LIMIT_KEYS) {
+        const value = formValue(key);
+        if (value !== saved[key]) out[key] = value;
+    }
+    return out;
+}
+
+const typingALimit = () => Object.values(numberFields).includes(document.activeElement);
+
+// What saving `next` over the stored limits would do to the listed cookies,
+// by the tests the worker's pass applies. A raised max age extends nothing,
+// so only a lowered one shortens. A session cookie counts if it is past the
+// new limit and was not already past the old one.
+function impactOfLimits(next) {
+    const now = Date.now();
+    const shorten = next.maxAgeDays < saved.maxAgeDays
+        ? lastCookies.filter(c => isRuled(c) && exceedsMaxAge(c, next.maxAgeDays)).length
+        : 0;
+    const stale = (c, limits) => limits.sessionMaxAgeEnabled
+        && now - Math.max(lastSet[cookieKey(c)] ?? now, startedAt ?? 0) >= limits.sessionMaxAgeHours * 3600 * 1000;
+    const expire = lastCookies.filter(c =>
+        !c.expirationDate && isRuled(c) && stale(c, next) && !stale(c, saved)).length;
+    return { shorten, expire };
+}
+
+// Rows of "what happens: to how many cookies". A row may name the number
+// field in Settings that decides it, which adds a "change this" link to
+// that field. Rows are only rebuilt when they differ, so that a refresh
+// arriving in the middle of a click cannot swallow it.
+function impactRows(listEl, rows) {
+    const signature = JSON.stringify(rows.map(([label, count, field]) => [label, count, field?.id]));
+    if (listEl.dataset.rows === signature) return;
+    listEl.dataset.rows = signature;
+    listEl.replaceChildren(...rows.map(([label, count, field]) => el('li', {},
+        el('span', { className: 'impact-label' },
+            el('span', { className: 'impact-text' }, label),
+            field ? ' ' : null,
+            field ? el('button', { type: 'button', className: 'link', on: { click: () => pointAt(field) } }, t('changeThis')) : null),
+        el('span', { className: 'group-count' }, count.toLocaleString()))));
+}
+
+// "change this": show where a rule is set. Settings opens if it was folded,
+// the rule's whole row is outlined and the cursor lands in its number. The
+// outline goes when the focus leaves the row.
+let pointedRow = null;
+
+function pointAt(field) {
+    pointedRow?.classList.remove('pointed');
+    settingsEl.open = true;
+    pointedRow = field.closest('.setting-row');
+    pointedRow.classList.add('pointed');
+    pointedRow.scrollIntoView({ block: 'nearest' });
+    field.focus();
+    field.select();
+}
+
+settingsEl.addEventListener('focusout', (e) => {
+    if (!pointedRow || pointedRow.contains(e.relatedTarget)) return;
+    pointedRow.classList.remove('pointed');
+    pointedRow = null;
+});
+
+// Look at the limits in the form. With `commit`, save those that touch no
+// cookie; ask about the rest. Without it (a number is still being typed)
+// only show what the value would do.
+function reviewLimits(commit) {
+    const diff = unsavedLimits();
+    // Until the extension is started no rule runs, so no limit can touch a cookie.
+    const { shorten, expire } = waiting() ? { shorten: 0, expire: 0 } : impactOfLimits({ ...saved, ...diff });
+    if (commit) {
+        const harmless = {};
+        if (!shorten && 'maxAgeDays' in diff) harmless.maxAgeDays = diff.maxAgeDays;
+        if (!expire) for (const key of SESSION_KEYS) if (key in diff) harmless[key] = diff[key];
+        if (Object.keys(harmless).length > 0) save(harmless);
+    }
+    impactRows(confirmImpactEl, [
+        [t('impactShorten', dayCount(formValue('maxAgeDays'))), shorten],
+        [t('impactSessionDelete'), expire],
+    ].filter(([, count]) => count > 0));
+    confirmEl.hidden = shorten + expire === 0;
+}
+
+document.getElementById('confirm-apply').addEventListener('click', () => {
+    save(unsavedLimits());
+    refreshPrompts(true);
+});
+
+document.getElementById('confirm-cancel').addEventListener('click', () => {
+    applySettingsToForm(saved);
+    refreshPrompts(true);
+});
+
+// --------------------------------------------------------------------------
+// First run
+// --------------------------------------------------------------------------
+//
+// A new installation changes nothing until the user starts it. The card
+// says what starting would do with the settings and lists as they stand,
+// so they can be adjusted first.
+
+const firstRunEl       = document.getElementById('first-run');
+const firstRunImpactEl = document.getElementById('first-run-impact');
+
+function renderFirstRun() {
+    // Access comes first (Firefox): without it the jar looks empty and every
+    // count would be zero. The tutorial takes the card's place while open.
+    const show = waiting() && permBanner.hidden && tourAt < 0;
+    firstRunEl.hidden = !show;
+    if (!show) return;
+
+    const days  = formValue('maxAgeDays');
+    const ruled = lastCookies.filter(isRuled);
+    const rows  = [[t('impactShorten', dayCount(days)), ruled.filter(c => exceedsMaxAge(c, days)).length, maxAgeInput]];
+    const purge = lastCookies.filter(isBlocked).length;
+    if (purge > 0) rows.push([t('impactBlocked'), purge]);
+    if (formValue('sessionMaxAgeEnabled')) {
+        rows.push([t('impactSessionTimer', hourCount(formValue('sessionMaxAgeHours'))),
+            ruled.filter(c => !c.expirationDate).length, numberFields.sessionMaxAgeHours]);
+    }
+    impactRows(firstRunImpactEl, rows);
+}
+
+document.getElementById('start').addEventListener('click', () => {
+    startedAt = Date.now();
+    chrome.storage.local.set({ startedAt });   // the worker's cue: it applies the rules at once
+    refreshPrompts(true);
+});
+
+// Both prompts count cookies, so both follow the jar, the lists and the
+// stored settings. Limits are only saved from here while nobody is typing
+// one, unless the caller knows the typing is done.
+function refreshPrompts(commit = !typingALimit()) {
+    reviewLimits(commit);
+    renderFirstRun();
+}
+
+// --------------------------------------------------------------------------
+// Tutorial
+// --------------------------------------------------------------------------
+//
+// A card that takes the place of the counters and chart and goes through
+// the settings and the By Domain buttons one step at a time, outlining the
+// control each step is about. The panel stays fully usable underneath.
+
+const tourEl      = document.getElementById('tour');
+const tourTitleEl = document.getElementById('tour-title');
+const tourBodyEl  = document.getElementById('tour-body');
+const tourCountEl = document.getElementById('tour-count');
+const tourBackBtn = document.getElementById('tour-back');
+const tourNextBtn = document.getElementById('tour-next');
+const tourCloseBtn = document.getElementById('tour-close');
+tourCloseBtn.setAttribute('aria-label', tourCloseBtn.title);
+
+const settingRow     = (input) => input.closest('.setting-row');
+const byDomainGroup  = () => cookieListEl.querySelector('.group[data-id="byDomain"]');
+const firstDomainRow = () => byDomainGroup()?.querySelector('.domain-header-row');
+
+// `marks` returns the elements to outline. Steps with `list` are about the
+// cookie list: Settings folds away to give it room, and By Domain opens.
+const TOUR = [
+    { title: t('tourIntroTitle'),     body: t('tourIntro'),      marks: () => [] },
+    { title: t('maxAgeLabel'),        body: t('tourMaxAge'),     marks: () => [settingRow(maxAgeInput)] },
+    { title: t('sessionMaxAgeLabel'), body: t('tourSession'),    marks: () => [settingRow(numberFields.sessionMaxAgeHours)] },
+    { title: t('clearOnSleepLabel'),  body: t('tourSleep'),      marks: () => [settingRow(switchFields.clearOnSleep)] },
+    { title: t('leaveAloneLabel'),    body: t('tourLeaveAlone'), marks: () => [settingRow(exemptInput)] },
+    { title: t('blockedLabel'),       body: t('tourBlocked'),    marks: () => [settingRow(blockedInput)] },
+    { title: t('byDomain'),           body: t('tourByDomain'),   list: true,
+      marks: () => [byDomainGroup()?.querySelector('.group-header'), firstDomainRow()] },
+    { title: t('tourButtonsTitle'),   body: t('tourButtons'),    list: true,
+      marks: () => [...(firstDomainRow()?.querySelectorAll('button:not(.group-header)') ?? [])] },
+];
+
+let settingsOpenBeforeTour = true;
+
+function markTourTargets() {
+    for (const node of document.querySelectorAll('.tour-mark')) node.classList.remove('tour-mark');
+    if (tourAt < 0) return;
+    for (const node of TOUR[tourAt].marks()) node?.classList.add('tour-mark');
+}
+
+function showTourStep(i) {
+    if (tourAt < 0) settingsOpenBeforeTour = settingsEl.open;
+    tourAt = i;
+    const step = TOUR[i];
+
+    document.body.classList.add('touring');
+    tourEl.hidden = false;
+    renderFirstRun();   // makes way for the card
+
+    tourTitleEl.textContent = step.title;
+    fillTemplate(tourBodyEl, step.body, ICONS);
+    tourCountEl.textContent = `${i + 1} / ${TOUR.length}`;
+    tourBackBtn.disabled    = i === 0;
+    tourNextBtn.textContent = i === TOUR.length - 1 ? t('tourDone') : t('tourNext');
+
+    settingsEl.open = !step.list;
+    if (step.list) {
+        // By Domain alone, with its first domain open to show the rows.
+        collapseEverything();
+        collapsedGroups.delete('byDomain');
+        const first = lastCookies.map(c => rootDomain(c.domain)).sort()[0];
+        if (first !== undefined) collapsedGroups.delete('bydomain-' + first);
+        renderCookies(lastCookies);   // also outlines this step's rows
+        byDomainGroup()?.scrollIntoView({ block: 'start' });
+    } else {
+        markTourTargets();
     }
 }
 
-applyBtn.addEventListener('click', () => requestMaxAgeAction('capAll', 'capped'));
-
-// Two-step confirm: the first click arms the button and shows the count,
-// a second click within a few seconds deletes. (Modal dialogs are not
-// reliable inside the side panel, so the confirmation lives in the button.)
-const DELETE_LABEL = deleteBtn.textContent;
-let   deleteArmTimer = null;
-
-function disarmDelete() {
-    if (deleteArmTimer) clearTimeout(deleteArmTimer);
-    deleteArmTimer = null;
-    deleteBtn.textContent = DELETE_LABEL;
-    deleteBtn.classList.remove('confirming');
+function endTour() {
+    if (tourAt < 0) return;
+    tourAt = -1;
+    document.body.classList.remove('touring');
+    tourEl.hidden = true;
+    settingsEl.open = settingsOpenBeforeTour;
+    markTourTargets();
+    renderFirstRun();
 }
 
-deleteBtn.addEventListener('click', () => {
-    if (deleteBtn.classList.contains('confirming')) {
-        disarmDelete();
-        requestMaxAgeAction('deleteOverMaxAge', 'deleted');
-        return;
-    }
-    const days  = currentMaxAgeDays();
-    const count = lastCookies.filter(c =>
-        exceedsMaxAge(c, days) && !domainInList(c.domain, exemptDomains)).length;
-    if (count === 0) {
-        showStatus(t('nothingToDelete'));
-        return;
-    }
-    deleteBtn.textContent = t('deleteConfirm', count.toLocaleString());
-    deleteBtn.classList.add('confirming');
-    showStatus(t('clickToConfirm'));
-    deleteArmTimer = setTimeout(disarmDelete, 4000);
+function startTour() {
+    showTourStep(0);
+    tourNextBtn.focus();
+}
+
+document.getElementById('tour-open').addEventListener('click', startTour);
+document.getElementById('first-run-tour').addEventListener('click', startTour);
+tourBackBtn.addEventListener('click', () => showTourStep(tourAt - 1));
+tourNextBtn.addEventListener('click', () => {
+    if (tourAt === TOUR.length - 1) endTour();
+    else                            showTourStep(tourAt + 1);
+});
+tourCloseBtn.addEventListener('click', endTour);
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') endTour();
 });
 
 // --------------------------------------------------------------------------
@@ -890,7 +1121,7 @@ function applyStats(newStats) {
 }
 
 // Initial load: set displayed and target to the same values (no animation).
-chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet']).then((result) => {
+chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet', 'startedAt']).then((result) => {
     if (result.stats) {
         applyStats(result.stats);
         Object.assign(displayed, target);
@@ -899,6 +1130,7 @@ chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet']
     if (result.chartData)          chartData = result.chartData;
     if (result.domainLastModified) domainLastModified = result.domainLastModified;
     if (result.lastSet)            lastSet = result.lastSet;
+    startedAt = result.startedAt;
     loadCookies();
 });
 
@@ -916,13 +1148,14 @@ async function checkHostPermission() {
     } catch {
         permBanner.hidden = true;   // API unavailable: nothing to ask for
     }
+    renderFirstRun();
 }
 
 permGrant.addEventListener('click', async () => {
     try {
         if (await chrome.permissions.request(ALL_SITES)) {
             permBanner.hidden = true;
-            loadCookies();
+            loadCookies();   // and with the jar in view, the first-run card
         }
     } catch (e) {
         console.warn('permission request failed:', e);
@@ -938,21 +1171,26 @@ chrome.storage.onChanged.addListener((changes, area) => {
     if (changes.chartData)           chartData = changes.chartData.newValue ?? {};
     if (changes.domainLastModified)  domainLastModified = changes.domainLastModified.newValue ?? {};
     if (changes.lastSet)             lastSet = changes.lastSet.newValue ?? {};   // picked up by the ticker
+    if (changes.startedAt)           startedAt = changes.startedAt.newValue;
     if (changes.stats || changes.chartData) wake();
     // The worker's own cuts are not counted as activity, so a pass that
     // shortened cookies changes neither stats nor chart: the stamps it wrote
     // are the only sign that the jar may look different now.
     if (changes.stats || changes.chartData || changes.lastSet) scheduleReload();
 
-    // Settings changed, here or in another side panel window. A change to
-    // the domain lists made in this window was rendered when it was made.
+    // Settings changed, here or in another side panel window. What this
+    // window saved itself is already in the form and the list, and writing
+    // it into the form again could land on top of newer typing.
     const changedSettings = {};
     for (const key of Object.keys(DEFAULT_SETTINGS)) {
-        if (changes[key]) changedSettings[key] = changes[key].newValue ?? DEFAULT_SETTINGS[key];
+        if (!changes[key]) continue;
+        const value = changes[key].newValue ?? DEFAULT_SETTINGS[key];
+        if (!(key in saved && saved[key] === value)) changedSettings[key] = value;
     }
     const listsBefore = JSON.stringify([exemptDomains, blockedDomains]);
     if (Object.keys(changedSettings).length) applySettingsToForm(changedSettings);
     if (JSON.stringify([exemptDomains, blockedDomains]) !== listsBefore) renderCookies(lastCookies);
+    if (changes.startedAt || Object.keys(changedSettings).length) refreshPrompts();
 });
 
 // --------------------------------------------------------------------------
