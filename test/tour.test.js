@@ -40,7 +40,7 @@ import('./side-panel.js').then(async () => {
     }
     T.eq('titles in order', seen.map(s => s.title), [
         'How CookieCutter works', 'Persistent cookie max age', 'Session cookie max age',
-        'Clear session cookies on sleep, lock or browser start', 'Leave alone', 'Blocked', 'By Domain', 'Domain buttons']);
+        'Clear session cookies on sleep, lock, or browser start', 'Leave alone', 'Blocked', 'By Domain', 'Domain buttons']);
     T.eq('each step outlines its controls', seen.map(s => s.marks), [0, 1, 1, 1, 1, 1, 2, 3]);
     T.check('card and outlined controls are in view at every step', seen.every(s => s.shown), JSON.stringify(seen.map(s => s.shown)));
     T.eq('Settings is open for its own steps and folded for the list\'s', seen.map(s => s.settings), [true, true, true, true, true, true, false, false]);

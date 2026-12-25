@@ -29,11 +29,12 @@ sys.path.insert(0, os.path.join(ROOT, 'test'))
 
 from run import HOLD_SECONDS, RUNTIME, TESTDIR, Server, build_page, find_firefox, scratch_base
 
-# name: (window, where the picture goes). The promo panel is just tall
+# name: (window, where the picture goes). The promo panel is just wide
+# enough for each setting to fit on its line in Noto Sans, and just tall
 # enough for the list to scroll inside the panel with Settings open.
 SHOTS = {
     'ui':    ('420x900', os.path.join(ROOT, 'ui.png')),
-    'panel': ('414x700', os.path.join(HERE, 'panel.png')),
+    'panel': ('420x716', os.path.join(HERE, 'panel.png')),
 }
 
 # The same picture on any machine: light colours, and one device pixel per

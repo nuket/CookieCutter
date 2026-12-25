@@ -17,7 +17,7 @@ elsewhere (Bold + Regular).
 
 Assets (in this folder):
     cookie.png            bitten-cookie artwork, RGBA cutout
-    panel.png             side panel screenshot, 414x700, sample data
+    panel.png             side panel screenshot, 420x716, sample data
                           (make-screenshots.py redraws it)
     panel-<browser>.png   the panel at work in a real browser
                           (capture-panels.py takes them)

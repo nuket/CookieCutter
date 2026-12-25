@@ -66,7 +66,7 @@
     "message": "Delete session cookies this long after the site last set them"
   },
   "clearOnSleepLabel": {
-    "message": "Clear session cookies on sleep, lock or browser start"
+    "message": "Clear session cookies on sleep, lock, or browser start"
   },
   "clearOnSleepTip": {
     "message": "Delete all session cookies when the screen locks, the machine wakes from sleep, or the browser starts"
@@ -358,7 +358,7 @@
     "message": "Session cookies have no expiry date and are meant to vanish when the browser closes. Browsers that restore your tabs keep them, so they can live for months. With this switched on, a session cookie is deleted this many hours after its site last set it."
   },
   "tourSleep": {
-    "message": "With this switched on, all session cookies are also deleted when the screen locks, when the computer wakes from sleep and when the browser starts. Sites that keep you signed in with a session cookie will ask you to sign in again each time."
+    "message": "With this switched on, all session cookies are also deleted when the screen locks, when the computer wakes from sleep, and when the browser starts. Sites that keep you signed in with a session cookie will ask you to sign in again each time."
   },
   "tourLeaveAlone": {
     "message": "Cookies on the domains listed here are never shortened or deleted by these rules. Use it for sites where you want to stay signed in. An entry covers its subdomains too."
@@ -367,7 +367,7 @@
     "message": "Domains listed here may not keep cookies: the ones they have are deleted, and any new one is deleted the moment it is set. Such a site forgets you on every visit and may not work properly."
   },
   "tourByDomain": {
-    "message": "The By Domain section lists every site that has cookies in this browser. Click a domain to see its cookies, when each was last set and when it expires."
+    "message": "The By Domain section lists every site that has cookies in this browser. Click a domain to see its cookies, when each was last set, and when it expires."
   },
   "tourButtonsTitle": {
     "message": "Domain buttons",

@@ -45,7 +45,7 @@ promo = load('make-promo')
 PREFS = load('make-screenshots').PREFS
 
 W, H = 1280, 800
-PANEL_W, PANEL_H = 414, 740
+PANEL_W, PANEL_H = 420, 740
 
 # screenshot-page.js is cut at these two places: what a shot adds before the
 # panel loads goes ahead of the first, and what it does with the loaded panel

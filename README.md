@@ -1,5 +1,8 @@
 ![CookieCutter, a browser extension for Chrome, Firefox, and Edge: drop cookies faster, shrink your tracking footprint](dist/promo-readme-1400x560.png)
 
+[![CookieCutter in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/jpapjbbaaghioelfnmpdlpgiidjniooc?style=for-the-badge&logo=chromewebstore&logoColor=white&label=Chrome%20Web%20Store&color=8a5a2b)](https://chromewebstore.google.com/detail/cookiecutter/jpapjbbaaghioelfnmpdlpgiidjniooc)
+[![CookieCutter on Firefox Add-ons](https://img.shields.io/amo/v/cookiecutter?style=for-the-badge&logo=firefoxbrowser&logoColor=white&label=Firefox%20Add-ons&color=8a5a2b)](https://addons.mozilla.org/en-US/firefox/addon/cookiecutter/)
+
 # CookieCutter
 
 As you browse the web, cookies attach to you from a million different
@@ -77,7 +80,7 @@ The clock slides, so a site that keeps refreshing its cookie keeps you
 logged in. Switching this on, or lowering the hours, asks first in the
 same way whenever it would delete session cookies on the spot.
 
-**Clear session cookies on sleep, lock or browser start** (default off).
+**Clear session cookies on sleep, lock, or browser start** (default off).
 Mimics what closing the browser was supposed to do. Session cookies are
 deleted when the screen locks, when the machine wakes from sleep (detected
 as a gap in the extension's minute timer), and when the browser starts.
