@@ -7,6 +7,8 @@ Outputs into dist/:
     promo-marquee-1400x560.png / .svg           marquee promo tile
     promo-marquee-1400x560-<browser>.png / .svg the marquee again, once for
                                                 each panel-<browser>.png
+    promo-readme-1400x560.png / .svg            the picture at the top of the
+                                                README, naming all three browsers
 
 The PNGs are rendered with Pillow and are what you upload. The SVGs are
 written from the same coordinates with live text and embedded images, so
@@ -52,9 +54,11 @@ MUTED  = (181, 168, 144)
 GREEN  = (63, 196, 106)
 GLOW   = (255, 140, 26)
 
-# The line above the name on the marquee. Edge's store gets one of its own.
-EYEBROW      = 'BROWSER EXTENSION FOR CHROME & FIREFOX'
-EYEBROW_EDGE = 'BROWSER EXTENSION FOR MICROSOFT EDGE'
+# The line above the name on the marquee. Edge's store and the README get
+# one of their own.
+EYEBROW        = 'BROWSER EXTENSION FOR CHROME & FIREFOX'
+EYEBROW_EDGE   = 'BROWSER EXTENSION FOR MICROSOFT EDGE'
+EYEBROW_README = 'BROWSER EXTENSION FOR CHROME, FIREFOX & EDGE'
 
 COOKIE = Image.open(os.path.join(HERE, 'cookie.png')).convert('RGBA')
 
@@ -329,7 +333,11 @@ def marquee(panel_path, name, eyebrow=EYEBROW):
     y_rule = y_tag2 + 34
     y_feat = [y_rule + 44 + i * 40 for i in range(3)]
 
-    x_eye  = draw_tracked(d, (x, y_eye), eyebrow, f_eyebrow, ACCENT, 3.2)
+    # Letterspaced, but no wider than the longest feature line below it.
+    room     = 34 + max(f_feat.getlength(s) for s in feats)
+    tracking = min(3.2, (room - tracked_width(f_eyebrow, eyebrow, 0)) / (len(eyebrow) - 1))
+
+    x_eye  = draw_tracked(d, (x, y_eye), eyebrow, f_eyebrow, ACCENT, tracking)
     x_word = text_line(d, x, y_word, 'CookieCutter', f_word, TITLE)
     x_tag1 = text_line(d, x, y_tag1, tag1, f_tag, ACCENT)
     x_tag2 = text_line(d, x, y_tag2, tag2, f_tag, MUTED)
@@ -342,7 +350,7 @@ def marquee(panel_path, name, eyebrow=EYEBROW):
     im.convert('RGB').save(os.path.join(DIST, name + '.png'), optimize=True)
 
     body  = svg_cookie(col_cx - cw / 2, (H - ch) / 2, cw, ch)
-    body += svg_text(x_eye, y_eye, eyebrow, 14, ACCENT, 700, 3.2)
+    body += svg_text(x_eye, y_eye, eyebrow, 14, ACCENT, 700, round(tracking, 2))
     body += svg_text(x_word, y_word, 'CookieCutter', 66, TITLE, 700)
     body += svg_text(x_tag1, y_tag1, tag1, 26, ACCENT)
     body += svg_text(x_tag2, y_tag2, tag2, 26, MUTED)
@@ -363,6 +371,8 @@ if __name__ == '__main__':
     for path in sorted(glob.glob(os.path.join(HERE, 'panel*.png'))):
         names.append('promo-marquee-1400x560' + os.path.basename(path)[len('panel'):-len('.png')])
         marquee(path, names[-1], EYEBROW_EDGE if names[-1].endswith('-edge') else EYEBROW)
+    names.append('promo-readme-1400x560')
+    marquee(os.path.join(HERE, 'panel.png'), names[-1], EYEBROW_README)
     for n in names:
         for ext in ['png', 'svg']:
             path = os.path.join(DIST, f'{n}.{ext}')

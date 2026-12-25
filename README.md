@@ -1,3 +1,5 @@
+![CookieCutter, a browser extension for Chrome, Firefox and Edge: drop cookies faster, shrink your tracking footprint](dist/promo-readme-1400x560.png)
+
 # CookieCutter
 
 As you browse the web, cookies attach to you from a million different
@@ -158,8 +160,9 @@ The store promo tiles come from two more scripts:
   handful of well-known websites, and is photographed once those cookie
   events have reached the middle of the chart.
 - `python3 promo/make-promo.py` draws the tiles into `dist/`: the small
-  tile, and one marquee for each panel picture. It needs Pillow, and
-  uses Segoe UI on Windows and Noto Sans elsewhere.
+  tile, one marquee for each panel picture, and the picture at the top of
+  this README. It needs Pillow, and uses Segoe UI on Windows and Noto Sans
+  elsewhere.
 
 ### Chrome / Edge, from source
 
