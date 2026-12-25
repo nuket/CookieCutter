@@ -36,7 +36,7 @@ import sys
 import threading
 import time
 
-from run import ROOT, RUNTIME, scratch_base
+from run import ROOT, RUNTIME, find_firefox, scratch_base
 
 YEAR = 31536000
 DAY  = 86400
@@ -128,10 +128,11 @@ def main():
     ap.add_argument('--firefox', default=os.environ.get('FIREFOX', 'firefox'), help='Firefox executable')
     ap.add_argument('--keep', action='store_true', help='keep the scratch directory')
     args = ap.parse_args()
-    if not shutil.which(args.firefox):
+    firefox = find_firefox(args.firefox)
+    if not firefox:
         sys.exit(f'{args.firefox} not found; set --firefox or FIREFOX')
 
-    work = os.path.join(scratch_base(args.firefox) + '-real', str(os.getpid()))
+    work = os.path.join(scratch_base(firefox) + '-real', str(os.getpid()))
     ext, profile, site = (os.path.join(work, d) for d in ('ext', 'profile', 'site'))
     for d in (ext, profile, os.path.join(site, 'sub')):
         os.makedirs(d)
@@ -166,7 +167,7 @@ def main():
     # A crash must not open a dialog on the desktop; system access lets the
     # script ask the browser for the extension's internal host name.
     env = {**os.environ, 'MOZ_CRASHREPORTER_DISABLE': '1', 'MOZ_REMOTE_ALLOW_SYSTEM_ACCESS': '1'}
-    fx = subprocess.Popen([args.firefox, '--headless', '--no-remote', '--profile', profile, '--marionette',
+    fx = subprocess.Popen([firefox, '--headless', '--no-remote', '--profile', profile, '--marionette',
                            '--remote-allow-system-access'],
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env)
     m = None

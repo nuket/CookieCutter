@@ -23,9 +23,16 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.parse
+
+# A Windows console is rarely UTF-8, and the names of checks carry "∞", "✕"
+# and "±": print what it can show rather than stop on what it cannot.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, 'reconfigure'):
+        _stream.reconfigure(errors='replace')
 
 ROOT    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TESTDIR = os.path.join(ROOT, 'test')
@@ -34,6 +41,19 @@ RUNTIME = ['manifest.json', 'service-worker.js', 'cookie-utils.js', 'i18n.js',
 HOLD    = '<img id="hold" src="/slow" alt="" style="display:none">'
 HOLD_SECONDS = 60          # a test that never calls done() ends here
 DEFAULT_WINDOW = '520x2400'
+
+
+# ---- finding Firefox ----
+# The Windows and macOS installers do not put it on the PATH.
+FIREFOX_PATHS = [
+    r'C:\Program Files\Mozilla Firefox\firefox.exe',
+    r'C:\Program Files (x86)\Mozilla Firefox\firefox.exe',
+    '/Applications/Firefox.app/Contents/MacOS/firefox',
+]
+
+
+def find_firefox(name):
+    return shutil.which(name) or next((p for p in FIREFOX_PATHS if os.path.isfile(p)), None)
 
 
 # ---- scratch location ----
@@ -49,7 +69,7 @@ def scratch_base(firefox):
         pass
     if is_snap:
         return os.path.join(os.path.expanduser('~'), 'snap', 'firefox', 'common', 'cookiecutter-test')
-    return os.path.join(os.environ.get('TMPDIR', '/tmp'), 'cookiecutter-test')
+    return os.path.join(tempfile.gettempdir(), 'cookiecutter-test')
 
 
 # ---- server ----
@@ -167,10 +187,11 @@ def main():
         if unknown:
             sys.exit(f'unknown test(s): {", ".join(unknown)}; available: {", ".join(tests)}')
         tests = [t for t in tests if t in args.names]
-    if not shutil.which(args.firefox):
+    firefox = find_firefox(args.firefox)
+    if not firefox:
         sys.exit(f'{args.firefox} not found; set --firefox or FIREFOX')
 
-    work = os.path.join(scratch_base(args.firefox), str(os.getpid()))
+    work = os.path.join(scratch_base(firefox), str(os.getpid()))
     site = os.path.join(work, 'site')
     os.makedirs(site)
     try:
@@ -191,7 +212,7 @@ def main():
         total_pass = total_fail = 0
         width = max(len(t) for t in tests)
         for name in tests:
-            lines, seconds = run_test(server, work, name, sizes[name], args.firefox)
+            lines, seconds = run_test(server, work, name, sizes[name], firefox)
             passed, fails = summarise(lines)
             total_pass += passed
             total_fail += len(fails)

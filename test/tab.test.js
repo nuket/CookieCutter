@@ -7,7 +7,8 @@ import('./side-panel.js').then(async () => {
     await tick(200);
     const body = document.body.getBoundingClientRect();
     T.check('in a wide window the page stays a column', body.width <= 640, String(body.width));
-    T.near('centred', body.left, innerWidth - body.right, 1);
+    // clientWidth, not innerWidth: where scrollbars take up room, the page is centred in what is left.
+    T.near('centred', body.left, document.documentElement.clientWidth - body.right, 1);
     T.check('a window too short for everything scrolls rather than cutting the end off',
         getComputedStyle(document.body).overflowY === 'auto' && document.scrollingElement.scrollHeight > innerHeight,
         `${getComputedStyle(document.body).overflowY} ${document.scrollingElement.scrollHeight} ${innerHeight}`);
