@@ -12,7 +12,7 @@ they can be reworked in Inkscape. Fonts: Noto Sans (Bold + Regular).
 
 Assets (in this folder):
     cookie.png   bitten-cookie artwork, RGBA cutout
-    panel.png    side panel screenshot, 414x670
+    panel.png    side panel screenshot, 414x700 (make-screenshots.py redraws it)
 """
 
 import base64
