@@ -1,9 +1,9 @@
+# CookieCutter
+
 ![CookieCutter, a browser extension for Chrome, Firefox, and Edge: drop cookies faster, shrink your tracking footprint](dist/promo-readme-1400x560.png)
 
 [![CookieCutter in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/jpapjbbaaghioelfnmpdlpgiidjniooc?style=for-the-badge&logo=chromewebstore&logoColor=white&label=Chrome%20Web%20Store&color=8a5a2b)](https://chromewebstore.google.com/detail/cookiecutter/jpapjbbaaghioelfnmpdlpgiidjniooc)
 [![CookieCutter on Firefox Add-ons](https://img.shields.io/amo/v/cookiecutter?style=for-the-badge&logo=firefoxbrowser&logoColor=white&label=Firefox%20Add-ons&color=8a5a2b)](https://addons.mozilla.org/en-US/firefox/addon/cookiecutter/)
-
-# CookieCutter
 
 As you browse the web, cookies attach to you from a million different
 places, like barnacles on a passing whale.
@@ -231,4 +231,5 @@ CookieCutter is released under the MIT License; see [LICENSE](LICENSE).
 
 This extension is vibe coded so feel free to take and modify it yourself
 using whatever agent you want. In this case, the bulk of the code here
-was written by Claude Sonnet 4.6, with later fixes by Claude Fable 5.1.
+was written by Claude Sonnet 4.6, with later work by Claude Fable 5.1,
+Fable 5.2, and Opus 5.6.
