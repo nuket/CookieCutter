@@ -10,7 +10,7 @@ Draw the store screenshots, 1280x800, into dist/:
 Each is the real side panel, drawn at full size by headless Firefox from
 the sample data in screenshot-page.js, beside a line or two of text in the
 style of the promo tiles. The size suits the Chrome Web Store, Edge
-Add-ons and addons.mozilla.org alike. Needs Pillow and Firefox.
+Add-ons, and addons.mozilla.org alike. Needs Pillow and Firefox.
 
     python3 promo/make-store-shots.py [--firefox PATH]
 """

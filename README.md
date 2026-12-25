@@ -1,11 +1,11 @@
-![CookieCutter, a browser extension for Chrome, Firefox and Edge: drop cookies faster, shrink your tracking footprint](dist/promo-readme-1400x560.png)
+![CookieCutter, a browser extension for Chrome, Firefox, and Edge: drop cookies faster, shrink your tracking footprint](dist/promo-readme-1400x560.png)
 
 # CookieCutter
 
 As you browse the web, cookies attach to you from a million different
 places, like barnacles on a passing whale.
 
-This is a browser extension for Chrome, Edge, Brave and Firefox that
+This is a browser extension for Chrome, Edge, Brave, and Firefox that
 accelerates cookie aging and expiration, removing them sooner.
 
 It's harder to track you when your cookies are dropped faster.
@@ -24,7 +24,7 @@ _force them_ to expire after 2 weeks or less.
 The chart shows the last minute of cookie events, one bar per second.
 Bars differ by fill as well as by colour, so they can be read without
 telling red from green: added is solid, updated outlined, removed
-hatched. The swatches beside the Added, Updated and Removed counters are
+hatched. The swatches beside the Added, Updated, and Removed counters are
 the key.
 
 On a small screen, where the settings would leave the cookie list only a
@@ -116,8 +116,8 @@ Dutch, Estonian, Filipino, Finnish, French, German, Greek, Hebrew,
 Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian,
 Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese (Brazil and
 Portugal), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish
-(Spain and Latin America), Swedish, Thai, Turkish, Ukrainian, Urdu and
-Vietnamese. Arabic, Hebrew, Persian and Urdu lay the panel out right-to-left.
+(Spain and Latin America), Swedish, Thai, Turkish, Ukrainian, Urdu, and
+Vietnamese. Arabic, Hebrew, Persian, and Urdu lay the panel out right-to-left.
 
 Strings live in `_locales/<lang>/messages.json`; English
 is the fallback.
@@ -128,7 +128,7 @@ from native speakers are very welcome.
 ## Installation
 
 CookieCutter is published in the Chrome Web Store, for Chrome, Edge,
-Brave and other Chromium browsers, and on Firefox Add-ons
+Brave, and other Chromium browsers, and on Firefox Add-ons
 (addons.mozilla.org). Installing it from there keeps it up to date.
 
 To run it from source instead, for development or to try a change before
@@ -143,7 +143,7 @@ python3 package.py
 
 builds the store uploads in `dist/`: one zip for the Chrome Web Store and
 one for addons.mozilla.org, each with a manifest trimmed to that
-browser's keys. It needs only Python 3 and runs on Windows, macOS and
+browser's keys. It needs only Python 3 and runs on Windows, macOS, and
 Linux; `./package.sh` and, in PowerShell, `.\package.ps1` call it with
 whichever Python the machine has. Text files are packed with LF line
 endings whatever the checkout has, so a Windows working copy packs the
@@ -155,7 +155,7 @@ and `promo/panel.png`) from the panel itself, filled with sample data.
 The store promo tiles come from two more scripts:
 
 - `python3 promo/capture-panels.py` photographs the packaged extension
-  at work in Firefox, Edge and Brave (`promo/panel-<browser>.png`). Each
+  at work in Firefox, Edge, and Brave (`promo/panel-<browser>.png`). Each
   browser runs headless with a throwaway profile, visits a random
   handful of well-known websites, and is photographed once those cookie
   events have reached the middle of the chart.
@@ -211,7 +211,7 @@ python3 test/run.py
 A headless regression suite that needs only Python 3 and Firefox (on
 Windows: `python test/run.py`). It
 loads the real side panel and service worker against a stubbed browser
-API, drives them with cookie events, alarms and clicks, and checks the
+API, drives them with cookie events, alarms, and clicks, and checks the
 results. See [test/README.md](test/README.md) for how it works and what
 it covers.
 

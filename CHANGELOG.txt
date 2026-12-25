@@ -12,7 +12,7 @@ Small screens
 - The header is one slim line, and is left out in the Firefox sidebar,
   which shows the name in a title bar of its own.
 - The chart is about half as tall. Its legend row is gone: the Added,
-  Updated and Removed counters carry the key instead.
+  Updated, and Removed counters carry the key instead.
 - The counters stay on one line in a narrow panel.
 
 Chart
@@ -40,7 +40,7 @@ Asks before changing cookies you already have
   Apply or Cancel. Changes that touch no cookie save as before.
 
 Tutorial
-- Eight steps through each setting, the By Domain list and its three
+- Eight steps through each setting, the By Domain list, and its three
   buttons. Opens from the first-run card or the Tutorial link in Settings.
 
 Removed
@@ -68,7 +68,7 @@ Fixed
   rewrote a cookie in a tight loop.
 - Counters and chart stopped updating while cookie activity was constant.
 - The cookie list did not refresh after the sweep shortened cookies.
-- Typed domains: non-ASCII names, "*.example.com", ports and IPv6 are
+- Typed domains: non-ASCII names, "*.example.com", ports, and IPv6 are
   now understood; junk is refused.
 
 Firefox
@@ -84,12 +84,12 @@ Development
 - Headless regression suite: python3 test/run.py (20 tests, 280 checks).
 - Check against a real Firefox: python3 test/real_firefox.py.
 - Both run on Windows as well.
-- Packaging: python3 package.py builds the store zips on Windows, macOS
+- Packaging: python3 package.py builds the store zips on Windows, macOS,
   and Linux, with the same content from a Windows checkout as from a
   Linux one; package.sh and package.ps1 call it.
 - Screenshots: python3 promo/make-screenshots.py redraws ui.png and
   promo/panel.png from the panel itself, filled with sample data.
 - Promo tiles: python3 promo/capture-panels.py photographs the panel at
-  work in Firefox, Edge and Brave after visiting a random handful of
+  work in Firefox, Edge, and Brave after visiting a random handful of
   websites; promo/make-promo.py draws a marquee around each picture and
   runs on Windows too, with Segoe UI.
