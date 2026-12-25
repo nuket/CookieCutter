@@ -52,6 +52,10 @@ MUTED  = (181, 168, 144)
 GREEN  = (63, 196, 106)
 GLOW   = (255, 140, 26)
 
+# The line above the name on the marquee. Edge's store gets one of its own.
+EYEBROW      = 'BROWSER EXTENSION FOR CHROME & FIREFOX'
+EYEBROW_EDGE = 'BROWSER EXTENSION FOR MICROSOFT EDGE'
+
 COOKIE = Image.open(os.path.join(HERE, 'cookie.png')).convert('RGBA')
 
 
@@ -288,7 +292,7 @@ def small_tile():
 # Marquee 1400x560
 # --------------------------------------------------------------------------
 
-def marquee(panel_path, name):
+def marquee(panel_path, name, eyebrow=EYEBROW):
     """One marquee around the panel picture at `panel_path`, saved as `name`."""
     W, H = 1400, 560
     im = background(W, H)
@@ -312,7 +316,6 @@ def marquee(panel_path, name):
     f_word    = font(BOLD, 66)
     f_tag     = font(REG, 26)
     f_feat    = font(REG, 21)
-    eyebrow = 'BROWSER EXTENSION FOR CHROME & FIREFOX'
     tag1, tag2 = 'Drop cookies faster.', 'Shrink your tracking footprint.'
     feats = ['Cap every cookie to a max age you choose',
              'Expire session cookies that never die',
@@ -359,7 +362,7 @@ if __name__ == '__main__':
     # panel.png gives the plain marquee, panel-firefox.png the "-firefox" one, and so on.
     for path in sorted(glob.glob(os.path.join(HERE, 'panel*.png'))):
         names.append('promo-marquee-1400x560' + os.path.basename(path)[len('panel'):-len('.png')])
-        marquee(path, names[-1])
+        marquee(path, names[-1], EYEBROW_EDGE if names[-1].endswith('-edge') else EYEBROW)
     for n in names:
         for ext in ['png', 'svg']:
             path = os.path.join(DIST, f'{n}.{ext}')
