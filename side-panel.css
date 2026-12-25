@@ -58,8 +58,8 @@ body {
     display: flex;
     flex-direction: column;
     /* The cookie list takes whatever height is left and scrolls inside it.
-       A window too short to leave it any scrolls as a whole instead of
-       cutting the lower controls off. */
+       A window too short to leave it a useful height scrolls as a whole
+       instead: see "Short panels" below. */
     overflow: hidden auto;
     /* Opened as a tab (after installation, or where there is no side
        panel) the page stays a column rather than stretching. */
@@ -71,27 +71,46 @@ body {
     body { border-inline: 1px solid var(--border); }
 }
 
-/* Header */
+/* Short panels: when the list would be left less than a useful height
+   (side-panel.js measures this), it is laid out in full and the panel
+   scrolls as one page. Section headers then pin to the top of the panel
+   instead of the top of the list. */
+
+body.page-scroll {
+    height: auto;
+    min-height: 100%;
+}
+
+body.page-scroll #cookie-list {
+    flex: 1 0 auto;
+    overflow: visible;
+}
+
+/* Header: one slim line, since the browser's own panel header often names
+   the extension already. */
 
 header {
-    padding: 10px 16px;
+    padding: 5px 12px;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
 }
 
+/* The Firefox sidebar has a title bar of its own. */
+:root.in-sidebar header { display: none; }
+
 h1 {
-    font-size: 36px;
+    font-size: 15px;
     font-weight: 600;
+    line-height: 20px;
     color: var(--text);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
 }
 
 .cookie-img {
-    width: 48px;
-    height: 48px;
+    width: 20px;
+    height: 20px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -218,8 +237,7 @@ h1 {
 }
 
 body.touring .stats-row,
-body.touring .chart-section,
-body.touring .legend { display: none; }
+body.touring .chart-section { display: none; }
 
 /* The control a tutorial step is about, or the Settings row a "change
    this" link points at. Drawn inside the box so that the list's scroll area
@@ -235,7 +253,7 @@ body.touring .legend { display: none; }
 .stats-row {
     display: flex;
     justify-content: space-around;
-    padding: 10px 4px;
+    padding: 6px 4px 5px;
     border-bottom: 1px solid var(--border);
 }
 
@@ -243,21 +261,41 @@ body.touring .legend { display: none; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
 }
 
+.stat-figure {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Five counters share one line, three of them beside a swatch, and each can
+   run to five characters ("60.1M"): in a narrow panel the digits shrink
+   rather than push the last counter out of view. */
 .stat-value {
-    font-size: 22px;
+    font-size: clamp(15px, 5.2vw, 20px);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     line-height: 1;
 }
 
 .stat-label {
-    font-size: 12px;
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.07em;
     color: var(--dim);
+}
+
+/* Chart key: a small canvas beside each counter the chart draws, filled by
+   side-panel.js the way it fills that counter's bars (SWATCH_PX there is
+   this size). */
+
+.swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
 }
 
 #stat-active  .stat-value { color: var(--text); }
@@ -269,13 +307,13 @@ body.touring .legend { display: none; }
 /* Chart */
 
 .chart-section {
-    padding: 6px 0 0;
+    padding: 2px 0 0;
 }
 
-canvas {
+#chart {
     display: block;
     width: 100%;
-    height: 120px;
+    height: 64px;
     background: var(--bg);
 }
 
@@ -291,7 +329,7 @@ canvas {
    it is a button of its own rather than part of the toggle. */
 .tour-open {
     position: absolute;
-    top: 8px;
+    top: 6px;
     inset-inline-end: 16px;
     font-size: 13px;
     line-height: 17px;
@@ -301,7 +339,7 @@ canvas {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 10px;
+    padding: 6px 10px;
     font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 0.07em;
@@ -510,37 +548,6 @@ canvas {
 .switch input:checked + .slider::before { transform: translateX(14px); background: #fff; }
 :root[dir="rtl"] .switch input:checked + .slider::before { transform: translateX(-14px); }
 .switch input:focus-visible + .slider { outline: 1px solid var(--accent); outline-offset: 1px; }
-
-/* Legend */
-
-.legend {
-    display: flex;
-    gap: 14px;
-    padding: 6px 16px 8px;
-    justify-content: center;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 13px;
-    color: var(--dim);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.legend-item::before {
-    content: '';
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-}
-
-.legend-item.added::before   { background: var(--green); }
-.legend-item.updated::before { background: var(--blue); }
-.legend-item.removed::before { background: var(--red); }
 
 /* List controls */
 

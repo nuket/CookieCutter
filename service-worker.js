@@ -337,7 +337,7 @@ async function capCookie(cookie, nowMs) {
 async function enforceMaxAge(cookie, nowMs, overtook) {
     try {
         const key     = cookieKey(cookie);
-        const exceeds = managed(cookie) && exceedsMaxAge(cookie, settings.maxAgeDays, nowMs / 1000);
+        const exceeds = settings.maxAgeEnabled && managed(cookie) && exceedsMaxAge(cookie, settings.maxAgeDays, nowMs / 1000);
         let capped;
         if (!overtook) {
             capped = exceeds && await capCookie(cookie, nowMs);
@@ -416,10 +416,11 @@ async function sweep(reason) {
 
     // Persistent cookies expire no later than maxAgeDays after they were set.
     // One that expires later than maxAgeDays past its stamp was set, or re-set,
-    // without the event reaching us (or the limit was lowered since), so now
-    // stands in for the set time.
+    // without the event reaching us (or the limit was lowered or switched on
+    // since), so now stands in for the set time. With the limit switched off
+    // persistent cookies keep the expiry their site gave them.
     let capped = 0;
-    for (const cookie of all) {
+    for (const cookie of settings.maxAgeEnabled ? all : []) {
         if (!cookie.expirationDate || !managed(cookie)) continue;
         const key   = cookieKey(cookie);
         const stamp = lastSet[key];

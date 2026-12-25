@@ -174,6 +174,7 @@ export function exceedsMaxAge(cookie, maxAgeDays, nowSec = Date.now() / 1000) {
 
 export const DEFAULT_SETTINGS = {
     maxAgeDays:           14,     // persistent cookies: cap expiry to this many days from when set
+    maxAgeEnabled:        true,
     sessionMaxAgeHours:   24,     // session cookies: delete this many hours after last set
     sessionMaxAgeEnabled: true,
     clearOnSleep:         false,  // delete session cookies on sleep / lock / browser start

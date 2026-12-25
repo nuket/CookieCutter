@@ -3,8 +3,8 @@
 As you browse the web, cookies attach to you from a million different
 places, like barnacles on a passing whale.
 
-This is a Chrome extension to accelerate cookie aging and expiration,
-removing them sooner.
+This is a browser extension for Chrome, Edge, Brave and Firefox that
+accelerates cookie aging and expiration, removing them sooner.
 
 It's harder to track you when your cookies are dropped faster.
 
@@ -18,6 +18,15 @@ Instead of allowing cookies to expire after 3 months, you can
 _force them_ to expire after 2 weeks or less.
 
 ![Extension UI](ui.png)
+
+The chart shows the last minute of cookie events, one bar per second.
+Bars differ by fill as well as by colour, so they can be read without
+telling red from green: added is solid, updated outlined, removed
+hatched. The swatches beside the Added, Updated and Removed counters are
+the key.
+
+On a small screen, where the settings would leave the cookie list only a
+few rows, the whole panel scrolls as one page instead.
 
 ## First run
 
@@ -37,8 +46,10 @@ a time.
 
 ## Settings
 
-**Persistent cookie max age** (default 14 days) caps the expiry of every
-cookie that carries one. New cookies are capped as they arrive, and a
+**Persistent cookie max age** (default on, 14 days) caps the expiry of every
+cookie that carries one. Its switch turns the cap off altogether:
+persistent cookies then keep whatever expiry their site gave them, and
+ones already shortened stay as they are. New cookies are capped as they arrive, and a
 sweep once a minute cuts anything that slipped past: cookies that were
 already there when the extension was installed, cookies set while the
 browser was starting or the extension was being updated, and cookies that
@@ -46,11 +57,11 @@ outlive a limit you just lowered. The sweep counts from the moment it
 noticed the cookie and never extends one, so lowering the limit gives
 your existing cookies at most the new number of days from now.
 
-Lowering the limit shortens cookies you already have, which cannot be
-undone, so the panel first shows how many it would shorten and waits for
-**Apply**; **Cancel** puts the old number back. A change that touches no
-cookie, such as raising the limit, is saved as soon as you leave the
-field.
+Lowering the limit, or switching it back on, shortens cookies you already
+have, which cannot be undone, so the panel first shows how many it would
+shorten and waits for **Apply**; **Cancel** puts the old setting back. A
+change that touches no cookie, such as raising the limit or switching it
+off, is saved at once.
 
 **Session cookie max age** (default on, 24 hours). Session cookies have no
 expiry and are supposed to die when the browser exits, but most people
@@ -114,13 +125,32 @@ from native speakers are very welcome.
 
 ## Installation
 
-CookieCutter is not published to any extension store, so it must be loaded
-from the repository folder. One manifest serves Chrome, Edge, and Firefox.
-`./package.sh` builds the store uploads in `dist/`: one zip for the Chrome
-Web Store and one for addons.mozilla.org, each with a manifest trimmed to
-that browser's keys.
+CookieCutter is published in the Chrome Web Store, for Chrome, Edge,
+Brave and other Chromium browsers, and on Firefox Add-ons
+(addons.mozilla.org). Installing it from there keeps it up to date.
 
-### Chrome / Edge
+To run it from source instead, for development or to try a change before
+it is released, load it from the repository folder as described below.
+One manifest serves Chrome, Edge, and Firefox.
+
+### Packaging
+
+```
+python3 package.py
+```
+
+builds the store uploads in `dist/`: one zip for the Chrome Web Store and
+one for addons.mozilla.org, each with a manifest trimmed to that
+browser's keys. It needs only Python 3 and runs on Windows, macOS and
+Linux; `./package.sh` and, in PowerShell, `.\package.ps1` call it with
+whichever Python the machine has. Text files are packed with LF line
+endings whatever the checkout has, so a Windows working copy packs the
+same content as a Linux one.
+
+`python3 promo/make-screenshots.py` redraws the screenshots (`ui.png`
+and `promo/panel.png`) from the panel itself, filled with sample data.
+
+### Chrome / Edge, from source
 
 1. Clone or download this repository.
 2. Navigate to `chrome://extensions`.
@@ -134,7 +164,7 @@ To update after pulling new changes, click the **Reload** button on the
 extension card in `chrome://extensions`. Chrome may show warnings about
 the Firefox-only manifest keys; they are harmless.
 
-### Firefox (140 or newer)
+### Firefox (140 or newer), from source
 
 1. Navigate to `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…** and select `manifest.json` in the
@@ -164,7 +194,8 @@ the extension is allowed to run there, but are never listed or recorded.
 python3 test/run.py
 ```
 
-A headless regression suite that needs only Python 3 and Firefox. It
+A headless regression suite that needs only Python 3 and Firefox (on
+Windows: `python test/run.py`). It
 loads the real side panel and service worker against a stubbed browser
 API, drives them with cookie events, alarms and clicks, and checks the
 results. See [test/README.md](test/README.md) for how it works and what

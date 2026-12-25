@@ -42,6 +42,19 @@ console.log('Run side-panel.js');
 
 localizeDocument();
 
+// The Firefox sidebar shows the extension's name in a title bar of its own,
+// so the panel's header is left out there. Opened as a tab, it stays.
+function inFirefoxSidebar() {
+    if (!chrome.sidebarAction) return false;   // elsewhere 'sidebar' is not a view type, and asking is an error
+    try {
+        return chrome.extension.getViews({ type: 'sidebar' }).includes(window);
+    } catch {
+        return false;
+    }
+}
+
+document.documentElement.classList.toggle('in-sidebar', inFirefoxSidebar());
+
 // The By Domain buttons as they appear inside a sentence.
 const ICONS = {
     inf:   () => Object.assign(document.createElement('span'), { className: 'hint-infinity', textContent: '∞' }),
@@ -180,12 +193,85 @@ function niceScale(maxValue) {
 }
 
 syncColors();
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { syncColors(); repaintChart(); });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { syncColors(); buildFills(); repaintChart(); });
 
 const canvas  = document.getElementById('chart');
 const ctx     = canvas.getContext('2d');
 let canvasW   = 0;
 let canvasH   = 0;
+
+// Each kind of event has a fill of its own as well as a colour, so the bars
+// can be told apart without telling the colours apart: added is solid,
+// updated outlined, removed hatched. Outlined and hatched bars sit on a
+// light tint of their colour, which keeps the bar's mass and its hue. The
+// key is a swatch beside each of the three counters, drawn by the same code
+// as the bars. Listed in drawing order, from the baseline up.
+const SERIES = [
+    { field: 'removed', fill: 'hatch'   },
+    { field: 'updated', fill: 'outline' },
+    { field: 'added',   fill: 'solid'   },
+];
+const TINT_ALPHA = 0.3;
+const SWATCH_PX  = 12;   // as .swatch in the stylesheet
+const swatches   = [...document.querySelectorAll('canvas.swatch')];
+
+let hatch = null;   // the "removed" colour as diagonal lines
+let lineW = 1;      // outline thickness, device pixels
+
+// Rebuilt when the colours or the pixel ratio change.
+function buildFills() {
+    lineW = Math.max(1, Math.round(dpr));
+    // A square tile with one "/" stroke through it, and the same stroke
+    // through two of its corners so that neighbouring tiles join up.
+    const size = Math.max(4, Math.round(5 * dpr));
+    const tile = Object.assign(document.createElement('canvas'), { width: size, height: size });
+    const c    = tile.getContext('2d');
+    c.strokeStyle = COLORS.removed;
+    c.lineWidth   = 1.6 * dpr;
+    for (const x of [-size, 0, size]) {
+        c.beginPath();
+        c.moveTo(x - 1, size + 1);
+        c.lineTo(x + size + 1, -1);
+        c.stroke();
+    }
+    hatch = ctx.createPattern(tile, 'repeat');
+
+    // The key follows: resizing a canvas also wipes it.
+    const side = Math.round(SWATCH_PX * dpr);
+    for (const swatch of swatches) {
+        const { field, fill } = SERIES.find(s => s.field === swatch.dataset.series);
+        swatch.width = swatch.height = side;
+        fillSegment(swatch.getContext('2d'), fill, COLORS[field], 0, 0, side, side, side);
+    }
+}
+
+// One segment of a bar, or a swatch of the key, on the 2D context `c`.
+// Coordinates are whole device pixels; `baseY` is the bar's baseline.
+function fillSegment(c, fill, color, x, y, w, h, baseY) {
+    c.fillStyle = color;
+    if (fill === 'solid') {
+        c.fillRect(x, y, w, h);
+        return;
+    }
+    c.globalAlpha = TINT_ALPHA;
+    c.fillRect(x, y, w, h);
+    c.globalAlpha = 1;
+    if (fill === 'outline') {
+        const t = Math.min(lineW, w / 2, h / 2);
+        c.fillRect(x, y, w, t);
+        c.fillRect(x, y + h - t, w, t);
+        c.fillRect(x, y, t, h);
+        c.fillRect(x + w - t, y, t, h);
+    } else {
+        // The lines are anchored to the bar and its baseline, so they
+        // travel with the bar instead of the bar sliding across them.
+        c.save();
+        c.translate(x, baseY);
+        c.fillStyle = hatch ?? color;
+        c.fillRect(0, y - baseY, w, h);
+        c.restore();
+    }
+}
 
 const EMPTY_BUCKET = Object.freeze({ added: 0, updated: 0, removed: 0 });
 const buckets      = new Array(CHART_BARS);   // reused each frame: 0 = newest
@@ -216,7 +302,7 @@ function chartGeometry(scale) {
     const plotW  = canvasW - left;
     const plotH  = canvasH - top;
     geomKey = key;
-    geom = { pad, left, top, plotW, plotH, bw: (plotW - BAR_GAP * (CHART_BARS - 1)) / CHART_BARS };
+    geom = { fontPx, pad, left, top, plotW, plotH, bw: (plotW - BAR_GAP * (CHART_BARS - 1)) / CHART_BARS };
     return geom;
 }
 
@@ -247,7 +333,7 @@ function drawChart() {
     // and a band at the top that holds the caption and the upper half of the
     // topmost tick label. Bars and grid lines stay inside the plot area, so
     // no line ever crosses text.
-    const { pad, left, top, plotW, plotH, bw } = chartGeometry(scale);
+    const { fontPx, pad, left, top, plotW, plotH, bw } = chartGeometry(scale);
     const yFor = (v) => Math.round(top + plotH * (1 - v / scale));
 
     // Grid lines at every tick, including the top of the scale.
@@ -281,20 +367,10 @@ function drawChart() {
 
         // Draw segments from bottom up: removed, updated, added.
         let yBase = H;
-        for (const [field, color] of [
-            ['removed', COLORS.removed],
-            ['updated', COLORS.updated],
-            ['added',   COLORS.added],
-        ]) {
+        for (const { field, fill } of SERIES) {
             const segH = (b[field] / scale) * plotH;
             if (segH < 0.5) continue;
-            ctx.fillStyle = color;
-            ctx.fillRect(
-                Math.round(x),
-                Math.round(yBase - segH),
-                Math.ceil(bw),
-                Math.ceil(segH),
-            );
+            fillSegment(ctx, fill, COLORS[field], Math.round(x), Math.round(yBase - segH), Math.ceil(bw), Math.ceil(segH), H);
             yBase -= segH;
         }
     }
@@ -312,9 +388,13 @@ function drawChart() {
     // Axis labels: tick values in the left gutter, caption in the top band.
     ctx.fillStyle    = COLORS.label;
 
+    // The plot is only a few lines of text high. When the grid lines are
+    // closer together than that, every second or third is labelled, counting
+    // down from the top of the scale.
+    const every = Math.max(1, Math.ceil((fontPx + pad / 2) / (plotH * tick / scale)));
     ctx.textAlign    = 'left';
     ctx.textBaseline = 'middle';
-    for (let v = tick; v <= scale; v += tick) {
+    for (let v = scale; v > 0; v -= tick * every) {
         ctx.fillText(String(v), pad, yFor(v));
     }
 
@@ -710,6 +790,7 @@ const numberFields = {
     sessionMaxAgeHours: document.getElementById('session-max-age'),
 };
 const switchFields = {
+    maxAgeEnabled:        document.getElementById('max-age-enabled'),
     sessionMaxAgeEnabled: document.getElementById('session-max-age-enabled'),
     clearOnSleep:         document.getElementById('clear-on-sleep'),
 };
@@ -851,18 +932,18 @@ bindAddField(blockedInput, blockedAddBtn, addBlocked);
 // Confirming a limit
 // --------------------------------------------------------------------------
 //
-// Lowering the max age, or switching on or lowering the session limit, acts
-// on cookies that are already in the browser the moment it is saved, and
-// cannot be undone. Such a change is held in the form until the user has
-// been shown how many cookies it touches and has agreed. A change that
-// touches none is saved as before.
+// Switching on or lowering either limit acts on cookies that are already in
+// the browser the moment it is saved, and cannot be undone. Such a change is
+// held in the form until the user has been shown how many cookies it touches
+// and has agreed. A change that touches none is saved as before.
 
 const confirmEl       = document.getElementById('confirm');
 const confirmImpactEl = document.getElementById('confirm-impact');
 
 // The limits whose change can alter cookies that are already there.
-const LIMIT_KEYS   = ['maxAgeDays', 'sessionMaxAgeHours', 'sessionMaxAgeEnabled'];
+const MAX_AGE_KEYS = ['maxAgeDays', 'maxAgeEnabled'];
 const SESSION_KEYS = ['sessionMaxAgeHours', 'sessionMaxAgeEnabled'];
+const LIMIT_KEYS   = [...MAX_AGE_KEYS, ...SESSION_KEYS];
 
 function formValue(key) {
     if (key in switchFields) return switchFields[key].checked;
@@ -883,11 +964,12 @@ const typingALimit = () => Object.values(numberFields).includes(document.activeE
 
 // What saving `next` over the stored limits would do to the listed cookies,
 // by the tests the worker's pass applies. A raised max age extends nothing,
-// so only a lowered one shortens. A session cookie counts if it is past the
-// new limit and was not already past the old one.
+// so only one that is lowered or switched on shortens. A session cookie
+// counts if it is past the new limit and was not already past the old one.
 function impactOfLimits(next) {
     const now = Date.now();
-    const shorten = next.maxAgeDays < saved.maxAgeDays
+    const tighter = next.maxAgeEnabled && (!saved.maxAgeEnabled || next.maxAgeDays < saved.maxAgeDays);
+    const shorten = tighter
         ? lastCookies.filter(c => isRuled(c) && exceedsMaxAge(c, next.maxAgeDays)).length
         : 0;
     const stale = (c, limits) => limits.sessionMaxAgeEnabled
@@ -943,8 +1025,9 @@ function reviewLimits(commit) {
     const { shorten, expire } = waiting() ? { shorten: 0, expire: 0 } : impactOfLimits({ ...saved, ...diff });
     if (commit) {
         const harmless = {};
-        if (!shorten && 'maxAgeDays' in diff) harmless.maxAgeDays = diff.maxAgeDays;
-        if (!expire) for (const key of SESSION_KEYS) if (key in diff) harmless[key] = diff[key];
+        for (const key of [...(shorten ? [] : MAX_AGE_KEYS), ...(expire ? [] : SESSION_KEYS)]) {
+            if (key in diff) harmless[key] = diff[key];
+        }
         if (Object.keys(harmless).length > 0) save(harmless);
     }
     impactRows(confirmImpactEl, [
@@ -984,7 +1067,10 @@ function renderFirstRun() {
 
     const days  = formValue('maxAgeDays');
     const ruled = lastCookies.filter(isRuled);
-    const rows  = [[t('impactShorten', dayCount(days)), ruled.filter(c => exceedsMaxAge(c, days)).length, maxAgeInput]];
+    const rows  = [];
+    if (formValue('maxAgeEnabled')) {
+        rows.push([t('impactShorten', dayCount(days)), ruled.filter(c => exceedsMaxAge(c, days)).length, maxAgeInput]);
+    }
     const purge = lastCookies.filter(isBlocked).length;
     if (purge > 0) rows.push([t('impactBlocked'), purge]);
     if (formValue('sessionMaxAgeEnabled')) {
@@ -1060,6 +1146,7 @@ function showTourStep(i) {
     document.body.classList.add('touring');
     tourEl.hidden = false;
     renderFirstRun();   // makes way for the card
+    fitList();          // the card stays put, so the list scrolls inside the panel
 
     tourTitleEl.textContent = step.title;
     fillTemplate(tourBodyEl, step.body, ICONS);
@@ -1089,6 +1176,7 @@ function endTour() {
     settingsEl.open = settingsOpenBeforeTour;
     markTourTargets();
     renderFirstRun();
+    fitList();
 }
 
 function startTour() {
@@ -1194,13 +1282,49 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 // --------------------------------------------------------------------------
+// Short panels
+// --------------------------------------------------------------------------
+//
+// The list scrolls inside whatever height the rest of the panel leaves it.
+// On a small screen that can be next to nothing, above all with Settings
+// open. When it would be less than LIST_MIN_PX the list is laid out in full
+// instead and the panel scrolls as one page (body.page-scroll in the
+// stylesheet). The tutorial keeps the fixed layout, because its card has to
+// stay in view beside the list.
+
+const LIST_MIN_PX = 240;
+const aroundList  = [...document.body.children].filter(node => node !== cookieListEl);
+
+function fitList() {
+    let rest = 0;
+    for (const node of aroundList) rest += node.offsetHeight;
+    document.body.classList.toggle('page-scroll', tourAt < 0 && window.innerHeight - rest < LIST_MIN_PX);
+}
+
+// Whatever changes the room for the list changes the height of something
+// around it (Settings folding, a notice appearing, text wrapping), or the
+// height of the window. Switching layout can itself resize what is being
+// watched, by adding or removing the page's scrollbar, so the observer only
+// asks for a fit on the next frame.
+let fitPending = false;
+const listFit = new ResizeObserver(() => {
+    if (fitPending) return;
+    fitPending = true;
+    requestAnimationFrame(() => { fitPending = false; fitList(); });
+});
+for (const node of aroundList) listFit.observe(node);
+window.addEventListener('resize', fitList);
+fitList();
+
+// --------------------------------------------------------------------------
 // Canvas resize
 // --------------------------------------------------------------------------
 
 let dpr = window.devicePixelRatio || 1;
 
 function resizeCanvas() {
-    dpr = window.devicePixelRatio || 1;
+    const ratio = window.devicePixelRatio || 1;
+    if (ratio !== dpr || !hatch) { dpr = ratio; buildFills(); }
     const cssW = canvas.offsetWidth;
     const cssH = canvas.offsetHeight;
     canvasW = Math.round(cssW * dpr);

@@ -19,7 +19,7 @@ import('./side-panel.js').then(async () => {
     T.eq('clicking it does not fold Settings', $('#settings').open, true);
     T.eq('the card opens on the first step', [$('#tour').hidden, $('#tour-title').textContent, $('#tour-count').textContent, $('#tour-back').disabled],
         [false, 'How CookieCutter works', '1 / 8', true]);
-    T.eq('and takes the place of the counters and chart', [visible('.stats-row'), visible('.chart-section'), visible('.legend')], [false, false, false]);
+    T.eq('and takes the place of the counters and chart', [visible('.stats-row'), visible('.chart-section')], [false, false]);
 
     // Walk every step.
     const seen = [];

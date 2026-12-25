@@ -63,6 +63,10 @@
     flip('#session-max-age-enabled'); await tick(50);
     T.eq('with the session limit off its row goes', [rows('first-run-impact'), stored('sessionMaxAgeEnabled')], [[[shorten('30 days'), '4']], false]);
     flip('#session-max-age-enabled'); await tick(50);
+    flip('#max-age-enabled'); await tick(50);
+    T.eq('with the max age off its row goes instead', [rows('first-run-impact'), stored('maxAgeEnabled')], [[[TIMER, '2']], false]);
+    flip('#max-age-enabled'); await tick(50);
+    T.eq('and comes back with it', [rows('first-run-impact')[0], stored('maxAgeEnabled')], [[shorten('30 days'), '4'], true]);
 
     $('#first-run-tour').click(); await tick(50);
     T.eq('the tutorial opens from the card and takes its place', [$('#tour').hidden, $('#first-run').hidden], [false, true]);
@@ -94,6 +98,22 @@
     T.eq('and is saved at once', stored('maxAgeDays'), 60);
     type('#max-age', ''); await tick(50);
     T.eq('an emptied field goes back to the saved limit', [$('#max-age').value, stored('maxAgeDays')], ['60', 60]);
+
+    // The max age has a switch of its own. Off shortens nothing; on is a
+    // limit arriving, so it asks like a lowered one.
+    flip('#max-age-enabled'); await tick(50);
+    T.eq('switching the max age off shortens nothing: saved at once', [stored('maxAgeEnabled'), asked()], [false, null]);
+    type('#max-age', '1'); await tick(50);
+    T.eq('while it is off, a lower number touches nothing either', [stored('maxAgeDays'), asked()], [1, null]);
+    type('#max-age', '60'); await tick(50);
+    flip('#max-age-enabled'); await tick(50);
+    T.eq('switching it on says how many cookies that shortens', asked(), [[shorten('60 days'), '3']]);
+    T.eq('and is held back', stored('maxAgeEnabled'), false);
+    $('#confirm-cancel').click(); await tick(50);
+    T.eq('Cancel leaves it off', [$('#max-age-enabled').checked, stored('maxAgeEnabled'), asked()], [false, false, null]);
+    flip('#max-age-enabled'); await tick(50);
+    $('#confirm-apply').click(); await tick(50);
+    T.eq('Apply switches it on', [$('#max-age-enabled').checked, stored('maxAgeEnabled'), asked()], [true, true, null]);
 
     // Session limit. The one stale session cookie was last set 30 h ago, but
     // before the start, so its clock runs from the start.

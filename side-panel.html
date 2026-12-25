@@ -7,9 +7,10 @@
     <link rel="stylesheet" href="side-panel.css">
 </head>
 <body>
+    <!-- Hidden in the Firefox sidebar, which shows the name in a header of its own. -->
     <header>
+        <img src="icons/icon-48.png" alt="Cookie" data-i18n-alt="imgAltCookie" class="cookie-img">
         <h1>CookieCutter</h1>
-        <img src="icons/icon-128.png" alt="Cookie" data-i18n-alt="imgAltCookie" class="cookie-img">
     </header>
 
     <div id="perm-banner" class="perm-banner" hidden>
@@ -40,21 +41,23 @@
         </div>
     </section>
 
+    <!-- Added, Updated and Removed are also the chart's key: each carries a
+         swatch that side-panel.js fills the way it fills their bars. -->
     <section class="stats-row">
         <div class="stat" id="stat-active">
             <span class="stat-value" id="val-active">0</span>
             <span class="stat-label" data-i18n="statActive">Active</span>
         </div>
         <div class="stat" id="stat-added">
-            <span class="stat-value" id="val-added">0</span>
+            <span class="stat-figure"><canvas class="swatch" data-series="added" aria-hidden="true"></canvas><span class="stat-value" id="val-added">0</span></span>
             <span class="stat-label" data-i18n="statAdded">Added</span>
         </div>
         <div class="stat" id="stat-updated">
-            <span class="stat-value" id="val-updated">0</span>
+            <span class="stat-figure"><canvas class="swatch" data-series="updated" aria-hidden="true"></canvas><span class="stat-value" id="val-updated">0</span></span>
             <span class="stat-label" data-i18n="statUpdated">Updated</span>
         </div>
         <div class="stat" id="stat-removed">
-            <span class="stat-value" id="val-removed">0</span>
+            <span class="stat-figure"><canvas class="swatch" data-series="removed" aria-hidden="true"></canvas><span class="stat-value" id="val-removed">0</span></span>
             <span class="stat-label" data-i18n="statRemoved">Removed</span>
         </div>
         <div class="stat" id="stat-expired">
@@ -67,12 +70,6 @@
         <canvas id="chart"></canvas>
     </section>
 
-    <section class="legend">
-        <span class="legend-item added" data-i18n="statAdded">Added</span>
-        <span class="legend-item updated" data-i18n="statUpdated">Updated</span>
-        <span class="legend-item removed" data-i18n="statRemoved">Removed</span>
-    </section>
-
     <div class="settings-block">
     <button type="button" id="tour-open" class="link tour-open" data-i18n="tutorial">Tutorial</button>
     <details class="settings" id="settings" open>
@@ -80,16 +77,20 @@
 
         <!-- Each row's tooltip is on the row itself, so it shows wherever in the row the pointer rests. -->
         <div class="setting-row" data-i18n-title="maxAgeTip" title="Cookies with an expiry date are cut down to expire this many days after being set.">
-            <label for="max-age" data-i18n="maxAgeLabel">Persistent cookie max age</label>
+            <label class="switch">
+                <input type="checkbox" id="max-age-enabled" aria-labelledby="max-age-label" checked>
+                <span class="slider"></span>
+            </label>
+            <label for="max-age" id="max-age-label" data-i18n="maxAgeLabel">Persistent cookie max age</label>
             <input type="number" id="max-age" min="1" step="1" value="14">
             <span class="unit"><span data-i18n="unitDays">days</span><span class="unit-other" data-i18n="unitHours" aria-hidden="true">hours</span></span>
         </div>
         <div class="setting-row" data-i18n-title="sessionMaxAgeTip" title="Delete session cookies this long after the site last set them">
             <label class="switch">
-                <input type="checkbox" id="session-max-age-enabled" checked>
+                <input type="checkbox" id="session-max-age-enabled" aria-labelledby="session-max-age-label" checked>
                 <span class="slider"></span>
             </label>
-            <label for="session-max-age" data-i18n="sessionMaxAgeLabel">Session cookie max age</label>
+            <label for="session-max-age" id="session-max-age-label" data-i18n="sessionMaxAgeLabel">Session cookie max age</label>
             <input type="number" id="session-max-age" min="1" step="1" value="24">
             <span class="unit"><span data-i18n="unitHours">hours</span><span class="unit-other" data-i18n="unitDays" aria-hidden="true">days</span></span>
         </div>

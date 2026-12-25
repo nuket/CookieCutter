@@ -55,15 +55,24 @@
     T.eq('a pass that cuts cookies does not restart a session cookie\'s clock', stampOf('cart'), cartStamp);
     T.eq('nothing listens for requests from the panel any more', B.runtime.onMessage.listeners.length, 0);
 
+    // The max age switched off: persistent cookies keep the expiry their site gave them.
+    await B.storage.local.set({ maxAgeEnabled: false }); await tick(400);
+    await B.cookies.siteSet('free', '.news.example', 400 * day); await tick(600);
+    T.eq('with the max age switched off a new long cookie is not cut', days('free'), 400);
+    B.alarms.onAlarm.fire({ name: 'sweep' }); await tick(400);
+    T.eq('nor by the minute sweep, and cookies cut earlier are not extended', [days('free'), days('track')], [400, 7]);
+    await B.storage.local.set({ maxAgeEnabled: true }); await tick(600);
+    T.eq('switched back on, it is cut to the limit', days('free'), 7);
+
     await B.storage.local.set({ clearOnSleep: true }); await tick(300);
     B.idle.onStateChanged.fire('locked'); await tick(300);
-    T.eq('screen lock clears session cookies', jar(), ['prefs', 'track', 'kept', 'fresh', 'kept2']);
+    T.eq('screen lock clears session cookies', jar(), ['prefs', 'track', 'kept', 'fresh', 'kept2', 'free']);
 
     await B.cookies.siteSet('track2', '.ads.example.com', 30 * day); await tick(400);
     await B.storage.local.set({ blockedDomains: ['ads.example.com'] }); await tick(300);
-    T.eq('blocking purges the domain', jar(), ['prefs', 'kept', 'fresh', 'kept2']);
+    T.eq('blocking purges the domain', jar(), ['prefs', 'kept', 'fresh', 'kept2', 'free']);
     await B.cookies.siteSet('track3', '.ads.example.com', 30 * day); await tick(300);
     await B.cookies.siteSet('ok', '.news.example', 3 * day); await tick(300);
-    T.eq('blocked domain cannot keep a new cookie; others can', jar(), ['prefs', 'kept', 'fresh', 'kept2', 'ok']);
+    T.eq('blocked domain cannot keep a new cookie; others can', jar(), ['prefs', 'kept', 'fresh', 'kept2', 'free', 'ok']);
     T.done();
 })();

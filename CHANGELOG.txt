@@ -1,5 +1,30 @@
-CookieCutter changes, 1.7.5 to 1.9.0
-====================================
+CookieCutter changes, 1.7.5 to 1.10.0
+=====================================
+
+1.10.0
+------
+
+Small screens
+- A panel too short to leave the cookie list a useful height (a 14"
+  laptop with Settings open) now lays the list out in full and scrolls
+  as one page, with section headers pinned to the top of the panel.
+  Before, the list was held to a strip a few rows high.
+- The header is one slim line, and is left out in the Firefox sidebar,
+  which shows the name in a title bar of its own.
+- The chart is about half as tall. Its legend row is gone: the Added,
+  Updated and Removed counters carry the key instead.
+- The counters stay on one line in a narrow panel.
+
+Chart
+- Bars differ by fill as well as by colour, so they can be told apart
+  without telling red from green: added is solid, updated outlined,
+  removed hatched.
+
+Settings
+- Persistent cookie max age has an on/off switch. Switched off, cookies
+  keep the expiry their site gave them; ones already shortened stay as
+  they are. Switching it back on shows how many cookies it would
+  shorten and waits for Apply, as lowering the number does.
 
 1.9.0
 -----
@@ -56,5 +81,11 @@ Safety
 
 Development
 -----------
-- Headless regression suite: python3 test/run.py (18 tests, 239 checks).
+- Headless regression suite: python3 test/run.py (20 tests, 280 checks).
 - Check against a real Firefox: python3 test/real_firefox.py.
+- Both run on Windows as well.
+- Packaging: python3 package.py builds the store zips on Windows, macOS
+  and Linux, with the same content from a Windows checkout as from a
+  Linux one; package.sh and package.ps1 call it.
+- Screenshots: python3 promo/make-screenshots.py redraws ui.png and
+  promo/panel.png from the panel itself, filled with sample data.

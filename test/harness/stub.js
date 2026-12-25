@@ -19,6 +19,7 @@
 //                                            installation already at work; delete the key for a new one
 //   browser.tabs.opened                      urls passed to tabs.create()
 //   browser.action.badge                     the toolbar badge text last set
+//   browser.extension.sidebarViews           windows getViews() reports as the Firefox sidebar
 //   browser.alarms.store                     created alarms by name
 //   <event>.listeners / <event>.fire(...)    registered listeners, and a way to trigger them
 
@@ -195,6 +196,8 @@
         },
         tabs: { opened: [], async create({ url }) { this.opened.push(url); return { id: this.opened.length }; } },
         sidebarAction: { toggled: 0, async toggle() { this.toggled++; } },
+        // A test of the panel inside the Firefox sidebar pushes `window` onto sidebarViews.
+        extension: { sidebarViews: [], getViews({ type } = {}) { return type === 'sidebar' ? [...this.sidebarViews] : []; } },
     };
     globalThis.browser = browser;
 })();
