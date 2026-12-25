@@ -150,6 +150,17 @@ same content as a Linux one.
 `python3 promo/make-screenshots.py` redraws the screenshots (`ui.png`
 and `promo/panel.png`) from the panel itself, filled with sample data.
 
+The store promo tiles come from two more scripts:
+
+- `python3 promo/capture-panels.py` photographs the packaged extension
+  at work in Firefox, Edge and Brave (`promo/panel-<browser>.png`). Each
+  browser runs headless with a throwaway profile, visits a random
+  handful of well-known websites, and is photographed once those cookie
+  events have reached the middle of the chart.
+- `python3 promo/make-promo.py` draws the tiles into `dist/`: the small
+  tile, and one marquee for each panel picture. It needs Pillow, and
+  uses Segoe UI on Windows and Noto Sans elsewhere.
+
 ### Chrome / Edge, from source
 
 1. Clone or download this repository.

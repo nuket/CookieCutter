@@ -89,3 +89,7 @@ Development
   Linux one; package.sh and package.ps1 call it.
 - Screenshots: python3 promo/make-screenshots.py redraws ui.png and
   promo/panel.png from the panel itself, filled with sample data.
+- Promo tiles: python3 promo/capture-panels.py photographs the panel at
+  work in Firefox, Edge and Brave after visiting a random handful of
+  websites; promo/make-promo.py draws a marquee around each picture and
+  runs on Windows too, with Segoe UI.

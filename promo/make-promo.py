@@ -3,20 +3,28 @@
 Generate the Chrome Web Store promo tiles for CookieCutter.
 
 Outputs into dist/:
-    promo-small-440x280.png / .svg      small promo tile
-    promo-marquee-1400x560.png / .svg   marquee promo tile
+    promo-small-440x280.png / .svg              small promo tile
+    promo-marquee-1400x560.png / .svg           marquee promo tile
+    promo-marquee-1400x560-<browser>.png / .svg the marquee again, once for
+                                                each panel-<browser>.png
 
 The PNGs are rendered with Pillow and are what you upload. The SVGs are
 written from the same coordinates with live text and embedded images, so
-they can be reworked in Inkscape. Fonts: Noto Sans (Bold + Regular).
+they can be reworked in Inkscape. Fonts: Segoe UI on Windows, Noto Sans
+elsewhere (Bold + Regular).
 
 Assets (in this folder):
-    cookie.png   bitten-cookie artwork, RGBA cutout
-    panel.png    side panel screenshot, 414x700 (make-screenshots.py redraws it)
+    cookie.png            bitten-cookie artwork, RGBA cutout
+    panel.png             side panel screenshot, 414x700, sample data
+                          (make-screenshots.py redraws it)
+    panel-<browser>.png   the panel at work in a real browser
+                          (capture-panels.py takes them)
 """
 
 import base64
+import glob
 import os
+import sys
 from xml.sax.saxutils import escape
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
@@ -24,9 +32,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DIST = os.path.join(ROOT, 'dist')
 
-BOLD = '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf'
-REG  = '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf'
-SVG_FONT = "'Noto Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+# The first pair of fonts found on this machine: (family, bold, regular).
+FONTS = [
+    ('Segoe UI',  r'C:\Windows\Fonts\segoeuib.ttf', r'C:\Windows\Fonts\segoeui.ttf'),
+    ('Noto Sans', '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf', '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf'),
+]
+FAMILY, BOLD, REG = next((f for f in FONTS if os.path.isfile(f[1]) and os.path.isfile(f[2])), (None, None, None))
+if not FAMILY:
+    sys.exit('no font found: needs Segoe UI (Windows) or Noto Sans (' + os.path.dirname(FONTS[1][1]) + ')')
+# The SVGs name the font the PNGs were measured in first, then stand-ins.
+SVG_FONT = ', '.join(f"'{name}'" for name in [FAMILY] + [f[0] for f in FONTS if f[0] != FAMILY]) + ', Roboto, Helvetica, Arial, sans-serif'
 
 # Palette: warm near-black to dark cocoa, off-white type, cookie-gold accent.
 BG0    = (19, 13, 8)
@@ -38,7 +53,6 @@ GREEN  = (63, 196, 106)
 GLOW   = (255, 140, 26)
 
 COOKIE = Image.open(os.path.join(HERE, 'cookie.png')).convert('RGBA')
-PANEL  = Image.open(os.path.join(HERE, 'panel.png')).convert('RGBA')
 
 
 def hexc(rgb):
@@ -119,9 +133,10 @@ def draw_check(d, cx, cy, r):
            fill=GREEN, width=max(2, round(r * 0.22)), joint='curve')
 
 
-def rounded_panel(height, radius=14):
-    s = height / PANEL.height
-    p = PANEL.resize((round(PANEL.width * s), height), Image.LANCZOS)
+def rounded_panel(path, height, radius=14):
+    panel = Image.open(path).convert('RGBA')
+    s = height / panel.height
+    p = panel.resize((round(panel.width * s), height), Image.LANCZOS)
     m = Image.new('L', p.size, 0)
     ImageDraw.Draw(m).rounded_rectangle((0, 0, p.width - 1, p.height - 1), radius, fill=255)
     p.putalpha(m)
@@ -192,11 +207,11 @@ def svg_cookie(x, y, w, h):
             f'xlink:href="{data_uri(os.path.join(HERE, "cookie.png"))}"/>\n')
 
 
-def svg_panel(x, y, w, h, radius=14):
+def svg_panel(path, x, y, w, h, radius=14):
     return (f'  <g filter="url(#shadow)">\n'
             f'    <clipPath id="panelClip"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}"/></clipPath>\n'
             f'    <image x="{x}" y="{y}" width="{w}" height="{h}" clip-path="url(#panelClip)" '
-            f'xlink:href="{data_uri(os.path.join(HERE, "panel.png"))}"/>\n'
+            f'xlink:href="{data_uri(path)}"/>\n'
             f'    <rect x="{x + 0.5}" y="{y + 0.5}" width="{w - 1}" height="{h - 1}" rx="{radius}" '
             f'fill="none" stroke="#ffffff" stroke-opacity="0.14"/>\n'
             f'  </g>\n')
@@ -273,14 +288,15 @@ def small_tile():
 # Marquee 1400x560
 # --------------------------------------------------------------------------
 
-def marquee():
+def marquee(panel_path, name):
+    """One marquee around the panel picture at `panel_path`, saved as `name`."""
     W, H = 1400, 560
     im = background(W, H)
     d = ImageDraw.Draw(im)
 
     # Right: side panel screenshot.
     panel_h = 460
-    p = rounded_panel(panel_h)
+    p = rounded_panel(panel_path, panel_h)
     px, py = W - p.width - 72, (H - panel_h) // 2
     paste_with_shadow(im, p, px, py)
 
@@ -320,7 +336,7 @@ def marquee():
         draw_check(d, x + 11, yb - 7, 11)
         x_feat.append(text_line(d, x + 34, yb, s, f_feat, TITLE))
 
-    im.convert('RGB').save(os.path.join(DIST, 'promo-marquee-1400x560.png'), optimize=True)
+    im.convert('RGB').save(os.path.join(DIST, name + '.png'), optimize=True)
 
     body  = svg_cookie(col_cx - cw / 2, (H - ch) / 2, cw, ch)
     body += svg_text(x_eye, y_eye, eyebrow, 14, ACCENT, 700, 3.2)
@@ -331,16 +347,20 @@ def marquee():
     for yb, s, xf in zip(y_feat, feats, x_feat):
         body += svg_check(x + 11, yb - 7, 11)
         body += svg_text(xf, yb, s, 21, TITLE)
-    body += svg_panel(px, py, p.width, p.height)
-    write_svg(os.path.join(DIST, 'promo-marquee-1400x560.svg'), W, H, body,
+    body += svg_panel(panel_path, px, py, p.width, p.height)
+    write_svg(os.path.join(DIST, name + '.svg'), W, H, body,
               glow_std=cookie_h * 0.09, with_panel=True)
 
 
 if __name__ == '__main__':
     os.makedirs(DIST, exist_ok=True)
     small_tile()
-    marquee()
-    for n in ['promo-small-440x280', 'promo-marquee-1400x560']:
+    names = ['promo-small-440x280']
+    # panel.png gives the plain marquee, panel-firefox.png the "-firefox" one, and so on.
+    for path in sorted(glob.glob(os.path.join(HERE, 'panel*.png'))):
+        names.append('promo-marquee-1400x560' + os.path.basename(path)[len('panel'):-len('.png')])
+        marquee(path, names[-1])
+    for n in names:
         for ext in ['png', 'svg']:
             path = os.path.join(DIST, f'{n}.{ext}')
             print(f'{path}  {os.path.getsize(path) // 1024} KB')
