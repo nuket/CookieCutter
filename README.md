@@ -1,5 +1,3 @@
-# CookieCutter
-
 ![CookieCutter, a browser extension for Chrome, Firefox, and Edge: drop cookies faster, shrink your tracking footprint](dist/promo-readme-1400x560.png)
 
 [![Install CookieCutter from the Chrome Web Store](dist/badge-chrome.svg)](https://chromewebstore.google.com/detail/cookiecutter/jpapjbbaaghioelfnmpdlpgiidjniooc)
