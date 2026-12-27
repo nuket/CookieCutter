@@ -2,13 +2,19 @@
 """
 Redraw the screenshots of the side panel:
 
-    ui.png             the README's picture of the panel
+    ui.png             the whole panel
+    ui-1-activity.png  ui.png cut in three for the README: the counters and
+    ui-2-settings.png  the chart, Settings, and the cookie list
+    ui-3-cookies.png
+    ui-key-added.png   the chart's key: the square the panel draws beside
+    ui-key-updated.png each of three counters, in that series' colour and
+    ui-key-removed.png fill
     promo/panel.png    the panel inside the promo marquee (make-promo.py)
 
 They are the real side panel, drawn by headless Firefox against the test
 suite's stubbed browser API (test/harness) and filled with the sample data
 in screenshot-page.js, so they can be redrawn whenever the panel changes.
-Needs nothing beyond Python 3 and Firefox.
+Needs Firefox, and Pillow to cut ui.png up.
 
     python3 promo/make-screenshots.py [--firefox PATH]
 
@@ -17,6 +23,7 @@ one made on Linux differ in their lettering.
 """
 
 import argparse
+import base64
 import os
 import shutil
 import subprocess
@@ -37,6 +44,14 @@ SHOTS = {
     'panel': ('420x716', os.path.join(HERE, 'panel.png')),
 }
 
+# ui.png is cut where the page says Settings and the list begin. Each of
+# those begins with a border line and at least 6px of padding. The piece
+# above keeps the line and some of the padding under it: beneath the chart
+# that line is the zero line the bars stand on.
+PIECES = ['ui-1-activity.png', 'ui-2-settings.png', 'ui-3-cookies.png']
+BELOW  = 1 + 5
+KEYS   = ['added', 'updated', 'removed']
+
 # The same picture on any machine: light colours, and one device pixel per
 # CSS pixel.
 PREFS = {
@@ -44,6 +59,34 @@ PREFS = {
     'ui.systemUsesDarkTheme': 0,
     'layout.css.devPixelsPerPx': '"1"',
 }
+
+
+def cut_up(shot, lines):
+    """Cut the picture of the whole panel into PIECES, at the places the page reported."""
+    from PIL import Image
+    whole = Image.open(shot)
+    parts = next((l.split()[2:] for l in lines if l.startswith('NOTE parts ')), None)
+    if not parts or len(parts) != len(PIECES) - 1:
+        return 'the page did not say where its parts begin'
+    edges = [0, *map(int, parts), whole.height]
+    if edges != sorted(set(edges)):
+        return f'the parts do not fit the picture: {edges}'
+    for name, top, bottom in zip(PIECES, edges, edges[1:]):
+        bottom = bottom + BELOW if bottom < whole.height else bottom
+        whole.crop((0, top, whole.width, bottom)).save(os.path.join(ROOT, name), optimize=True)
+        print(f'{name}  {whole.width}x{bottom - top}')
+
+
+def save_keys(lines):
+    """Save the squares of the chart's key, which the page sent as it drew them."""
+    drawn = dict(l.split()[2:4] for l in lines if l.startswith('NOTE key ') and len(l.split()) == 4)
+    if sorted(drawn) != sorted(KEYS):
+        return f'the page sent the key for {sorted(drawn) or "nothing"}'
+    for series in KEYS:
+        name = f'ui-key-{series}.png'
+        with open(os.path.join(ROOT, name), 'wb') as f:
+            f.write(base64.b64decode(drawn[series].split(',', 1)[1]))
+        print(name)
 
 
 def main():
@@ -92,6 +135,10 @@ def main():
                 continue
             shutil.copy(shot, dest)
             print(f'{os.path.relpath(dest, ROOT)}  {window}  {os.path.getsize(dest) // 1024} KB')
+            if name == 'ui':
+                for problem in filter(None, [cut_up(shot, lines), save_keys(lines)]):
+                    failed = True
+                    print(f'{name}: {problem}')
         server.shutdown()
         return 1 if failed else 0
     finally:

@@ -88,7 +88,9 @@ Development
   and Linux, with the same content from a Windows checkout as from a
   Linux one; package.sh and package.ps1 call it.
 - Screenshots: python3 promo/make-screenshots.py redraws ui.png and
-  promo/panel.png from the panel itself, filled with sample data.
+  promo/panel.png from the panel itself, filled with sample data, and
+  cuts ui.png into the three pieces the README explains, and saves the
+  boxes of the chart's key.
 - Promo tiles: python3 promo/capture-panels.py photographs the panel at
   work in Firefox, Edge, and Brave after visiting a random handful of
   websites; promo/make-promo.py draws a marquee around each picture and

@@ -70,5 +70,9 @@
     // A slim scrollbar, where the system's own would be a wide one with arrows.
     $('#cookie-list').style.scrollbarWidth = 'thin';
     await tick(600);   // the chart has drawn, and the list has settled
+    // Where Settings and the list begin: make-screenshots.py cuts the picture there.
+    T.note('parts ' + ['.settings-block', '.list-controls'].map(s => Math.round($(s).getBoundingClientRect().top)).join(' '));
+    // The chart's key, as the panel drew it: make-screenshots.py saves each square.
+    for (const c of document.querySelectorAll('canvas.swatch')) T.note(`key ${c.dataset.series} ${c.toDataURL()}`);
     T.done();
 })();

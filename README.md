@@ -13,87 +13,112 @@ rather than after months.
 
 ## UI
 
-![Extension UI](ui.png)
+<p>
+  <a href="dist/store-shot-1-overview.png"><img src="dist/store-shot-1-overview.png" width="49%" alt="Every cookie, cut to the age you choose: the panel at work, with its counters, events chart, and settings"></a>
+  <a href="dist/store-shot-2-domains.png"><img src="dist/store-shot-2-domains.png" width="49%" alt="Leave a site alone, or block it for good: the By Domain list, where every domain has buttons to leave alone, block, and delete its cookies now"></a>
+</p>
+<p>
+  <a href="dist/store-shot-3-first-run.png"><img src="dist/store-shot-3-first-run.png" width="49%" alt="Nothing changes until you press Start: the card a new installation shows, counting the cookies the settings would touch"></a>
+  <a href="dist/store-shot-4-confirm.png"><img src="dist/store-shot-4-confirm.png" width="49%" alt="Asks before it cuts what you already have: lowering a limit shows how many cookies it would shorten, with Cancel and Apply"></a>
+</p>
 
-The chart shows the last minute of cookie events, one bar per second.
+The side panel has three parts, from top to bottom.
 
-Bars are visually distinct: _Added_ is solid, _Updated_ outlined, _Removed_
-hatched.
+![Five counters above a chart of the last minute of cookie events](ui-1-activity.png)
+
+**Counters and chart.** The counters, from left to right:
+
+- _Active_: the number of cookies in the browser right now.
+- <img src="ui-key-added.png" width="12" height="12" alt="solid green box"> _Added_: new cookies.
+- <img src="ui-key-updated.png" width="12" height="12" alt="outlined blue box"> _Updated_: cookies that a site set again.
+- <img src="ui-key-removed.png" width="12" height="12" alt="hatched red box"> _Removed_: cookies that left the browser, whoever removed them.
+- _Expired_: the removed ones whose time had run out.
+
+All but _Active_ are running totals since the extension was installed.
+Large numbers are shortened, so 3.48K is about 3,480.
+
+The chart shows the last minute of cookie events, one bar per second, with
+the newest on the right. Its bars use the colours and fills of the boxes
+above.
+
+![Settings: two limits with switches, a third switch, and fields for domains to leave alone or block](ui-2-settings.png)
+
+**Settings.** From top to bottom:
+
+- _Persistent cookie max age_: a switch, and how many days a cookie with an expiry date may last.
+- _Session cookie max age_: a switch, and how many hours a session cookie may go without its site setting it again.
+- _Clear session cookies on sleep, lock, or browser start_: a switch for exactly that.
+- _Leave alone_: the domains these rules should skip.
+- _Blocked_: the domains that may keep no cookies at all.
+
+**Tutorial** goes through them one at a time, and clicking the _Settings_
+heading folds the section away to leave the list more room.
+[Settings](#settings) below describes each one.
+
+![The cookie list, with Recently Modified open on one domain and its cookies](ui-3-cookies.png)
+
+**Cookie list.** Every cookie in the browser, in sections that open and
+close with a click. From top to bottom:
+
+- **Expand All** and **Collapse All**: open or close every section at once.
+- _Recently Modified_, open in the picture: the domains whose cookies changed last.
+- A domain's row: how long ago its cookies last changed, how many it has, and a ✕ that deletes them.
+- A cookie's row: its name, how long ago its site last set it, and how long it has left. `12d` is twelve days, and `session` is a cookie with no expiry date. Hover over that figure for the exact date.
+- The sections further down: the same cookies, sorted by how soon they expire.
+- _By Domain_: every site, with **∞**, **⊘**, and ✕ buttons to leave it alone, block it, or delete its cookies.
 
 On a small screen, the whole panel scrolls as one page.
 
 ## First run
 
-A new installation changes nothing by itself. It opens its panel in a tab
-and shows how many of the cookies already in the browser the default
-settings would shorten, and how many session cookies would go on the
-session timer. Each of those lines has a **change this** link that points
-at the setting behind it. Adjust the settings or mark sites to leave
-alone first if you like, then click **Start**. Until then the extension only watches and
-counts, and its toolbar button carries a **!** badge. An installation
-updated from an earlier version was already at work and carries on
-without asking.
+A new installation changes nothing until you click **Start**. Its panel
+opens in a tab and shows how many cookies the default settings would
+shorten and how many session cookies would go on the session timer, each
+with a **change this** link to its setting. Until then the extension only
+watches and counts, and its toolbar button carries a **!** badge. An
+installation updated from an earlier version carries on without asking.
 
 The **Tutorial** button, on that card and at the top of Settings, goes
-through each setting and the buttons in the _By Domain_ list one step at
-a time.
+through each setting and the _By Domain_ buttons one step at a time.
 
 ## Settings
 
-**Persistent cookie max age** (default on, 14 days) caps the expiry of every
-cookie that carries one. Its switch turns the cap off altogether:
-persistent cookies then keep whatever expiry their site gave them, and
-ones already shortened stay as they are. New cookies are capped as they arrive, and a
-sweep once a minute cuts anything that slipped past: cookies that were
-already there when the extension was installed, cookies set while the
-browser was starting or the extension was being updated, and cookies that
-outlive a limit you just lowered. The sweep counts from the moment it
-noticed the cookie and never extends one, so lowering the limit gives
-your existing cookies at most the new number of days from now.
+**Persistent cookie max age** (default on, 14 days). Caps the expiry of
+every cookie that has one.
 
-Lowering the limit, or switching it back on, shortens cookies you already
-have, which cannot be undone, so the panel first shows how many it would
-shorten and waits for **Apply**; **Cancel** puts the old setting back. A
-change that touches no cookie, such as raising the limit or switching it
-off, is saved at once.
+- New cookies are capped as they arrive. A sweep once a minute catches the rest: cookies from before the extension was installed, or set while the browser was starting or the extension updating.
+- The sweep never extends a cookie, so a lowered limit gives existing cookies at most that many days from now.
+- Switched off, cookies keep the expiry their site gave them. Ones already shortened stay shortened.
+- Lowering the limit, or switching it back on, shortens cookies you already have and cannot be undone, so the panel shows how many and waits for **Apply**. **Cancel** puts the old setting back. A change that touches no cookie is saved at once.
 
-**Session cookie max age** (default on, 24 hours). Session cookies have no
-expiry and are supposed to die when the browser exits, but most people
-never close their browser, suspend and resume leaves them untouched, and
-Chrome's "Continue where you left off" restores them even across a real
-restart. So in practice they live forever. CookieCutter records when each
-cookie was last set and deletes session cookies that have gone unset for
-longer than this limit. The cookie itself is never
-rewritten: it stays a true session cookie and still dies on browser exit.
-The clock slides, so a site that keeps refreshing its cookie keeps you
-logged in. Switching this on, or lowering the hours, asks first in the
-same way whenever it would delete session cookies on the spot.
+**Session cookie max age** (default on, 24 hours). Deletes a session
+cookie once its site has not set it for this long.
+
+- Session cookies are meant to die when the browser exits, but few people close their browser, and Chrome's "Continue where you left off" restores them even across a restart. In practice they live forever.
+- The clock slides: a site that keeps refreshing its cookie keeps you logged in.
+- The cookie is never rewritten. It stays a session cookie and still dies on browser exit.
+- Switching this on, or lowering the hours, asks first whenever it would delete cookies on the spot.
 
 **Clear session cookies on sleep, lock, or browser start** (default off).
-Mimics what closing the browser was supposed to do. Session cookies are
-deleted when the screen locks, when the machine wakes from sleep (detected
-as a gap in the extension's minute timer), and when the browser starts.
-Off by default because it logs you out of everything several times a day
-on a laptop.
+Deletes session cookies when the screen locks, the machine wakes from
+sleep, or the browser starts, as closing the browser was supposed to. Off
+by default because on a laptop it logs you out of everything several times
+a day.
 
-**Leave alone.** Domains listed here are never aged or cleared by any of
-the automatic rules above.
-Add a domain by typing it, or click the **∞** button on a domain in the
-_By Domain_ list. A listed domain covers all its subdomains. The ✕ button
-on a domain group still deletes its cookies when you ask. The list itself
-appears as a _Left Alone_ section at the bottom of the cookie list, with
-the number of cookies each entry covers; click an entry's **∞** button to
-start ageing its cookies again.
+**Leave alone.** Domains listed here, and their subdomains, are never aged
+or cleared by the rules above.
 
-**Blocked.** Domains listed here may not keep cookies at all: everything
-they have is deleted when you add them, and any cookie they set later is
-deleted the moment it appears. Add a domain by typing it, or click the
-**⊘** button on a domain in the _By Domain_ list. The list appears as a
-_Blocked_ section at the bottom of the cookie list; click an entry's
-**⊘** button to unblock it. A domain is either left alone or blocked,
-never both; adding it to one list drops it from the other. Note that a blocked site can still read a cookie in the instant
-before the extension removes it, so this is a cleanup rule rather than a
-browser-level block.
+- Add a domain by typing it, or with its **∞** button in the _By Domain_ list.
+- Its ✕ button still deletes its cookies when you ask.
+- Entries appear in a _Left Alone_ section at the bottom of the cookie list, with the number of cookies each covers. Click an entry's **∞** button to start ageing its cookies again.
+
+**Blocked.** Domains listed here may not keep cookies: the ones they have
+are deleted when you add them, and new ones the moment they appear.
+
+- Add a domain by typing it, or with its **⊘** button in the _By Domain_ list.
+- Entries appear in a _Blocked_ section at the bottom of the cookie list. Click an entry's **⊘** button to unblock it.
+- A domain is either left alone or blocked: adding it to one list drops it from the other.
+- A blocked site can still read a cookie in the instant before it is removed, so this is a cleanup rule, not a browser-level block.
 
 You can see the `max-age` enforcement in the service worker console log.
 
@@ -141,8 +166,11 @@ whichever Python the machine has. Text files are packed with LF line
 endings whatever the checkout has, so a Windows working copy packs the
 same content as a Linux one.
 
-`python3 promo/make-screenshots.py` redraws the screenshots (`ui.png`
-and `promo/panel.png`) from the panel itself, filled with sample data.
+`python3 promo/make-screenshots.py` redraws the screenshots from the
+panel itself, filled with sample data: `ui.png`, the three pieces it is
+cut into for this README (`ui-1-activity.png`, `ui-2-settings.png`, and
+`ui-3-cookies.png`), the three boxes of the chart's key
+(`ui-key-*.png`), and `promo/panel.png`. It needs Pillow for the cutting.
 
 The store promo tiles come from two more scripts:
 
