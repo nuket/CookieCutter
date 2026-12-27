@@ -2,10 +2,10 @@
 """
 Draw the store screenshots, 1280x800, into dist/:
 
-    store-<version>-1-overview.png     the panel at work
-    store-<version>-2-domains.png      By Domain, with its three buttons
-    store-<version>-3-first-run.png    the card a new installation shows
-    store-<version>-4-confirm.png      the question a lowered limit asks
+    store-shot-1-overview.png     the panel at work
+    store-shot-2-domains.png      By Domain, with its three buttons
+    store-shot-3-first-run.png    the card a new installation shows
+    store-shot-4-confirm.png      the question a lowered limit asks
 
 Each is the real side panel, drawn at full size by headless Firefox from
 the sample data in screenshot-page.js, beside a line or two of text in the
@@ -17,7 +17,6 @@ Add-ons, and addons.mozilla.org alike. Needs Pillow and Firefox.
 
 import argparse
 import importlib.util
-import json
 import os
 import shutil
 import subprocess
@@ -190,8 +189,6 @@ def main():
     firefox = find_firefox(args.firefox)
     if not firefox:
         sys.exit(f'{args.firefox} not found; set --firefox or FIREFOX')
-    with open(os.path.join(ROOT, 'manifest.json'), encoding='utf-8') as f:
-        version = json.load(f)['version']
 
     work = os.path.join(scratch_base(firefox) + '-store', str(os.getpid()))
     os.makedirs(work)
@@ -201,7 +198,7 @@ def main():
         with ThreadPoolExecutor(2) as pool:
             panels = list(pool.map(lambda shot: draw_panel(firefox, work, shot), SHOTS))
         for (name, title, text, *_), panel in zip(SHOTS, panels):
-            dest = os.path.join(promo.DIST, f'store-{version}-{name}.png')
+            dest = os.path.join(promo.DIST, f'store-shot-{name}.png')
             compose(panel, title, text, dest)
             print(f'{os.path.relpath(dest, ROOT)}  {W}x{H}  {os.path.getsize(dest) // 1024} KB')
     finally:
