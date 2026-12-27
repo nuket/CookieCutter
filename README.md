@@ -8,30 +8,19 @@
 As you browse the web, cookies attach to you from a million different
 places, like barnacles on a passing whale.
 
-This is a browser extension for Chrome, Edge, Brave, and Firefox that
-accelerates cookie aging and expiration, removing them sooner.
+This browser extension lets you force cookies to expire within days
+rather than after months.
 
-It's harder to track you when your cookies are dropped faster.
-
-It also visualizes cookie add / update / remove events while you're
-browsing, though this is secondary to the main function.
-
-Instead of letting cookies control how long they survive on your system,
-_you set a maximum age limit_, and all incoming cookies will be _forced to abide by this limit_.
-
-Instead of allowing cookies to expire after 3 months, you can
-_force them_ to expire after 2 weeks or less.
+## UI
 
 ![Extension UI](ui.png)
 
 The chart shows the last minute of cookie events, one bar per second.
-Bars differ by fill as well as by colour, so they can be read without
-telling red from green: added is solid, updated outlined, removed
-hatched. The swatches beside the Added, Updated, and Removed counters are
-the key.
 
-On a small screen, where the settings would leave the cookie list only a
-few rows, the whole panel scrolls as one page instead.
+Bars are visually distinct: _Added_ is solid, _Updated_ outlined, _Removed_
+hatched.
+
+On a small screen, the whole panel scrolls as one page.
 
 ## First run
 
