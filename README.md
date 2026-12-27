@@ -2,8 +2,8 @@
 
 ![CookieCutter, a browser extension for Chrome, Firefox, and Edge: drop cookies faster, shrink your tracking footprint](dist/promo-readme-1400x560.png)
 
-[![CookieCutter in the Chrome Web Store](https://img.shields.io/chrome-web-store/v/jpapjbbaaghioelfnmpdlpgiidjniooc?style=for-the-badge&logo=chromewebstore&logoColor=white&label=Chrome%20Web%20Store&color=8a5a2b)](https://chromewebstore.google.com/detail/cookiecutter/jpapjbbaaghioelfnmpdlpgiidjniooc)
-[![CookieCutter on Firefox Add-ons](https://img.shields.io/amo/v/cookiecutter?style=for-the-badge&logo=firefoxbrowser&logoColor=white&label=Firefox%20Add-ons&color=8a5a2b)](https://addons.mozilla.org/en-US/firefox/addon/cookiecutter/)
+[![Install CookieCutter from the Chrome Web Store](dist/badge-chrome.svg)](https://chromewebstore.google.com/detail/cookiecutter/jpapjbbaaghioelfnmpdlpgiidjniooc)
+[![Install CookieCutter from Firefox Add-ons](dist/badge-firefox.svg)](https://addons.mozilla.org/en-US/firefox/addon/cookiecutter/)
 
 As you browse the web, cookies attach to you from a million different
 places, like barnacles on a passing whale.
@@ -71,10 +71,14 @@ On a small screen, the whole panel scrolls as one page.
 
 ## First run
 
-A new installation changes nothing until you click **Start**. Its panel
+A new installation changes nothing until you click **Start**.
+
+Its panel
 opens in a tab and shows how many cookies the default settings would
 shorten and how many session cookies would go on the session timer, each
-with a **change this** link to its setting. Until then the extension only
+with a **change this** link to its setting.
+
+Until then the extension only
 watches and counts, and its toolbar button carries a **!** badge. An
 installation updated from an earlier version carries on without asking.
 
@@ -151,38 +155,6 @@ Brave, and other Chromium browsers, and on Firefox Add-ons
 To run it from source instead, for development or to try a change before
 it is released, load it from the repository folder as described below.
 One manifest serves Chrome, Edge, and Firefox.
-
-### Packaging
-
-```
-python3 package.py
-```
-
-builds the store uploads in `dist/`: one zip for the Chrome Web Store and
-one for addons.mozilla.org, each with a manifest trimmed to that
-browser's keys. It needs only Python 3 and runs on Windows, macOS, and
-Linux; `./package.sh` and, in PowerShell, `.\package.ps1` call it with
-whichever Python the machine has. Text files are packed with LF line
-endings whatever the checkout has, so a Windows working copy packs the
-same content as a Linux one.
-
-`python3 promo/make-screenshots.py` redraws the screenshots from the
-panel itself, filled with sample data: `ui.png`, the three pieces it is
-cut into for this README (`ui-1-activity.png`, `ui-2-settings.png`, and
-`ui-3-cookies.png`), the three boxes of the chart's key
-(`ui-key-*.png`), and `promo/panel.png`. It needs Pillow for the cutting.
-
-The store promo tiles come from two more scripts:
-
-- `python3 promo/capture-panels.py` photographs the packaged extension
-  at work in Firefox, Edge, and Brave (`promo/panel-<browser>.png`). Each
-  browser runs headless with a throwaway profile, visits a random
-  handful of well-known websites, and is photographed once those cookie
-  events have reached the middle of the chart.
-- `python3 promo/make-promo.py` draws the tiles into `dist/`: the small
-  tile, one marquee for each panel picture, and the picture at the top of
-  this README. It needs Pillow, and uses Segoe UI on Windows and Noto Sans
-  elsewhere.
 
 ### Chrome / Edge, from source
 

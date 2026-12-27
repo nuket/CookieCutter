@@ -9,6 +9,7 @@ Outputs into dist/:
                                                 each panel-<browser>.png
     promo-readme-1400x560.png / .svg            the picture at the top of the
                                                 README, naming all three browsers
+    badge-chrome.svg, badge-firefox.svg         the README's links to the stores
 
 The PNGs are rendered with Pillow and are what you upload. The SVGs are
 written from the same coordinates with live text and embedded images, so
@@ -21,11 +22,14 @@ Assets (in this folder):
                           (make-screenshots.py redraws it)
     panel-<browser>.png   the panel at work in a real browser
                           (capture-panels.py takes them)
+    logo-*.svg            the two stores' logos for the badges, one path
+                          each on a 24x24 grid (from Simple Icons)
 """
 
 import base64
 import glob
 import os
+import re
 import sys
 from xml.sax.saxutils import escape
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
@@ -59,6 +63,15 @@ GLOW   = (255, 140, 26)
 EYEBROW        = 'BROWSER EXTENSION FOR CHROME & FIREFOX'
 EYEBROW_EDGE   = 'BROWSER EXTENSION FOR MICROSOFT EDGE'
 EYEBROW_README = 'BROWSER EXTENSION FOR CHROME, FIREFOX, AND EDGE'
+
+# The README's two store badges: file name, the store's logo, the store,
+# what clicking does.
+BADGES = [
+    ('badge-chrome',  'logo-chrome-web-store.svg', 'Chrome Web Store', 'Install'),
+    ('badge-firefox', 'logo-firefox.svg',          'Firefox Add-ons',  'Install'),
+]
+BADGE_LABEL  = BG1               # behind the store's name
+BADGE_ACTION = (138, 90, 43)     # behind the action: cookie brown
 
 COOKIE = Image.open(os.path.join(HERE, 'cookie.png')).convert('RGBA')
 
@@ -363,8 +376,44 @@ def marquee(panel_path, name, eyebrow=EYEBROW):
               glow_std=cookie_h * 0.09, with_panel=True)
 
 
+def badge(name, logo, label, action):
+    """A two-part badge, SVG only: it is small, and has to stay sharp at any zoom."""
+    H, SIZE, PAD, TRACK, LOGO, GAP = 28, 11, 12, 1.2, 14, 7
+    with open(os.path.join(HERE, logo), encoding='utf-8') as fh:
+        outline = re.search(r'<path d="([^"]+)"', fh.read()).group(1)
+    f = font(BOLD, SIZE)
+    # Each part: its word, its colour, where it starts, how wide it is, and
+    # where in it the word starts. The logo goes ahead of the store's name.
+    parts, x = [], 0
+    for s, fill, lead in ((label.upper(), BADGE_LABEL, LOGO + GAP), (action.upper(), BADGE_ACTION, 0)):
+        text_w = tracked_width(f, s, TRACK)
+        parts.append((s, fill, x, lead + text_w + 2 * PAD, x + PAD + lead, text_w))
+        x += parts[-1][3]
+    W = round(x)
+    body = ''.join(f'    <rect x="{px:.1f}" width="{pw + 1:.1f}" height="{H}" fill="{hexc(fill)}"/>\n'
+                   for s, fill, px, pw, tx, tw in parts)
+    body += (f'    <path transform="translate({PAD} {(H - LOGO) / 2:g}) scale({LOGO / 24:.4f})" '
+             f'fill="{hexc(TITLE)}" d="{outline}"/>\n')
+    # textLength holds each word to the width measured here, whatever font
+    # the reader's browser ends up drawing it in.
+    text = ''.join(f'    <text x="{tx:.1f}" y="{H / 2 + SIZE * 0.36:.1f}" textLength="{tw:.1f}">{escape(s)}</text>\n'
+                   for s, fill, px, pw, tx, tw in parts)
+    title = escape(f'{label}: {action.lower()}')
+    with open(os.path.join(DIST, name + '.svg'), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+                 f'role="img" aria-label="{title}">\n'
+                 f'  <title>{title}</title>\n'
+                 f'  <clipPath id="edge"><rect width="{W}" height="{H}" rx="4"/></clipPath>\n'
+                 f'  <g clip-path="url(#edge)">\n{body}  </g>\n'
+                 f'  <g font-family="{SVG_FONT}" font-size="{SIZE}" font-weight="700" fill="{hexc(TITLE)}">\n{text}  </g>\n'
+                 f'</svg>\n')
+    return name + '.svg'
+
+
 if __name__ == '__main__':
     os.makedirs(DIST, exist_ok=True)
+    for b in BADGES:
+        print(os.path.join(DIST, badge(*b)))
     small_tile()
     names = ['promo-small-440x280']
     # panel.png gives the plain marquee, panel-firefox.png the "-firefox" one, and so on.

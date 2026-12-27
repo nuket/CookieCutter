@@ -60,10 +60,11 @@ com_crashlytics_export_strings.xml
 
 # Packaged extension zips from package.py, and the editable SVG copies of
 # the promo tiles. The tiles themselves (PNG) are kept, and so are the
-# store screenshots from make-store-shots.py.
+# store screenshots from make-store-shots.py and the README's badges.
 dist/*
 !dist/promo-*.png
 !dist/store-shot-*.png
+!dist/badge-*.svg
 
 # Python bytecode left by the test runner
 __pycache__/
