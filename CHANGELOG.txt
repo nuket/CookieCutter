@@ -1,5 +1,15 @@
-CookieCutter changes, 1.7.5 to 1.11.0
+CookieCutter changes, 1.7.5 to 1.11.1
 =====================================
+
+1.11.1
+------
+
+Store validation
+- Mozilla's validator warned that sidePanel.open is not supported in
+  Firefox. Firefox never made that call: it is only made where the API
+  exists, which is Chrome. It is now written the way the service worker
+  already writes its own Chrome-only call, which the validator accepts.
+  Nothing changes in what the extension does.
 
 1.11.0
 ------

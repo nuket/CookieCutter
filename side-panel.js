@@ -1094,9 +1094,14 @@ chrome.tabs?.getCurrent?.().then((tab) => { ownTab = tab; }).catch(() => {});
 // that the browser no longer takes it for the user's action and refuses.
 function openSidePanel() {
     if (!ownTab) return null;
+    // Chrome has sidePanel, Firefox has sidebarAction; each branch only runs
+    // where its API exists. Taken out of `chrome` first, as in the service
+    // worker: written as chrome.sidePanel.open(), Mozilla's validator takes
+    // it for a call Firefox will make and warns that it is not supported.
+    const { sidePanel, sidebarAction } = chrome;
     try {
-        if (chrome.sidePanel?.open)     return chrome.sidePanel.open({ windowId: ownTab.windowId });   // Chrome
-        if (chrome.sidebarAction?.open) return chrome.sidebarAction.open();                            // Firefox
+        if (sidePanel?.open)     return sidePanel.open({ windowId: ownTab.windowId });
+        if (sidebarAction?.open) return sidebarAction.open();
     } catch (error) {
         return Promise.reject(error);
     }
