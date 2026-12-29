@@ -86,6 +86,107 @@ body.page-scroll #cookie-list {
     overflow: visible;
 }
 
+/* Until side-panel.js has read whether the splash comes first. */
+:root.loading body { visibility: hidden; }
+
+/* Splash: the first thing a new installation shows, once. It wears the
+   colours of the store artwork whatever the browser's theme, and as a modal
+   dialog it covers the whole panel, or the whole tab. */
+
+.splash {
+    --splash-deep:   #130d08;
+    --splash-cocoa:  #2b1a0b;
+    --splash-cream:  #f6f0e6;
+    --splash-gold:   #deaa60;
+
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 24px;
+    border: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    background: radial-gradient(120% 80% at 50% 36%, var(--splash-cocoa), var(--splash-deep) 72%);
+    color: var(--splash-cream);
+    text-align: center;
+}
+
+.splash[open] { display: flex; }
+
+/* No scrollbar of the panel's beside it. */
+:root:has(.splash[open]) body { overflow: hidden; }
+
+/* The dialog is the whole backdrop; as it fades, the panel shows through. */
+.splash::backdrop { background: none; }
+
+.splash-cookie {
+    width: min(128px, 26vh);
+    height: auto;
+    aspect-ratio: 1;
+    filter: drop-shadow(0 0 26px rgb(255 140 26 / 0.42));
+}
+
+.splash-name {
+    margin-top: 22px;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+}
+
+.splash-tagline {
+    margin-top: 8px;
+    max-width: 26ch;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--splash-gold);
+    text-wrap: balance;
+}
+
+.splash-continue {
+    margin-top: 30px;
+    padding: 9px 28px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--splash-gold);
+    color: var(--splash-deep);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.splash-continue:hover { background: color-mix(in srgb, var(--splash-gold) 82%, white); }
+
+.splash-continue:focus-visible {
+    outline: 2px solid var(--splash-cream);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .splash[open] .splash-cookie   { animation: splash-cookie 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
+    .splash[open] .splash-name     { animation: splash-rise 0.4s ease-out 0.18s both; }
+    .splash[open] .splash-tagline  { animation: splash-rise 0.4s ease-out 0.26s both; }
+    .splash[open] .splash-continue { animation: splash-rise 0.4s ease-out 0.36s both; }
+    .splash.leaving {
+        opacity: 0;
+        transition: opacity 0.18s ease-in;   /* SPLASH_FADE_MS in side-panel.js */
+    }
+}
+
+@keyframes splash-cookie {
+    from { opacity: 0; transform: scale(0.8) rotate(-10deg); }
+}
+
+@keyframes splash-rise {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
 /* Header: one slim line, since the browser's own panel header often names
    the extension already. */
 

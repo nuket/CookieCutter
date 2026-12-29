@@ -309,6 +309,9 @@
   "start": {
     "message": "Start"
   },
+  "splashContinue": {
+    "message": "Fortsett"
+  },
   "confirmIntro": {
     "message": "Dette endrer informasjonskapsler som allerede finnes i nettleseren, og kan ikke angres:"
   },

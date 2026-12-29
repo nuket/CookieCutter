@@ -309,6 +309,9 @@
   "start": {
     "message": "Uruchom"
   },
+  "splashContinue": {
+    "message": "Kontynuuj"
+  },
   "confirmIntro": {
     "message": "Ta operacja zmieni ciasteczka, które już są w przeglądarce, i nie można jej cofnąć:"
   },

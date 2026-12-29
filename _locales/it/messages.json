@@ -309,6 +309,9 @@
   "start": {
     "message": "Avvia"
   },
+  "splashContinue": {
+    "message": "Continua"
+  },
   "confirmIntro": {
     "message": "Questa operazione modifica cookie già presenti nel browser e non può essere annullata:"
   },

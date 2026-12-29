@@ -309,6 +309,9 @@
   "start": {
     "message": "Mulai"
   },
+  "splashContinue": {
+    "message": "Lanjutkan"
+  },
   "confirmIntro": {
     "message": "Tindakan ini mengubah cookie yang sudah ada di browser dan tidak bisa diurungkan:"
   },

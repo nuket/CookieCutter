@@ -309,6 +309,9 @@
   "start": {
     "message": "شروع"
   },
+  "splashContinue": {
+    "message": "ادامه"
+  },
   "confirmIntro": {
     "message": "این کار کوکی‌های موجود در مرورگر را تغییر می‌دهد و قابل بازگشت نیست:"
   },

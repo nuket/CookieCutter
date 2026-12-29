@@ -309,6 +309,9 @@
   "start": {
     "message": "Spustit"
   },
+  "splashContinue": {
+    "message": "Pokračovat"
+  },
   "confirmIntro": {
     "message": "Změní se tím cookies, které už jsou v prohlížeči, a nelze to vrátit zpět:"
   },

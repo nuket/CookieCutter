@@ -309,6 +309,9 @@
   "start": {
     "message": "Démarrer"
   },
+  "splashContinue": {
+    "message": "Continuer"
+  },
   "confirmIntro": {
     "message": "Cette action modifie des cookies déjà présents dans le navigateur et ne peut pas être annulée :"
   },

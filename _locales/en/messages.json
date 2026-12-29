@@ -323,6 +323,10 @@
     "message": "Start",
     "description": "Button that starts the extension for the first time."
   },
+  "splashContinue": {
+    "message": "Continue",
+    "description": "Button on the splash screen a new installation shows once. It closes the splash; it does not start the extension."
+  },
   "confirmIntro": {
     "message": "This changes cookies already in the browser and cannot be undone:",
     "description": "Shown above the rows that say how many cookies a changed setting affects."

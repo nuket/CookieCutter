@@ -309,6 +309,9 @@
   "start": {
     "message": "Başlat"
   },
+  "splashContinue": {
+    "message": "Devam"
+  },
   "confirmIntro": {
     "message": "Bu işlem tarayıcıda zaten bulunan çerezleri değiştirir ve geri alınamaz:"
   },

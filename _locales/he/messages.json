@@ -309,6 +309,9 @@
   "start": {
     "message": "התחלה"
   },
+  "splashContinue": {
+    "message": "המשך"
+  },
   "confirmIntro": {
     "message": "הפעולה משנה עוגיות שכבר נמצאות בדפדפן, ואי אפשר לבטל אותה:"
   },

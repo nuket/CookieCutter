@@ -309,6 +309,9 @@
   "start": {
     "message": "開始"
   },
+  "splashContinue": {
+    "message": "続行"
+  },
   "confirmIntro": {
     "message": "この操作はブラウザーに既にある Cookie を変更し、元に戻せません:"
   },

@@ -309,6 +309,9 @@
   "start": {
     "message": "Sākt"
   },
+  "splashContinue": {
+    "message": "Turpināt"
+  },
   "confirmIntro": {
     "message": "Tas maina pārlūkā jau esošās sīkdatnes, un to nevar atsaukt:"
   },

@@ -309,6 +309,9 @@
   "start": {
     "message": "بدء"
   },
+  "splashContinue": {
+    "message": "متابعة"
+  },
   "confirmIntro": {
     "message": "سيغيّر هذا ملفات تعريف ارتباط موجودة في المتصفح، ولا يمكن التراجع عنه:"
   },

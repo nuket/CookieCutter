@@ -309,6 +309,9 @@
   "start": {
     "message": "Starten"
   },
+  "splashContinue": {
+    "message": "Doorgaan"
+  },
   "confirmIntro": {
     "message": "Dit wijzigt cookies die al in de browser staan en kan niet ongedaan worden gemaakt:"
   },

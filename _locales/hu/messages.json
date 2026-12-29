@@ -309,6 +309,9 @@
   "start": {
     "message": "Indítás"
   },
+  "splashContinue": {
+    "message": "Folytatás"
+  },
   "confirmIntro": {
     "message": "Ez a böngészőben már meglévő sütiket módosít, és nem vonható vissza:"
   },

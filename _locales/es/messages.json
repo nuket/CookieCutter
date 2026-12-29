@@ -309,6 +309,9 @@
   "start": {
     "message": "Iniciar"
   },
+  "splashContinue": {
+    "message": "Continuar"
+  },
   "confirmIntro": {
     "message": "Esto modifica cookies que ya están en el navegador y no se puede deshacer:"
   },

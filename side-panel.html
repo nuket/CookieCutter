@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="en">
+<!-- "loading" keeps the page blank until side-panel.js knows whether the
+     splash comes first, so the panel does not flash up ahead of it. -->
+<html lang="en" class="loading">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +9,14 @@
     <link rel="stylesheet" href="side-panel.css">
 </head>
 <body>
+    <!-- Shown once, the first time a new installation's panel opens. -->
+    <dialog id="splash" class="splash" aria-labelledby="splash-name" aria-describedby="splash-tagline">
+        <img src="icons/cookie-256.png" alt="" class="splash-cookie" width="128" height="128">
+        <p class="splash-name" id="splash-name">CookieCutter</p>
+        <p class="splash-tagline" id="splash-tagline" data-i18n="extDescription">Drop cookies faster and reduce your tracking footprint.</p>
+        <button type="button" id="splash-continue" class="splash-continue" data-i18n="splashContinue">Continue</button>
+    </dialog>
+
     <!-- Hidden in the Firefox sidebar, which shows the name in a header of its own. -->
     <header>
         <img src="icons/icon-48.png" alt="Cookie" data-i18n-alt="imgAltCookie" class="cookie-img">

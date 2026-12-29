@@ -309,6 +309,9 @@
   "start": {
     "message": "Запустити"
   },
+  "splashContinue": {
+    "message": "Продовжити"
+  },
   "confirmIntro": {
     "message": "Це змінить cookie, які вже є в браузері, і скасувати це неможливо:"
   },

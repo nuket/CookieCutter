@@ -18,6 +18,8 @@
 # What it covers:
 #   - a new installation opens the panel in a tab, flags the toolbar button
 #     and changes no cookie, old or new, until Start is clicked
+#   - a new installation opens with the splash; Continue, really clicked,
+#     opens the sidebar on the panel and closes the tab
 #   - the first-run card counts what the jar holds; Start cuts it
 #   - a cookie set and deleted at once stays deleted; one re-set as a session
 #     cookie keeps its new value; a tight loop is not counted double
@@ -223,6 +225,43 @@ def main():
 
         m.cmd('WebDriver:SwitchToWindow', handle=panel_tab)
         time.sleep(2)
+        splash = m.js(in_panel('''
+            const s = $('#splash');
+            return { open: s.open, modal: s.matches(':modal'), focus: document.activeElement.id };
+        '''), wait=True)
+        check('a new installation opens with the splash', splash == {'open': True, 'modal': True, 'focus': 'splash-continue'}, str(splash))
+
+        # Continue, clicked the way a user clicks it: Firefox opens a sidebar
+        # for nothing less, and a click() from a script would be refused.
+        button = m.cmd('WebDriver:FindElement', using='css selector', value='#splash-continue')
+        try:
+            m.cmd('WebDriver:ElementClick', id=next(iter(button.values())))
+        except RuntimeError:
+            pass   # the tab can close under the click
+        time.sleep(2.5)
+        m.cmd('WebDriver:SwitchToWindow', handle=site_tab)
+        sidebar = m.js('''
+            const win   = Services.wm.getMostRecentWindow('navigator:browser');
+            const bar   = win.SidebarController ?? win.SidebarUI;
+            const inner = bar.browser?.contentDocument?.getElementById('webext-panels-browser');
+            const found = { open: bar.isOpen, ours: bar.currentID === arguments[0], url: inner?.currentURI?.spec ?? null };
+            bar.hide();   // the rest is driven from a tab, as before
+            return found;
+        ''', ''.join(c if c.isalnum() or c in '_-' else '_' for c in addon_id.lower()) + '-sidebar-action', chrome=True)
+        tab_closed = panel_tab not in m.cmd('WebDriver:GetWindowHandles')
+        check('Continue opens the sidebar on the panel and closes the tab',
+              sidebar == {'open': True, 'ours': True, 'url': panel_url} and tab_closed, f'{sidebar}, tab closed: {tab_closed}')
+        if tab_closed:
+            panel_tab = m.cmd('WebDriver:NewWindow', type='tab')['handle']
+        m.cmd('WebDriver:SwitchToWindow', handle=panel_tab)
+        if tab_closed:
+            m.cmd('WebDriver:Navigate', url=panel_url)
+            time.sleep(2)
+        seen = m.js(in_panel('''
+            const kept = await b.storage.local.get(['splashSeen', 'startedAt']);
+            return { open: $('#splash').open, seen: kept.splashSeen, startedAt: kept.startedAt };
+        '''), wait=True)
+        check('the splash is not shown again, and nothing has started', seen == {'open': False, 'seen': True, 'startedAt': None}, str(seen))
         first = m.js(in_panel('''
             const all = await b.cookies.getAll({ partitionKey: {} });
             const now = Date.now() / 1000;

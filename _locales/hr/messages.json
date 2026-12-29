@@ -309,6 +309,9 @@
   "start": {
     "message": "Pokreni"
   },
+  "splashContinue": {
+    "message": "Nastavi"
+  },
   "confirmIntro": {
     "message": "Ovo mijenja kolačiće koji su već u pregledniku i ne može se poništiti:"
   },

@@ -31,12 +31,14 @@ build of Firefox cannot see `/tmp`, so on such systems it lives under
   cookie, then the explicit add carries the new one), storage areas that
   fire `onChanged`, alarms, idle, messaging, permissions, i18n from the
   English messages, tabs, the toolbar badge and the Firefox sidebar action.
+  The page counts as the side panel unless a test sets `tabs.current`,
+  the tab it is in; `tabs.others` is how many more tabs that window has.
   As in the browser, one `getAll()` reads one cookie store. Storage starts
   with `startedAt: 0`, an installation already at work; a test of a new
   installation deletes that key before loading the worker. Test-only
   helpers: `cookies.jar`, `cookies.siteSet()`, `cookies.openStores`,
   `cookies.deletedStores`, `storage.local.data`, `alarms.store`,
-  `tabs.opened`, `action.badge`, `extension.sidebarViews` (the windows
+  `tabs.opened`, `tabs.removed`, `sidebarAction.opened`, `action.badge`, `extension.sidebarViews` (the windows
   that count as the Firefox sidebar), and `.listeners` / `.fire()` on
   every event.
 - `harness/assert.js` provides `T.check`, `T.eq`, `T.near`, `T.note`,
@@ -75,6 +77,8 @@ Every test must end with `T.done()`.
 | `tab` | the panel as a wide, short tab: a centred column that scrolls rather than cutting off its end |
 | `short` | a panel on a small screen: with Settings open the list is laid out in full and the panel scrolls as one page, section headers pinning to the top of it; with Settings folded the list scrolls inside the panel again; the tutorial keeps the fixed layout |
 | `sidebar` | inside the Firefox sidebar the panel leaves out its own header |
+| `splash` | a new installation's panel opens with the splash over all of it, as a modal dialog with the keyboard on Continue; Continue and Escape close it and record that it was seen; a second open panel follows; an installation at work never shows it |
+| `handoff` | the splash in the tab a new installation opens: Continue asks for the side panel (Firefox's sidebar, Chrome's side panel) within the click and then closes the tab, replacing a window's only tab first; Escape, or a browser that refuses, leaves the tab as the panel |
 | `sweep` | the safety net: an installation from an earlier version carrying on unasked, unobserved cookies cut at startup, stale stamps cut rather than deleted, short cookies never extended, no drift across ticks, lowering and raising the limit, dropping an exemption, a refused write tried again |
 | `race` | the site changing or deleting a cookie around our own write of it: set and deleted at once, re-set as a session cookie, deleted or re-set between our re-read and our write, re-set right behind it, an event handled late after a pass already cut the cookie, a cookie removed mid-pass; an empty jar keeps the stamps |
 | `burst` | counters and chart reach storage during sustained activity, at no more than twice a second |
@@ -99,7 +103,8 @@ both over Marionette, Firefox's built-in remote protocol. It needs
 nothing beyond Python 3 and Firefox.
 
 It checks that a new installation changes no cookie until Start is
-clicked, the first-run counts, Start, the set-then-delete and re-set
+clicked, the splash and Continue moving the panel from its tab into the
+sidebar, the first-run counts, Start, the set-then-delete and re-set
 races, a lowered limit waiting for Apply, and a container tab. It takes
 about a minute and waits fixed times for the browser to act, so it is
 kept out of `run.py`: run it before a release, or after touching the

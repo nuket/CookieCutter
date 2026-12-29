@@ -309,6 +309,9 @@
   "start": {
     "message": "Zaženi"
   },
+  "splashContinue": {
+    "message": "Nadaljuj"
+  },
   "confirmIntro": {
     "message": "To spremeni piškotke, ki so že v brskalniku, in tega ni mogoče razveljaviti:"
   },

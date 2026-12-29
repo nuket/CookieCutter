@@ -309,6 +309,9 @@
   "start": {
     "message": "Starta"
   },
+  "splashContinue": {
+    "message": "Fortsätt"
+  },
   "confirmIntro": {
     "message": "Detta ändrar kakor som redan finns i webbläsaren och kan inte ångras:"
   },

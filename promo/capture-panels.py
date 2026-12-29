@@ -82,6 +82,11 @@ CHROMIUM = {
 # and `sleep` in scope; `arg` is the one value handed in from here.
 
 START = '''
+    // A new installation opens with its splash: past that, to the first-run
+    // card. Recorded as seen rather than clicked away, since Continue would
+    // move the panel out of this tab.
+    for (let i = 0; i < 50 && !$('#splash').open && $('#first-run').hidden; i++) await sleep(100);
+    await api.storage.local.set({ splashSeen: true });
     for (let i = 0; i < 50 && $('#first-run').hidden; i++) await sleep(100);
     if (!$('#first-run').hidden) $('#start').click();
     await sleep(300);

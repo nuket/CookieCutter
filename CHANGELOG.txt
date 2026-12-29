@@ -1,5 +1,22 @@
-CookieCutter changes, 1.7.5 to 1.10.0
+CookieCutter changes, 1.7.5 to 1.11.0
 =====================================
+
+1.11.0
+------
+
+First run
+- A new installation opens with a splash screen: the cookie, the name,
+  and one line on what the extension is for, over the whole panel, in
+  the colours of the store artwork. Continue or Escape closes it for
+  good, and the first-run card follows. An installation already at work
+  never sees it. Translated with the rest: it adds one string, Continue.
+- Continue moves a new installation into the side panel. A browser opens
+  its side panel only on the user's own action, which is why installing
+  opens the panel as a tab; the click on Continue is such an action, so it
+  opens the side panel (the sidebar in Firefox) and closes the tab. A
+  window's only tab is replaced by a new one rather than closing the
+  window. Where the browser refuses, or has no side panel (Firefox for
+  Android), and after Escape, the tab stays and is the panel.
 
 1.10.0
 ------

@@ -309,6 +309,9 @@
   "start": {
     "message": "시작"
   },
+  "splashContinue": {
+    "message": "계속"
+  },
   "confirmIntro": {
     "message": "브라우저에 이미 있는 쿠키가 변경되며 되돌릴 수 없습니다:"
   },

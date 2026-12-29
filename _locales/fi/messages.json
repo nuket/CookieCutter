@@ -309,6 +309,9 @@
   "start": {
     "message": "Käynnistä"
   },
+  "splashContinue": {
+    "message": "Jatka"
+  },
   "confirmIntro": {
     "message": "Tämä muuttaa selaimessa jo olevia evästeitä, eikä sitä voi kumota:"
   },

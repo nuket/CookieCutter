@@ -309,6 +309,9 @@
   "start": {
     "message": "Starten"
   },
+  "splashContinue": {
+    "message": "Weiter"
+  },
   "confirmIntro": {
     "message": "Das ändert Cookies, die schon im Browser gespeichert sind, und lässt sich nicht rückgängig machen:"
   },

@@ -309,6 +309,9 @@
   "start": {
     "message": "Pornește"
   },
+  "splashContinue": {
+    "message": "Continuă"
+  },
   "confirmIntro": {
     "message": "Această acțiune modifică cookie-uri aflate deja în browser și nu poate fi anulată:"
   },

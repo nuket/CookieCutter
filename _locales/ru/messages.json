@@ -309,6 +309,9 @@
   "start": {
     "message": "Запустить"
   },
+  "splashContinue": {
+    "message": "Продолжить"
+  },
   "confirmIntro": {
     "message": "Это изменит cookie, которые уже есть в браузере, и отменить это нельзя:"
   },

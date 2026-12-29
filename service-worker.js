@@ -510,7 +510,9 @@ chrome.runtime.onInstalled.addListener((details) => {
         await ensureSweepAlarm();
         // A new installation does nothing until the user starts it, and its
         // toolbar button may be tucked away in a menu. Put the question in
-        // front of them instead of waiting to be found.
+        // front of them instead of waiting to be found. A tab, because no
+        // browser opens a side panel unasked; the panel moves there itself
+        // on the first click (see the splash in side-panel.js).
         if (details?.reason === 'install' && !running()) await openPanelInTab();
     });
 });

@@ -309,6 +309,9 @@
   "start": {
     "message": "Mula"
   },
+  "splashContinue": {
+    "message": "Teruskan"
+  },
   "confirmIntro": {
     "message": "Tindakan ini mengubah kuki yang sudah ada dalam pelayar dan tidak boleh dibuat asal:"
   },

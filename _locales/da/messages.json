@@ -309,6 +309,9 @@
   "start": {
     "message": "Start"
   },
+  "splashContinue": {
+    "message": "Fortsæt"
+  },
   "confirmIntro": {
     "message": "Dette ændrer cookies, der allerede er i browseren, og kan ikke fortrydes:"
   },

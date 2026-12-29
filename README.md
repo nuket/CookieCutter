@@ -73,8 +73,12 @@ On a small screen, the whole panel scrolls as one page.
 
 A new installation changes nothing until you click **Start**.
 
-Its panel
-opens in a tab and shows how many cookies the default settings would
+Its panel opens in a tab, the first time behind a splash screen with the
+extension's name and purpose. **Continue** closes the splash for good,
+opens the side panel and closes the tab. Escape closes the splash and
+stays in the tab.
+
+The panel then shows how many cookies the default settings would
 shorten and how many session cookies would go on the session timer, each
 with a **change this** link to its setting.
 

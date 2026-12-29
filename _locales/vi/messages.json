@@ -309,6 +309,9 @@
   "start": {
     "message": "Bắt đầu"
   },
+  "splashContinue": {
+    "message": "Tiếp tục"
+  },
   "confirmIntro": {
     "message": "Thao tác này thay đổi các cookie đã có trong trình duyệt và không thể hoàn tác:"
   },

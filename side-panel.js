@@ -1048,6 +1048,83 @@ document.getElementById('confirm-cancel').addEventListener('click', () => {
 });
 
 // --------------------------------------------------------------------------
+// Splash
+// --------------------------------------------------------------------------
+//
+// The first thing a new installation shows, once: the name and what the
+// extension is for, over the whole panel, until Continue or Escape. It is a
+// modal dialog, so the panel underneath cannot be clicked or tabbed into
+// while it is up. An installation that was already at work never sees it.
+
+const splashEl       = document.getElementById('splash');
+const SPLASH_FADE_MS = 180;    // as .splash.leaving in the stylesheet
+let   splashSeen     = true;   // until storage says otherwise
+
+function renderSplash() {
+    const show = !splashSeen && waiting();
+    if (show && !splashEl.open) {
+        splashEl.classList.remove('leaving');
+        splashEl.showModal();
+    } else if (!show && splashEl.open && !splashEl.classList.contains('leaving')) {
+        // It fades into the panel, unless the reader has asked for no motion.
+        const fade = matchMedia('(prefers-reduced-motion: no-preference)').matches ? SPLASH_FADE_MS : 0;
+        splashEl.classList.add('leaving');
+        setTimeout(() => {
+            splashEl.close();
+            splashEl.classList.remove('leaving');
+        }, fade);
+    }
+}
+
+function dismissSplash() {
+    splashSeen = true;
+    const stored = chrome.storage.local.set({ splashSeen });   // another open panel closes its own
+    renderSplash();
+    return stored;
+}
+
+// A new installation's panel opens as a tab, because a browser only opens
+// its side panel on the user's own action. Continue is one: from a tab it
+// opens the side panel and closes the tab, so that the first-run card is
+// met where the panel will live from then on.
+let ownTab;   // the tab this page is in; there is none in the side panel
+chrome.tabs?.getCurrent?.().then((tab) => { ownTab = tab; }).catch(() => {});
+
+// To be called straight from the click, before anything is awaited: after
+// that the browser no longer takes it for the user's action and refuses.
+function openSidePanel() {
+    if (!ownTab) return null;
+    try {
+        if (chrome.sidePanel?.open)     return chrome.sidePanel.open({ windowId: ownTab.windowId });   // Chrome
+        if (chrome.sidebarAction?.open) return chrome.sidebarAction.open();                            // Firefox
+    } catch (error) {
+        return Promise.reject(error);
+    }
+    return null;   // neither (Firefox for Android): the tab is the panel
+}
+
+async function leaveTab() {
+    // Closing a window's last tab would close the window, and the side panel with it.
+    const tabs = await chrome.tabs.query({ windowId: ownTab.windowId });
+    if (tabs.length < 2) await chrome.tabs.create({ windowId: ownTab.windowId });
+    await chrome.tabs.remove(ownTab.id);
+}
+
+document.getElementById('splash-continue').addEventListener('click', () => {
+    const opening = openSidePanel();
+    const stored  = dismissSplash();
+    if (!opening) return;
+    // Refused or failed: this tab stays, and is the panel.
+    Promise.all([opening, stored]).then(leaveTab).catch((error) => console.error(error));
+});
+// Escape closes a dialog by itself: that counts as having seen it too. It
+// is not an action a browser opens a side panel for, so a tab stays a tab.
+splashEl.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    dismissSplash();
+});
+
+// --------------------------------------------------------------------------
 // First run
 // --------------------------------------------------------------------------
 //
@@ -1209,7 +1286,7 @@ function applyStats(newStats) {
 }
 
 // Initial load: set displayed and target to the same values (no animation).
-chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet', 'startedAt']).then((result) => {
+chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet', 'startedAt', 'splashSeen']).then((result) => {
     if (result.stats) {
         applyStats(result.stats);
         Object.assign(displayed, target);
@@ -1218,8 +1295,14 @@ chrome.storage.local.get(['stats', 'chartData', 'domainLastModified', 'lastSet',
     if (result.chartData)          chartData = result.chartData;
     if (result.domainLastModified) domainLastModified = result.domainLastModified;
     if (result.lastSet)            lastSet = result.lastSet;
-    startedAt = result.startedAt;
+    startedAt  = result.startedAt;
+    splashSeen = result.splashSeen === true;
+    renderSplash();
     loadCookies();
+}).finally(() => {
+    // The page was blank until now, so that the splash is not preceded by a
+    // glimpse of the panel.
+    document.documentElement.classList.remove('loading');
 });
 
 // --------------------------------------------------------------------------
@@ -1260,6 +1343,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
     if (changes.domainLastModified)  domainLastModified = changes.domainLastModified.newValue ?? {};
     if (changes.lastSet)             lastSet = changes.lastSet.newValue ?? {};   // picked up by the ticker
     if (changes.startedAt)           startedAt = changes.startedAt.newValue;
+    if (changes.splashSeen)          splashSeen = changes.splashSeen.newValue === true;
+    if (changes.startedAt || changes.splashSeen) renderSplash();
     if (changes.stats || changes.chartData) wake();
     // The worker's own cuts are not counted as activity, so a pass that
     // shortened cookies changes neither stats nor chart: the stamps it wrote

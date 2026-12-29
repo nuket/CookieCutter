@@ -309,6 +309,9 @@
   "start": {
     "message": "Покрени"
   },
+  "splashContinue": {
+    "message": "Настави"
+  },
   "confirmIntro": {
     "message": "Ово мења колачиће који су већ у прегледачу и не може се опозвати:"
   },

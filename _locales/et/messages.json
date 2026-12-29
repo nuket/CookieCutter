@@ -309,6 +309,9 @@
   "start": {
     "message": "Käivita"
   },
+  "splashContinue": {
+    "message": "Jätka"
+  },
   "confirmIntro": {
     "message": "See muudab brauseris juba olevaid küpsiseid ja seda ei saa tagasi võtta:"
   },

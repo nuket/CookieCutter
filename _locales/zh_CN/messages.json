@@ -309,6 +309,9 @@
   "start": {
     "message": "开始"
   },
+  "splashContinue": {
+    "message": "继续"
+  },
   "confirmIntro": {
     "message": "此操作会更改浏览器中已有的 Cookie，且无法撤销："
   },

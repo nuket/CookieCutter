@@ -309,6 +309,9 @@
   "start": {
     "message": "Pradėti"
   },
+  "splashContinue": {
+    "message": "Tęsti"
+  },
   "confirmIntro": {
     "message": "Tai negrįžtamai pakeis naršyklėje jau esančius slapukus:"
   },

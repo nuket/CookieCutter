@@ -16,7 +16,9 @@
 //   browser.cookies.openStores               store ids getAllCookieStores() lists (those with a tab open)
 //   browser.cookies.deletedStores            store ids that no longer exist: asking for one is an error
 //   browser.storage.local.data               the backing object. It starts with startedAt: 0, an
-//                                            installation already at work; delete the key for a new one
+//                                            installation already at work; delete the key for a new one.
+//                                            It also starts with splashSeen: true, so a test of a new
+//                                            installation gets the panel, not the splash over it
 //   browser.tabs.opened                      urls passed to tabs.create()
 //   browser.action.badge                     the toolbar badge text last set
 //   browser.extension.sidebarViews           windows getViews() reports as the Firefox sidebar
@@ -169,6 +171,7 @@
     };
     const local = area('local');
     local.data.startedAt = 0;
+    local.data.splashSeen = true;
     const browser = {
         i18n: { getMessage, getUILanguage: () => 'en-US' },
         storage: { local, session: area('session'), onChanged: storageOnChanged },
@@ -194,8 +197,20 @@
             async setBadgeText({ text }) { this.badge = text; },
             async setBadgeBackgroundColor() {},
         },
-        tabs: { opened: [], async create({ url }) { this.opened.push(url); return { id: this.opened.length }; } },
-        sidebarAction: { toggled: 0, async toggle() { this.toggled++; } },
+        // `current` is the tab the page is in (none: it is the side panel),
+        // `others` how many more tabs its window holds.
+        tabs: {
+            opened: [], removed: [], current: undefined, others: 1,
+            async create({ url } = {}) { this.opened.push(url); return { id: this.opened.length }; },
+            async getCurrent() { return this.current; },
+            async query() { return Array.from({ length: (this.current ? 1 : 0) + this.others }, (_, id) => ({ id })); },
+            async remove(id) { this.removed.push(id); },
+        },
+        sidebarAction: {
+            toggled: 0, opened: 0,
+            async toggle() { this.toggled++; },
+            async open() { this.opened++; },
+        },
         // A test of the panel inside the Firefox sidebar pushes `window` onto sidebarViews.
         extension: { sidebarViews: [], getViews({ type } = {}) { return type === 'sidebar' ? [...this.sidebarViews] : []; } },
     };

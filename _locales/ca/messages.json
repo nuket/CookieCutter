@@ -309,6 +309,9 @@
   "start": {
     "message": "Inicia"
   },
+  "splashContinue": {
+    "message": "Continua"
+  },
   "confirmIntro": {
     "message": "Això modifica galetes que ja hi ha al navegador i no es pot desfer:"
   },

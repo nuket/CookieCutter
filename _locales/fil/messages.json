@@ -309,6 +309,9 @@
   "start": {
     "message": "Simulan"
   },
+  "splashContinue": {
+    "message": "Magpatuloy"
+  },
   "confirmIntro": {
     "message": "Babaguhin nito ang cookies na kasalukuyang nasa browser at hindi ito maa-undo:"
   },
